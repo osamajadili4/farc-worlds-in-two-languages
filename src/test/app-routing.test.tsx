@@ -14,4 +14,10 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+  it("opens project details independently of the portfolio page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const matches = router.matchRoutes("/projects/quiet-living");
+    expect(matches.at(-1)?.routeId).toBe("/projects_/$slug");
+    expect(matches.some((match) => match.routeId === "/projects")).toBe(false);
+  });
 });

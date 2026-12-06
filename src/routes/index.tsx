@@ -1,23 +1,27 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { HomePage } from "@/components/farc/pages";
+import { pageHead } from "@/lib/farc/seo";
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    ...pageHead(
+      "Architecture with purpose",
+      "FARC architecture, interior design, landscape design and engineering consultancy. Thoughtful spaces, built around your vision.",
+      "/",
+    ),
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          name: "FARC",
+          description:
+            "Architecture and engineering office providing design, supervision, consultancy and project management.",
+          telephone: "+966138082521",
+          sameAs: ["https://www.farc.com.sa/en", "https://www.instagram.com/farc_sa"],
+        }),
+      },
+    ],
+  }),
+  component: HomePage,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
