@@ -34,7 +34,7 @@ export function ContactCTA() {
           </h2>
         </div>
         <Button variant="studio" asChild>
-          <Link to="/contact" onClick={() => track("contact_cta_click")}>
+          <Link to="/contact" onClick={() => track("contact_cta_click", { placement: "cta_band" })}>
             {t({ en: "Start a conversation", ar: "ابدأ الحوار" })}
             <ArrowUpRight className="arrow-forward" />
           </Link>
@@ -59,8 +59,8 @@ export function Shell({ children }: { children: ReactNode }) {
     trackPageView(pathname);
   }, [pathname]);
   function choose(value: string) {
-    const previous = localStorage.getItem("farc-consent");
-    localStorage.setItem("farc-consent", value);
+    const previous = getConsent();
+    saveConsent(value);
     setConsent(value);
     if (value === "accepted") {
       activateTracking();
@@ -93,7 +93,7 @@ export function Shell({ children }: { children: ReactNode }) {
               variant="ghost"
               className="lang-button"
               onClick={() => setLang(lang === "en" ? "ar" : "en")}
-              aria-label={lang === "en" ? "Switch to Arabic" : "Switch to English"}
+              aria-label={t({ en: "Switch to Arabic", ar: "التبديل إلى الإنجليزية" })}
             >
               <Globe2 size={14} />
               {lang === "en" ? "العربية" : "English"}
@@ -111,7 +111,9 @@ export function Shell({ children }: { children: ReactNode }) {
               variant="ghost"
               size="icon"
               className="menu-button"
-              aria-label={open ? "Close menu" : "Open menu"}
+              aria-label={open
+                ? t({ en: "Close menu", ar: "إغلاق القائمة" })
+                : t({ en: "Open menu", ar: "فتح القائمة" })}
               aria-expanded={open}
               onClick={() => setOpen(!open)}
             >
@@ -120,7 +122,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
         </div>
         {open && (
-          <nav className="mobile-nav" aria-label="Mobile navigation">
+          <nav className="mobile-nav" aria-label={t({ en: "Mobile navigation", ar: "قائمة الهاتف" })}>
             {navigation.map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)}>
                 {n[lang]}
@@ -194,7 +196,7 @@ export function Shell({ children }: { children: ReactNode }) {
               <Link to="/privacy">{t({ en: "Privacy policy", ar: "سياسة الخصوصية" })}</Link>
               <Button
                 variant="text"
-                className="h-auto border-0 text-[9px]"
+                className="h-auto border-0 text-xs"
                 onClick={() => setConsent(null)}
               >
                 {t({ en: "Cookie preferences", ar: "تفضيلات ملفات الارتباط" })}
@@ -205,7 +207,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </footer>
       {consent === null && (
-        <aside className="cookie-notice" aria-label="Cookie preferences">
+        <aside className="cookie-notice" aria-label={t({ en: "Cookie preferences", ar: "تفضيلات ملفات الارتباط" })}>
           <p>
             {t({
               en: "We use optional analytics cookies to understand visits. They stay off unless you accept. You can change your choice anytime.",

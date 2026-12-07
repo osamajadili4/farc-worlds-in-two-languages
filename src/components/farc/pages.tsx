@@ -508,11 +508,7 @@ export function ProjectsPage() {
               onClick={() => {
                 if (category === c.id) return;
                 setCategory(c.id);
-                trackEvent("ViewContent", {
-                  content_name: c.en,
-                  content_category: c.id,
-                  content_type: "project_category",
-                });
+                trackEvent("filter_projects", { category: c.id });
               }}
             >
               {c[lang]}
