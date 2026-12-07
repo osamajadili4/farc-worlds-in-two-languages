@@ -8,7 +8,12 @@ const Context = createContext<{
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLanguage] = useState<Language>("en");
   useEffect(() => {
-    const saved = localStorage.getItem("farc-language");
+    let saved: string | null = null;
+    try {
+      saved = window.localStorage.getItem("farc-language");
+    } catch {
+      // Language preferences are optional; keep the default language if storage is blocked.
+    }
     if (saved === "ar") setLanguage("ar");
   }, []);
   useEffect(() => {
@@ -17,7 +22,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [lang]);
   function setLang(value: Language) {
     setLanguage(value);
-    localStorage.setItem("farc-language", value);
+    try {
+      window.localStorage.setItem("farc-language", value);
+    } catch {
+      // The current session still changes language even when it cannot be persisted.
+    }
   }
   return (
     <Context.Provider value={{ lang, setLang, t: (copy) => copy[lang] }}>

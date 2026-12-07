@@ -46,9 +46,25 @@ let activated = false;
 let lastPageViewPath: string | null = null;
 
 export function hasConsent(): boolean {
+  return getConsent() === "accepted";
+}
+
+/** Reads consent safely in browsers where storage is unavailable or blocked. */
+export function getConsent(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.localStorage.getItem(CONSENT_KEY);
+  } catch {
+    return null;
+  }
+}
+
+/** Stores consent when possible; the caller can still keep the choice in UI state. */
+export function setConsent(value: string): boolean {
   if (typeof window === "undefined") return false;
   try {
-    return localStorage.getItem(CONSENT_KEY) === "accepted";
+    window.localStorage.setItem(CONSENT_KEY, value);
+    return true;
   } catch {
     return false;
   }
