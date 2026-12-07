@@ -32,6 +32,6 @@ use the editor.
 ## Website conventions
 - Keep company contacts, bilingual service copy and illustrative portfolio records in the shared content module so factual updates remain consistent across pages.
 - Use TanStack content routes with leaf metadata and a shared bilingual shell; this preserves navigation and Arabic direction across the website.
-- Keep marketing scripts disabled until consent and configure vendor tags through the consent-gated GTM container; this avoids unapproved tracking.
+- Keep marketing scripts disabled until consent and load vendor tags (GTM or GA4, Meta, TikTok) only via activateTracking() after consent; this avoids unapproved tracking.
 - Generate sitemap and robots origin references with the deployment script only after the real HTTPS origin is supplied; never attribute this new site to the reference site's domain.
 - Keep project detail routes un-nested from the portfolio content route so the portfolio cannot hide detail screens.

@@ -17,7 +17,7 @@
 ## Consent and tracking
 - All tracking is off until analytics consent. Language and consent preferences are essential browser storage.
 - Set either `VITE_GTM_ID` or `VITE_GA4_ID`. When both are set, GTM owns analytics to prevent duplicate loading.
-- Configure Meta and TikTok tags inside GTM using the real IDs; the reserved pixel fields in `.env.example` are configuration references, not automatic SDK loaders.
+- Set `VITE_META_PIXEL_ID` / `VITE_TIKTOK_PIXEL_ID` to load those pixels directly after consent; do not also add them in GTM, or events double-count.
 - Supported events: `page_view`, `whatsapp_click`, `email_click`, `contact_cta_click`, `project_open`, `project_filter`.
 - Revoking consent reloads the page to unload previously initialized vendor scripts.
 - No backend, enquiry storage or external service credentials are needed.

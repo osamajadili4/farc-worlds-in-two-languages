@@ -1,9 +1,28 @@
+type Params = Record<string, unknown>;
+type Gtag = (...args: unknown[]) => void;
+type Fbq = ((...args: unknown[]) => void) & {
+  callMethod?: (...args: unknown[]) => void;
+  queue: unknown[];
+  push: Fbq;
+  loaded: boolean;
+  version: string;
+};
+type Ttq = unknown[] & {
+  methods: string[];
+  load: (id: string) => void;
+  page: () => void;
+  track: (name: string, data?: Params) => void;
+  [method: string]: unknown;
+};
 type TrackerWindow = Window & {
   dataLayer?: unknown[];
-  gtag?: (...args: unknown[]) => void;
-  fbq?: (...args: unknown[]) => void;
-  ttq?: { track: (name: string, data: Record<string, unknown>) => void };
+  gtag?: Gtag;
+  fbq?: Fbq;
+  _fbq?: Fbq;
+  ttq?: Ttq;
+  TiktokAnalyticsObject?: string;
 };
+
 export const marketingConfig = {
   ga4: import.meta.env["VITE_GA4_ID"] || "",
   gtm: import.meta.env["VITE_GTM_ID"] || "",
@@ -12,16 +31,29 @@ export const marketingConfig = {
   siteUrl: import.meta.env["VITE_SITE_URL"] || "",
   searchConsole: import.meta.env["VITE_SEARCH_CONSOLE_VERIFICATION"] || "",
 };
-export function track(name: string, data: Record<string, unknown> = {}) {
-  if (typeof window === "undefined" || localStorage.getItem("farc-consent") !== "accepted") return;
-  const w = window as TrackerWindow;
-  w.dataLayer = w.dataLayer || [];
-  w.dataLayer.push({ event: name, ...data });
-  w.gtag?.("event", name, data);
-  w.fbq?.("trackCustom", name, data);
-  w.ttq?.track(name, data);
+
+const CONSENT_KEY = "farc-consent";
+const META_STANDARD = new Set([
+  "PageView",
+  "Lead",
+  "Contact",
+  "ViewContent",
+  "Search",
+  "CompleteRegistration",
+  "Schedule",
+]);
+let activated = false;
+
+export function hasConsent(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return localStorage.getItem(CONSENT_KEY) === "accepted";
+  } catch {
+    return false;
+  }
 }
-function script(src: string, id: string) {
+
+function injectScript(src: string, id: string) {
   if (document.getElementById(id)) return;
   const s = document.createElement("script");
   s.async = true;
@@ -29,27 +61,97 @@ function script(src: string, id: string) {
   s.id = id;
   document.head.append(s);
 }
-export function activateTracking() {
+
+function loadGtm(w: TrackerWindow, id: string) {
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  injectScript(`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(id)}`, "farc-gtm");
+}
+
+function loadGa4(w: TrackerWindow, id: string) {
+  w.dataLayer = w.dataLayer || [];
+  injectScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`, "farc-ga4");
+  // gtag.js expects the native `arguments` object, not an array.
+  w.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    w.dataLayer?.push(arguments);
+  };
+  w.gtag("js", new Date());
+  w.gtag("config", id, { send_page_view: false });
+}
+
+function loadMeta(w: TrackerWindow, id: string) {
+  if (!w.fbq) {
+    const fbq = function (...args: unknown[]) {
+      if (fbq.callMethod) fbq.callMethod(...args);
+      else fbq.queue.push(args);
+    } as Fbq;
+    fbq.push = fbq;
+    fbq.loaded = true;
+    fbq.version = "2.0";
+    fbq.queue = [];
+    w.fbq = fbq;
+    w._fbq = w._fbq || fbq;
+    injectScript("https://connect.facebook.net/en_US/fbevents.js", "farc-meta");
+  }
+  w.fbq("init", id);
+  w.fbq("track", "PageView");
+}
+
+function loadTikTok(w: TrackerWindow, id: string) {
+  if (!w.ttq) {
+    w.TiktokAnalyticsObject = "ttq";
+    const ttq = [] as unknown as Ttq;
+    ttq.methods = [
+      "page", "track", "identify", "instances", "debug", "on", "off",
+      "once", "ready", "alias", "group", "enableCookie", "disableCookie",
+    ];
+    for (const m of ttq.methods) {
+      ttq[m] = (...args: unknown[]) => {
+        ttq.push([m, ...args]);
+      };
+    }
+    ttq.load = (pixelId: string) => {
+      injectScript(
+        `https://analytics.tiktok.com/i18n/pixel/events.js?sdkid=${encodeURIComponent(pixelId)}&lib=ttq`,
+        "farc-tiktok",
+      );
+    };
+    w.ttq = ttq;
+  }
+  w.ttq.load(id);
+  w.ttq.page();
+}
+
+/** Loads configured vendors once, and only after analytics consent. */
+export function activateTracking(): boolean {
+  if (activated || !hasConsent()) return activated;
+  activated = true;
   const w = window as TrackerWindow;
   w.dataLayer = w.dataLayer || [];
-  if (marketingConfig.gtm) {
-    track("gtm.js", { "gtm.start": Date.now() });
-    script(
-      `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(marketingConfig.gtm)}`,
-      "farc-gtm",
-    );
-  }
-  if (marketingConfig.ga4 && !marketingConfig.gtm) {
-    script(
-      `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(marketingConfig.ga4)}`,
-      "farc-ga4",
-    );
-    w.gtag = function () {
-      w.dataLayer?.push(arguments);
-    };
-    w.gtag("js", new Date());
-    w.gtag("config", marketingConfig.ga4, { send_page_view: false });
-  }
-  // Meta and TikTok IDs can be deployed through the consent-gated GTM container;
-  // events above also support their SDKs if supplied by that container.
+  const { gtm, ga4, meta, tiktok } = marketingConfig;
+  if (gtm) loadGtm(w, gtm);
+  else if (ga4) loadGa4(w, ga4);
+  if (meta) loadMeta(w, meta);
+  if (tiktok) loadTikTok(w, tiktok);
+  return true;
 }
+
+/** Sends an event to every loaded vendor; no-op without consent. */
+export function trackEvent(name: string, params: Params = {}) {
+  if (!hasConsent()) return;
+  const w = window as TrackerWindow;
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push({ event: name, ...params });
+  w.gtag?.("event", name, params);
+  w.fbq?.(META_STANDARD.has(name) ? "track" : "trackCustom", name, params);
+  w.ttq?.track(name, params);
+}
+
+/** Backwards-compatible alias. */
+export const track = trackEvent;
+
+export const trackWhatsAppClick = (placement?: string) =>
+  trackEvent("whatsapp_click", placement ? { placement } : {});
+export const trackEmailClick = (placement?: string) =>
+  trackEvent("email_click", placement ? { placement } : {});
