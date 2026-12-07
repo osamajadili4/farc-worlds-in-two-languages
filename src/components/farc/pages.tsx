@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowUpRight,
@@ -25,7 +25,7 @@ import {
   whatsappUrl,
   type Copy,
 } from "@/lib/farc/content";
-import { track, trackWhatsAppClick, trackEmailClick } from "@/lib/farc/tracking";
+import { trackEvent, trackWhatsAppClick, trackEmailClick } from "@/lib/farc/tracking";
 export function SectionLabel({ number, children }: { number: string; children: React.ReactNode }) {
   return (
     <div className="section-label">
@@ -57,7 +57,6 @@ export function ProjectCard({ project }: { project: (typeof projects)[number] })
       to="/projects/$slug"
       params={{ slug: project.slug }}
       className="project-card"
-      onClick={() => track("project_open", { project: project.slug })}
     >
       <div className="project-image">
         <img
@@ -414,7 +413,11 @@ export function ProjectsPage() {
               aria-pressed={category === c.id}
               onClick={() => {
                 setCategory(c.id);
-                track("project_filter", { category: c.id });
+                trackEvent("ViewContent", {
+                  content_name: c.en,
+                  content_category: c.id,
+                  content_type: "project_category",
+                });
               }}
             >
               {c[lang]}
@@ -449,6 +452,16 @@ export function ProjectsPage() {
 export function ProjectPage({ slug }: { slug: string }) {
   const { t, lang } = useLanguage();
   const p = projects.find((p) => p.slug === slug);
+  // Fires on every detail view, including direct visits and shared links.
+  useEffect(() => {
+    if (!p) return;
+    trackEvent("ViewContent", {
+      content_name: p.title.en,
+      content_category: p.category,
+      content_type: "project",
+      content_ids: [p.slug],
+    });
+  }, [p]);
   if (!p)
     return (
       <PageTop
@@ -543,7 +556,7 @@ export function ContactPage() {
                     )}
                     target="_blank"
                     rel="noreferrer"
-                    onClick={() => trackWhatsAppClick("contact")}
+                    onClick={() => trackWhatsAppClick("contact_section")}
                   >
                     {t({ en: "Chat on WhatsApp", ar: "تحدث عبر واتساب" })}
                     <ArrowUpRight />
@@ -557,7 +570,7 @@ export function ContactPage() {
                 <h2>{t({ en: "Email", ar: "البريد الإلكتروني" })}</h2>
                 {contact.email ? (
                   <Button variant="text" asChild>
-                    <a href={`mailto:${contact.email}`} onClick={() => trackEmailClick("contact")}>
+                    <a href={`mailto:${contact.email}`} onClick={() => trackEmailClick("contact_section")}>
                       {contact.email}
                       <ArrowUpRight />
                     </a>
