@@ -498,7 +498,7 @@ export function ProjectsPage() {
         }}
       />
       <section className="container-studio pb-20">
-        <div className="filters" aria-label="Project categories">
+        <div className="filters" role="group" aria-label={t({ en: "Project categories", ar: "تصنيفات المشاريع" })}>
           {categories.map((c) => (
             <Button
               key={c.id}
