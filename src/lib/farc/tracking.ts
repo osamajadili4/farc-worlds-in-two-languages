@@ -180,6 +180,7 @@ type VendorOptions = {
 /** Sends an event to every loaded vendor; no-op without consent. */
 export function trackEvent(name: string, params: Params = {}, options: VendorOptions = {}) {
   if (!hasConsent()) return;
+  activateTracking();
   const w = window as TrackerWindow;
   w.dataLayer = w.dataLayer || [];
   w.dataLayer.push({ event: name, ...params });
