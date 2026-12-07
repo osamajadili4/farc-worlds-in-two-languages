@@ -158,7 +158,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 <a
                   href={whatsappUrl()}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   onClick={() => trackWhatsAppClick("footer")}
                 >
                   WhatsApp ↗

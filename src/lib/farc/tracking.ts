@@ -84,7 +84,7 @@ function loadGa4(w: TrackerWindow, id: string) {
 function loadMeta(w: TrackerWindow, id: string) {
   if (!w.fbq) {
     const fbq = function (...args: unknown[]) {
-      if (fbq.callMethod) fbq.callMethod(...args);
+      if (fbq.callMethod) fbq.callMethod.apply(fbq, args);
       else fbq.queue.push(args);
     } as Fbq;
     fbq.push = fbq;
@@ -95,7 +95,7 @@ function loadMeta(w: TrackerWindow, id: string) {
     w._fbq = w._fbq || fbq;
     injectScript("https://connect.facebook.net/en_US/fbevents.js", "farc-meta");
   }
-  w.fbq("init", id);
+  w.fbq("init", id, {}, { agent: "lovable" });
 }
 
 function loadTikTok(w: TrackerWindow, id: string) {

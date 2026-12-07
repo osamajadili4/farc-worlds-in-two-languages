@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowUpRight,
@@ -412,6 +412,7 @@ export function ProjectsPage() {
               className={`filter-button ${category === c.id ? "selected" : ""}`}
               aria-pressed={category === c.id}
               onClick={() => {
+                if (category === c.id) return;
                 setCategory(c.id);
                 trackEvent("ViewContent", {
                   content_name: c.en,
@@ -452,9 +453,11 @@ export function ProjectsPage() {
 export function ProjectPage({ slug }: { slug: string }) {
   const { t, lang } = useLanguage();
   const p = projects.find((p) => p.slug === slug);
-  // Fires on every detail view, including direct visits and shared links.
+  const trackedProject = useRef<string | null>(null);
+  // The ref survives StrictMode's repeated effects, but resets after a real unmount.
   useEffect(() => {
-    if (!p) return;
+    if (!p || trackedProject.current === p.slug) return;
+    trackedProject.current = p.slug;
     trackEvent("ViewContent", {
       content_name: p.title.en,
       content_category: p.category,
@@ -555,7 +558,7 @@ export function ContactPage() {
                       lang === "ar" ? "مرحباً فارك، أرغب في مناقشة مشروع." : undefined,
                     )}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     onClick={() => trackWhatsAppClick("contact_section")}
                   >
                     {t({ en: "Chat on WhatsApp", ar: "تحدث عبر واتساب" })}
