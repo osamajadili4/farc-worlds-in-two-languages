@@ -25,7 +25,7 @@ import {
   whatsappUrl,
   type Copy,
 } from "@/lib/farc/content";
-import { track } from "@/lib/farc/tracking";
+import { track, trackWhatsAppClick, trackEmailClick } from "@/lib/farc/tracking";
 export function SectionLabel({ number, children }: { number: string; children: React.ReactNode }) {
   return (
     <div className="section-label">
@@ -543,7 +543,7 @@ export function ContactPage() {
                     )}
                     target="_blank"
                     rel="noreferrer"
-                    onClick={() => track("whatsapp_click", { placement: "contact" })}
+                    onClick={() => trackWhatsAppClick("contact")}
                   >
                     {t({ en: "Chat on WhatsApp", ar: "تحدث عبر واتساب" })}
                     <ArrowUpRight />
@@ -557,7 +557,7 @@ export function ContactPage() {
                 <h2>{t({ en: "Email", ar: "البريد الإلكتروني" })}</h2>
                 {contact.email ? (
                   <Button variant="text" asChild>
-                    <a href={`mailto:${contact.email}`} onClick={() => track("email_click")}>
+                    <a href={`mailto:${contact.email}`} onClick={() => trackEmailClick("contact")}>
                       {contact.email}
                       <ArrowUpRight />
                     </a>

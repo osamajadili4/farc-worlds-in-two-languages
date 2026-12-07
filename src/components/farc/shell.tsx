@@ -3,7 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowUpRight, Globe2, Menu, X, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "./language";
-import { activateTracking, track } from "@/lib/farc/tracking";
+import { activateTracking, track, trackPageView, trackWhatsAppClick } from "@/lib/farc/tracking";
 import { contact, whatsappUrl } from "@/lib/farc/content";
 const navigation = [
   { to: "/", en: "Home", ar: "الرئيسية" },
@@ -55,7 +55,7 @@ export function Shell({ children }: { children: ReactNode }) {
   }, []);
   useEffect(() => {
     setOpen(false);
-    track("page_view", { page_path: pathname });
+    trackPageView(pathname);
   }, [pathname]);
   function choose(value: string) {
     const previous = localStorage.getItem("farc-consent");
@@ -63,7 +63,7 @@ export function Shell({ children }: { children: ReactNode }) {
     setConsent(value);
     if (value === "accepted") {
       activateTracking();
-      track("page_view", { page_path: pathname });
+      trackPageView(pathname);
     } else if (previous === "accepted") {
       window.location.reload();
     }
@@ -158,7 +158,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   href={whatsappUrl()}
                   target="_blank"
                   rel="noreferrer"
-                  onClick={() => track("whatsapp_click", { placement: "footer" })}
+                  onClick={() => trackWhatsAppClick("footer")}
                 >
                   WhatsApp ↗
                 </a>

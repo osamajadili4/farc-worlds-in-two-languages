@@ -43,6 +43,7 @@ const META_STANDARD = new Set([
   "Schedule",
 ]);
 let activated = false;
+let lastPageViewPath: string | null = null;
 
 export function hasConsent(): boolean {
   if (typeof window === "undefined") return false;
@@ -95,7 +96,6 @@ function loadMeta(w: TrackerWindow, id: string) {
     injectScript("https://connect.facebook.net/en_US/fbevents.js", "farc-meta");
   }
   w.fbq("init", id);
-  w.fbq("track", "PageView");
 }
 
 function loadTikTok(w: TrackerWindow, id: string) {
@@ -120,7 +120,6 @@ function loadTikTok(w: TrackerWindow, id: string) {
     w.ttq = ttq;
   }
   w.ttq.load(id);
-  w.ttq.page();
 }
 
 /** Loads configured vendors once, and only after analytics consent. */
@@ -137,21 +136,42 @@ export function activateTracking(): boolean {
   return true;
 }
 
+type VendorOptions = {
+  /** TikTok event name to send instead of `name`, e.g. a standard event. */
+  tiktokEvent?: string;
+};
+
 /** Sends an event to every loaded vendor; no-op without consent. */
-export function trackEvent(name: string, params: Params = {}) {
+export function trackEvent(name: string, params: Params = {}, options: VendorOptions = {}) {
   if (!hasConsent()) return;
   const w = window as TrackerWindow;
   w.dataLayer = w.dataLayer || [];
   w.dataLayer.push({ event: name, ...params });
   w.gtag?.("event", name, params);
   w.fbq?.(META_STANDARD.has(name) ? "track" : "trackCustom", name, params);
-  w.ttq?.track(name, params);
+  w.ttq?.track(options.tiktokEvent ?? name, params);
+}
+
+/**
+ * Sends one page view per path: the initial load (once consent exists) and each
+ * route change. Repeated calls for the same path are ignored, so consent
+ * activation and the route effect cannot double-count.
+ */
+export function trackPageView(path: string) {
+  if (!hasConsent() || path === lastPageViewPath) return;
+  lastPageViewPath = path;
+  const w = window as TrackerWindow;
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push({ event: "page_view", page_path: path });
+  w.gtag?.("event", "page_view", { page_path: path });
+  w.fbq?.("track", "PageView");
+  w.ttq?.page();
 }
 
 /** Backwards-compatible alias. */
 export const track = trackEvent;
 
 export const trackWhatsAppClick = (placement?: string) =>
-  trackEvent("whatsapp_click", placement ? { placement } : {});
+  trackEvent("whatsapp_click", placement ? { placement } : {}, { tiktokEvent: "Contact" });
 export const trackEmailClick = (placement?: string) =>
-  trackEvent("email_click", placement ? { placement } : {});
+  trackEvent("email_click", placement ? { placement } : {}, { tiktokEvent: "Contact" });
