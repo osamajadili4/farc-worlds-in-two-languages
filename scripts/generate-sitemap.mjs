@@ -2,6 +2,7 @@ import { writeFileSync } from "node:fs";
 const origin = process.env.VITE_SITE_URL;
 if (!origin || !origin.startsWith("https://"))
   throw new Error("Set VITE_SITE_URL to the real published HTTPS origin.");
+// Keep project detail paths aligned with the slugs in src/lib/farc/content.ts.
 const paths = [
   "/",
   "/about",
