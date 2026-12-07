@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowUpRight, Globe2, Menu, X, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "./language";
+import { FarcWordmark } from "./brand-art";
 import { activateTracking, hasConsent, track, trackPageView, trackWhatsAppClick } from "@/lib/farc/tracking";
 import { contact, whatsappUrl } from "@/lib/farc/content";
 const navigation = [
@@ -13,10 +14,9 @@ const navigation = [
   { to: "/contact", en: "Contact", ar: "تواصل معنا" },
 ] as const;
 export function Logo() {
-  const { t } = useLanguage();
   return (
-    <Link to="/" className="wordmark" aria-label="FARC home">
-      FARC<span>{t({ en: "Architecture & Engineering", ar: "العمارة والهندسة" })}</span>
+    <Link to="/" className="wordmark" aria-label="FARC — DESIGNERS & MORE" dir="ltr">
+      <FarcWordmark />
     </Link>
   );
 }
@@ -27,7 +27,7 @@ export function ContactCTA() {
       <div className="container-studio cta-inner">
         <div>
           <div className="section-label">
-            {t({ en: "Your vision. Our expertise.", ar: "رؤيتك. خبرتنا." })}
+            {t({ en: "FARC — DESIGNERS & MORE", ar: "فارك — مصممون وأكثر" })}
           </div>
           <h2>
             {t({ en: "Let’s create something exceptional.", ar: "لنصنع معاً شيئاً استثنائياً." })}
@@ -137,8 +137,8 @@ export function Shell({ children }: { children: ReactNode }) {
               <Logo />
               <p>
                 {t({
-                  en: "Thoughtful architecture. Considered engineering. Built around your vision.",
-                  ar: "عمارة مدروسة وهندسة متقنة، تنطلق من رؤيتك.",
+                  en: "Design, supervision, engineering consultancy and project management.",
+                  ar: "التصميم والإشراف والاستشارات الهندسية وإدارة المشاريع.",
                 })}
               </p>
             </div>

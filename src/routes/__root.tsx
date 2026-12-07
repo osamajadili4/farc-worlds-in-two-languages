@@ -84,16 +84,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "FARC Architecture & Engineering" },
+      { title: "FARC — DESIGNERS & MORE" },
       {
         name: "description",
-        content: "Thoughtful architecture and engineering, built around your vision.",
+        content: "Design, supervision, engineering consultancy and project management.",
       },
       { name: "author", content: "FARC" },
-      { property: "og:title", content: "FARC Architecture & Engineering" },
+      { property: "og:title", content: "FARC — DESIGNERS & MORE" },
       {
         property: "og:description",
-        content: "Thoughtful architecture and engineering, built around your vision.",
+        content: "Design, supervision, engineering consultancy and project management.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -111,7 +111,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;650;700&family=Noto+Sans+Arabic:wght@400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap",
       },
     ],
   }),
@@ -123,7 +123,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>

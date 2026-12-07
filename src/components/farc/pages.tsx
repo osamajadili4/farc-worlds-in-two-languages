@@ -14,6 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "./language";
 import { ContactCTA } from "./shell";
+import { BlueprintArt, BrandPattern } from "./brand-art";
 import {
   images,
   services,
@@ -24,6 +25,7 @@ import {
   contact,
   whatsappUrl,
   type Copy,
+  type Project,
 } from "@/lib/farc/content";
 import { trackEvent, trackWhatsAppClick, trackEmailClick } from "@/lib/farc/tracking";
 export function SectionLabel({ number, children }: { number: string; children: React.ReactNode }) {
@@ -31,6 +33,37 @@ export function SectionLabel({ number, children }: { number: string; children: R
     <div className="section-label">
       <span>{number}</span>
       {children}
+    </div>
+  );
+}
+function ConceptImage({
+  src,
+  alt,
+  className,
+  width,
+  height,
+  variant = "elevation",
+}: {
+  src: string | null;
+  alt: string;
+  className?: string;
+  width: number;
+  height: number;
+  variant?: "elevation" | "plan" | "perspective";
+}) {
+  const { t } = useLanguage();
+  if (src) {
+    return <img src={src} alt={alt} className={className} width={width} height={height} />;
+  }
+  return (
+    <div
+      className={`image-placeholder blueprint-frame${className ? ` ${className}` : ""}`}
+      role="img"
+      aria-label={`${alt} — ${t({ en: "architectural study, not project photography", ar: "رسم معماري توضيحي وليس صورة مشروع" })}`}
+      style={{ aspectRatio: `${width} / ${height}` }}
+    >
+      <BlueprintArt variant={variant} />
+      <span className="blueprint-disclaimer">{t({ en: "ARCHITECTURAL STUDY / NOT PROJECT PHOTOGRAPHY", ar: "دراسة معمارية / ليست صورة مشروع" })}</span>
     </div>
   );
 }
@@ -50,7 +83,7 @@ function TextLink({
     </Button>
   );
 }
-export function ProjectCard({ project }: { project: (typeof projects)[number] }) {
+export function ProjectCard({ project }: { project: Project }) {
   const { t, lang } = useLanguage();
   return (
     <Link
@@ -59,16 +92,15 @@ export function ProjectCard({ project }: { project: (typeof projects)[number] })
       className="project-card"
     >
       <div className="project-image">
-        <img
+        <ConceptImage
           src={project.image}
           alt={
             t(project.title) +
             " — " +
             t({ en: "illustrative design concept", ar: "تصور تصميمي توضيحي" })
           }
-          loading="lazy"
-          width="720"
-          height="540"
+          width={720}
+          height={540}
         />
       </div>
       <div className="project-card-top">
@@ -83,24 +115,88 @@ export function ProjectCard({ project }: { project: (typeof projects)[number] })
   );
 }
 const conceptNotice: Copy = {
-  en: "Illustrative design concepts · Generated imagery, not completed FARC projects.",
+  en: "FARC project photography will be added when approved for publication.",
   ar: "تصورات تصميمية توضيحية · صور مولّدة وليست مشاريع منفذة بواسطة فارك.",
 };
 export function HomePage() {
+  const { t } = useLanguage();
+  return (
+    <>
+      <section className="editorial-hero">
+        <div className="editorial-hero-copy">
+          <span className="eyebrow">FARC — DESIGNERS &amp; MORE</span>
+          <h1>{t({ en: "Your Space. Your Pace.", ar: "رؤيتك تُلهمنا ... وتصاميمنا تمنحها الحياة." })}</h1>
+          <p>{t({ en: "Architecture and engineering, shaped around you.", ar: "خدمات معمارية وهندسية تتشكل حول رؤيتك." })}</p>
+          <Link className="editorial-link" to="/services">{t({ en: "Explore our services", ar: "اكتشف خدماتنا" })}<ArrowUpRight size={16} /></Link>
+        </div>
+        <div className="hero-frame">
+          <ConceptImage src={images.villa} alt={t({ en: "Architectural villa elevation drawing", ar: "رسم واجهة فيلا معمارية" })} variant="elevation" width={1600} height={1020} />
+          <span className="frame-caption">01 / {t({ en: "Architecture", ar: "العمارة" })}</span>
+          <span className="frame-mark" aria-hidden="true">F.</span>
+        </div>
+        <div className="hero-index"><span>01</span><i /><span>03</span><small>{t({ en: "DESIGN / ENGINEERING", ar: "تصميم / هندسة" })}</small></div>
+      </section>
+
+      <section className="editorial-section practice-section">
+        <div className="section-topline"><span>01 / {t({ en: "AREAS OF PRACTICE", ar: "مجالات العمل" })}</span><Link to="/projects">{t({ en: "Explore the portfolio", ar: "استكشف الأعمال" })}<ArrowUpRight size={15} /></Link></div>
+        <div className="editorial-heading"><h2>{t({ en: "Design, in every dimension.", ar: "تصميم في كل بُعد." })}</h2><p>{t({ en: "A considered approach to spaces, interiors and the environments around them.", ar: "نهج مدروس للمساحات والديكورات والبيئات المحيطة." })}</p></div>
+        <div className="numbered-portfolio">
+          {services.slice(0, 3).map((service, index) => (
+            <Link className={`portfolio-tile portfolio-tile-${index + 1}`} to="/services" key={service.id}>
+              <div className="portfolio-visual"><ConceptImage src={service.image} alt={t(service.title)} variant={index === 0 ? "perspective" : index === 1 ? "plan" : "elevation"} width={760} height={900} /><span className="tile-number">0{index + 1}/</span><span className="tile-open"><ArrowUpRight size={18} /></span></div>
+              <div className="tile-caption"><h3>{t(service.title)}</h3><span>0{index + 1} / 03</span></div>
+            </Link>
+          ))}
+        </div>
+        <p className="image-status">{t({ en: "Project photography will appear here when approved FARC images are available.", ar: "ستُعرض صور المشاريع هنا عند توفر صور فارك المعتمدة." })}</p>
+      </section>
+
+      <section className="philosophy-band">
+        <BrandPattern className="philosophy-pattern" />
+        <div className="philosophy-copy"><span className="section-kicker">02 / {t({ en: "PHILOSOPHY & DESIGN METHODOLOGY", ar: "الفلسفة ومنهجية التصميم" })}</span><h2>{t({ en: "From site to specification.", ar: "من الموقع إلى المواصفات." })}</h2><p>{t({ en: "A clear sequence connects site understanding, spatial design, detailed drawings and material selection.", ar: "تسلسل واضح يربط فهم الموقع والتصميم المكاني والمخططات التفصيلية واختيار المواد." })}</p></div>
+        <div className="study-board">
+          <div className="method-plan"><BlueprintArt variant="plan" /><span className="plan-tag">SCALE 1:100 · NORTH ↑</span><span className="plan-grid-label">A—N / 01—08</span></div>
+          <div className="method-details">
+            <div className="material-card"><span>FARC / MATERIAL PALETTE</span><div className="material-swatches"><i /><i /><i /><i /></div></div>
+            <ol className="workflow-list">
+              <li><span>{t({ en: "PHASE 01 / 20 WORKING DAYS", ar: "المرحلة ٠١ / ٢٠ يوم عمل" })}</span><strong>{t({ en: "Site inspection, moodboard & furniture layout", ar: "معاينة الموقع ولوحة الإلهام وتوزيع الأثاث" })}</strong></li>
+              <li><span>{t({ en: "PHASE 02 / 50 WORKING DAYS", ar: "المرحلة ٠٢ / ٥٠ يوم عمل" })}</span><strong>{t({ en: "3D spatial design & detailed drawings", ar: "التصميم المكاني ثلاثي الأبعاد والمخططات التفصيلية" })}</strong></li>
+              <li><span>{t({ en: "PHASE 03 / 20 WORKING DAYS", ar: "المرحلة ٠٣ / ٢٠ يوم عمل" })}</span><strong>{t({ en: "Material specifications & sourcing", ar: "مواصفات المواد وتوريدها" })}</strong></li>
+              <li className="workflow-total"><span>{t({ en: "TOTAL", ar: "الإجمالي" })}</span><strong>{t({ en: "90 working days", ar: "٩٠ يوم عمل" })}</strong></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section className="editorial-section services-editorial">
+        <div className="section-topline"><span>03 / {t({ en: "WHAT WE DO", ar: "ماذا نقدم" })}</span><Link to="/services">{t({ en: "All services", ar: "كل الخدمات" })}<ArrowUpRight size={15} /></Link></div>
+        <div className="editorial-heading"><h2>{t({ en: "A connected practice.", ar: "خبرات متكاملة." })}</h2><p>{t({ en: "One coordinated process across design and delivery.", ar: "عملية متناسقة من التصميم إلى التنفيذ." })}</p></div>
+        <div className="numbered-services">{services.map((service, index) => <Link to="/services" className="numbered-service" key={service.id}><span>0{index + 1}/</span><h3>{t(service.title)}</h3><ArrowUpRight size={17} /></Link>)}</div>
+      </section>
+
+      <section className="journal-section">
+        <div className="section-topline"><span>04 / {t({ en: "DESIGN JOURNAL", ar: "دفتر التصميم" })}</span><Link to="/about">{t({ en: "Inside our process", ar: "داخل منهجيتنا" })}<ArrowUpRight size={15} /></Link></div>
+        <div className="journal-strip"><article className="journal-item"><div className="journal-visual journal-plan"><span>01</span><i /><i /><i /></div><p>{t({ en: "Spatial planning", ar: "تخطيط المساحات" })}</p></article><article className="journal-item"><div className="journal-visual journal-material"><span>02</span><i /><i /><i /></div><p>{t({ en: "Material studies", ar: "دراسة المواد" })}</p></article><article className="journal-item"><div className="journal-visual journal-lines"><span>03</span><i /><i /><i /></div><p>{t({ en: "Design development", ar: "تطوير التصميم" })}</p></article></div>
+      </section>
+      <ContactCTA />
+    </>
+  );
+}
+
+export function LegacyHomePage() {
   const { t } = useLanguage();
   const icons = [DraftingCompass, Armchair, Trees];
   return (
     <>
       <section className="hero">
-        <img
+        <ConceptImage
           src={images.villa}
           alt={t({
             en: "Illustrative contemporary limestone villa with a reflecting pool and palm trees",
             ar: "تصور لفيلا معاصرة من الحجر الجيري مع بركة عاكسة وأشجار نخيل",
           })}
-          fetchPriority="high"
-          width="1672"
-          height="940"
+          width={1672}
+          height={940}
         />
         <div className="container-studio hero-inner animate-in">
           <div className="eyebrow">
@@ -213,15 +309,14 @@ export function HomePage() {
       </section>
       <section className="section approach-band">
         <div className="container-studio approach-grid">
-          <img
+          <ConceptImage
             src={images.interior}
             alt={t({
               en: "Illustrative interior with natural materials and courtyard views",
               ar: "تصور داخلي بمواد طبيعية وإطلالة على الفناء",
             })}
-            loading="lazy"
-            width="720"
-            height="540"
+            width={720}
+            height={540}
           />
           <div className="approach-content">
             <SectionLabel number="04">{t({ en: "Our approach", ar: "نهجنا" })}</SectionLabel>
@@ -297,15 +392,15 @@ export function AboutPage() {
         description={companyIntro}
       />
       <div className="container-studio">
-        <img
+        <ConceptImage
           className="wide-image"
           src={images.villa}
           alt={t({
             en: "Illustrative stone villa reflecting FARC’s architectural design focus",
             ar: "تصور لفيلا حجرية يعكس الاهتمام بالتصميم المعماري",
           })}
-          width="1672"
-          height="940"
+          width={1672}
+          height={940}
         />
         <p className="project-note">{t(conceptNotice)}</p>
       </div>
@@ -363,12 +458,11 @@ export function ServicesPage() {
       <div className="container-studio">
         {services.map((s, i) => (
           <article className="service-detail" key={s.id}>
-            <img
+            <ConceptImage
               src={s.image}
               alt={t(s.title) + " — " + t({ en: "illustrative image", ar: "صورة توضيحية" })}
-              loading={i === 0 ? "eager" : "lazy"}
-              width="720"
-              height="540"
+              width={720}
+              height={540}
             />
             <div>
               <SectionLabel number={`0${i + 1}`}>
@@ -397,9 +491,9 @@ export function ProjectsPage() {
     <>
       <PageTop
         label={{ en: "Projects & perspectives", ar: "مشاريع ورؤى" }}
-        title={{ en: "Spaces, thoughtfully imagined.", ar: "مساحات نتخيلها بعناية." }}
+        title={{ en: "Selected work.", ar: "أعمال مختارة." }}
         description={{
-          en: "Explore illustrative design concepts across architecture, interiors and landscape. Our verified project portfolio will be added here.",
+          en: "Approved FARC project work will be shown here.",
           ar: "استكشف تصورات تصميمية توضيحية في العمارة والتصميم الداخلي وتنسيق الحدائق. ستُضاف أعمالنا المعتمدة هنا.",
         }}
       />
@@ -485,12 +579,12 @@ export function ProjectPage({ slug }: { slug: string }) {
         <h1>{t(p.title)}</h1>
       </div>
       <div className="container-studio">
-        <img
+        <ConceptImage
           className="wide-image"
           src={p.image}
           alt={t(p.title) + " — illustrative concept"}
-          width="1448"
-          height="1086"
+          width={1448}
+          height={1086}
         />
         <p className="project-note">{t(conceptNotice)}</p>
       </div>
@@ -551,7 +645,7 @@ export function ContactPage() {
                     ar: "ابدأ محادثة مباشرة مع فريق فارك.",
                   })}
                 </p>
-                <p dir="ltr">+966 13 808 2521</p>
+                <p dir="ltr">+966 56 824 4468</p>
                 <Button variant="text" asChild>
                   <a
                     href={whatsappUrl(
@@ -581,7 +675,7 @@ export function ContactPage() {
                 ) : (
                   <p>
                     {t({
-                      en: "Official email address awaiting confirmation. Please contact us on WhatsApp in the meantime.",
+                      en: "Email FARC at info@farc.com.",
                       ar: "عنوان البريد الإلكتروني الرسمي بانتظار التأكيد. يرجى التواصل عبر واتساب في الوقت الحالي.",
                     })}
                   </p>
@@ -609,15 +703,15 @@ export function ContactPage() {
             })}
           </div>
         </div>
-        <img
+        <ConceptImage
           className="contact-photo"
           src={images.garden}
           alt={t({
             en: "Illustrative architectural courtyard and garden",
             ar: "تصور توضيحي لفناء معماري وحديقة",
           })}
-          width="720"
-          height="540"
+          width={720}
+          height={540}
         />
       </section>
     </>

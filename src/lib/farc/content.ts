@@ -1,69 +1,68 @@
-import villa from "@/assets/farc-villa.asset.json";
-import interior from "@/assets/farc-interior.asset.json";
-import garden from "@/assets/farc-garden.asset.json";
 export type Language = "en" | "ar";
 export type Copy = { en: string; ar: string };
 export const contact = {
-  whatsapp: "966138082521",
-  email: "",
+  whatsapp: "966568244468",
+  email: "info@farc.com",
   instagram: "https://www.instagram.com/farc_sa",
   source: "https://www.farc.com.sa/en",
 };
-export const images = { villa: villa.url, interior: interior.url, garden: garden.url };
+// The image metadata points to Lovable-hosted objects that are not present in
+// this deployment. Keep these unset until verified project images are supplied.
+export const images = { villa: null, interior: null, garden: null };
 export const companyIntro: Copy = {
-  en: "FARC is an engineering office with a national team, specializing in design, supervision, engineering consultancy and project management.",
-  ar: "فارك مكتب هندسي بكادر وطني متخصص في تقديم خدمات التصميم والإشراف والاستشارات الهندسية وإدارة المشاريع.",
+  en: "FARC provides architectural and structural design, facade and interior design, spatial planning, design development, engineering supervision and project management.",
+  ar: "تقدم فارك التصميم المعماري والإنشائي، وتصميم الواجهات والديكور الداخلي، والتخطيط المكاني، وتطوير التصميم، والإشراف الهندسي، وإدارة المشاريع.",
 };
 export const services = [
   {
     id: "architecture",
-    title: { en: "Architectural design", ar: "التصميم المعماري" },
+    title: { en: "Architectural & structural design", ar: "التصميم المعماري والإنشائي" },
     description: {
-      en: "Thoughtful planning. Distinctive architecture. Spaces shaped around the way you live.",
-      ar: "تخطيط مدروس وعمارة مميزة ومساحات تستجيب لأسلوب حياتك.",
+      en: "Architectural and structural design, developed around the brief.",
+      ar: "تصميم معماري وإنشائي متكامل وفق متطلبات المشروع.",
     },
     detail: {
-      en: "From initial concepts and spatial planning to a cohesive architectural design, we bring clarity to your vision and attention to every detail.",
-      ar: "من الأفكار الأولية والتخطيط المكاني إلى التصميم المعماري المتكامل، نمنح رؤيتك الوضوح مع الاهتمام بكل التفاصيل.",
+      en: "Architectural and structural design coordinated from concept through detailed development.",
+      ar: "تطوير التصميم المعماري والإنشائي من الفكرة حتى المخططات التفصيلية.",
     },
     image: images.villa,
   },
   {
-    id: "interiors",
-    title: { en: "Interior design", ar: "التصميم الداخلي" },
+    id: "facade-interior",
+    title: { en: "Facade & interior design", ar: "تصميم الواجهات والديكور الداخلي" },
     description: {
-      en: "Considered materials, natural light and a sense of place. Interiors with lasting character.",
-      ar: "مواد مختارة بعناية وإضاءة طبيعية وهوية مميزة، لتصميم داخلي يدوم.",
+      en: "Facade expression and interior spaces, resolved as one design.",
+      ar: "تصميم الواجهات والمساحات الداخلية ضمن رؤية تصميمية واحدة.",
     },
     detail: {
-      en: "An integrated approach to space, finishes and furnishings, balancing everyday functionality with a refined visual language.",
-      ar: "نهج متكامل للمساحات والتشطيبات والأثاث، يوازن بين الوظيفة اليومية واللغة البصرية الراقية.",
+      en: "Facade and interior design coordinated with material, function and context.",
+      ar: "تنسيق الواجهة والديكور الداخلي مع المواد والوظيفة والسياق.",
     },
     image: images.interior,
   },
   {
-    id: "landscape",
-    title: { en: "Landscape design", ar: "تصميم المناظر الطبيعية" },
+    id: "spatial-planning",
+    title: { en: "Spatial planning", ar: "التخطيط المكاني" },
     description: {
-      en: "A dialogue between architecture and nature. Outdoor spaces that feel beautifully connected.",
-      ar: "حوار بين العمارة والطبيعة ومساحات خارجية مترابطة وجميلة.",
+      en: "Clear relationships between spaces, circulation and use.",
+      ar: "تنظيم واضح للعلاقات بين المساحات والحركة والاستخدام.",
     },
     detail: {
-      en: "Courtyards, gardens and outdoor environments conceived as a natural extension of the built space.",
-      ar: "أفنية وحدائق وبيئات خارجية تُصمم لتكون امتداداً طبيعياً للمساحات المبنية.",
+      en: "Spatial planning that organizes functions and movement within the design.",
+      ar: "تخطيط مكاني ينسق الوظائف ومسارات الحركة داخل التصميم.",
     },
     image: images.garden,
   },
   {
-    id: "consultancy",
-    title: { en: "Engineering consultancy", ar: "الاستشارات الهندسية" },
+    id: "design-development",
+    title: { en: "Design development", ar: "تطوير التصميم" },
     description: {
-      en: "Clear technical guidance for confident project decisions.",
-      ar: "إرشاد فني واضح لاتخاذ قرارات مدروسة في مشروعك.",
+      en: "Design decisions carried into coordinated, detailed drawings.",
+      ar: "تطوير قرارات التصميم إلى مخططات تفصيلية منسقة.",
     },
     detail: {
-      en: "Engineering insight to help align design ambitions with technical requirements and project priorities.",
-      ar: "رؤية هندسية تساعد على مواءمة طموحات التصميم مع المتطلبات الفنية وأولويات المشروع.",
+      en: "Developing the design through coordinated documentation and detail resolution.",
+      ar: "تطوير التصميم عبر توثيق منسق وحل التفاصيل.",
     },
     image: images.villa,
   },
@@ -95,15 +94,15 @@ export const services = [
   },
 ];
 export const categories = [
-  { id: "all", en: "All projects", ar: "جميع المشاريع" },
-  { id: "residential", en: "Residential", ar: "سكني" },
-  { id: "interior", en: "Interiors", ar: "تصميم داخلي" },
-  { id: "landscape", en: "Landscape", ar: "تنسيق الحدائق" },
-  { id: "hospitality", en: "Hospitality", ar: "ضيافة" },
-  { id: "commercial", en: "Commercial", ar: "تجاري" },
-  { id: "development", en: "Developments", ar: "تطوير عمراني" },
+  { id: "all", en: "All work", ar: "كل الأعمال" },
+  { id: "architecture", en: "Architecture & structure", ar: "العمارة والإنشاء" },
+  { id: "facade-interior", en: "Facade & interiors", ar: "الواجهات والتصميم الداخلي" },
+  { id: "spatial-planning", en: "Spatial planning", ar: "التخطيط المكاني" },
+  { id: "design-development", en: "Design development", ar: "تطوير التصميم" },
+  { id: "supervision", en: "Engineering supervision", ar: "الإشراف الهندسي" },
+  { id: "management", en: "Project management", ar: "إدارة المشاريع" },
 ];
-export const projects = [
+export const conceptExamples = [
   {
     slug: "stone-residence",
     category: "residential",
@@ -135,7 +134,10 @@ export const projects = [
     },
   },
 ];
-export function whatsappUrl(message = "Hello FARC, I would like to discuss a project.") {
+export type Project = { slug: string; category: string; title: Copy; image: string | null; description: Copy };
+// Add only projects approved by FARC for public presentation.
+export const projects: Project[] = [];
+export function whatsappUrl(message = "Hello FARC — DESIGNERS & MORE, I would like to discuss a project.") {
   return `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 export function categoryName(id: string, lang: Language) {
