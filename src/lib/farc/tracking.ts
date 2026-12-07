@@ -9,6 +9,10 @@ type Fbq = ((...args: unknown[]) => void) & {
 };
 type Ttq = unknown[] & {
   methods: string[];
+  _i?: Record<string, unknown>;
+  _u?: Record<string, string>;
+  _t?: Record<string, number>;
+  _o?: Record<string, unknown>;
   load: (id: string) => void;
   page: () => void;
   track: (name: string, data?: Params) => void;
@@ -119,17 +123,31 @@ function loadTikTok(w: TrackerWindow, id: string) {
     w.TiktokAnalyticsObject = "ttq";
     const ttq = [] as unknown as Ttq;
     ttq.methods = [
-      "page", "track", "identify", "instances", "debug", "on", "off",
-      "once", "ready", "alias", "group", "enableCookie", "disableCookie",
+      "page", "track", "identify", "instances", "debug", "on", "off", "once", "ready",
+      "alias", "group", "enableCookie", "disableCookie",
     ];
+    ttq._i = {};
+    ttq._u = {};
+    ttq._t = {};
+    ttq._o = {};
+    const setAndDefer = (target: Ttq, method: string) => {
+      target[method] = (...args: unknown[]) => target.push([method, ...args]);
+    };
     for (const m of ttq.methods) {
-      ttq[m] = (...args: unknown[]) => {
-        ttq.push([m, ...args]);
-      };
+      setAndDefer(ttq, m);
     }
     ttq.load = (pixelId: string) => {
+      if (ttq._i?.[pixelId]) return;
+      ttq._i ??= {};
+      ttq._u ??= {};
+      ttq._t ??= {};
+      ttq._o ??= {};
+      ttq._i[pixelId] = [];
+      ttq._u[pixelId] = "https://analytics.tiktok.com/i18n/pixel/events.js";
+      ttq._t[pixelId] = Date.now();
+      ttq._o[pixelId] = {};
       injectScript(
-        `https://analytics.tiktok.com/i18n/pixel/events.js?sdkid=${encodeURIComponent(pixelId)}&lib=ttq`,
+        `${ttq._u[pixelId]}?sdkid=${encodeURIComponent(pixelId)}&lib=ttq`,
         "farc-tiktok",
       );
     };
