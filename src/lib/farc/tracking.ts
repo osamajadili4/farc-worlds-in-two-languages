@@ -173,6 +173,8 @@ export function activateTracking(): boolean {
 type VendorOptions = {
   /** TikTok event name to send instead of `name`, e.g. a standard event. */
   tiktokEvent?: string;
+  /** Meta standard event name to send instead of `name`. */
+  metaEvent?: string;
 };
 
 /** Sends an event to every loaded vendor; no-op without consent. */
@@ -193,11 +195,15 @@ export function trackEvent(name: string, params: Params = {}, options: VendorOpt
  */
 export function trackPageView(path: string) {
   if (!hasConsent() || path === lastPageViewPath) return;
+  activateTracking();
   lastPageViewPath = path;
   const w = window as TrackerWindow;
   w.dataLayer = w.dataLayer || [];
   w.dataLayer.push({ event: "page_view", page_path: path });
-  w.gtag?.("event", "page_view", { page_path: path });
+  w.gtag?.("event", "page_view", {
+    page_location: window.location.href,
+    page_title: document.title,
+  });
   w.fbq?.("track", "PageView");
   w.ttq?.page();
 }
