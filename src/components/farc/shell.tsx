@@ -3,7 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowUpRight, Globe2, Menu, X, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "./language";
-import { activateTracking, track, trackPageView, trackWhatsAppClick } from "@/lib/farc/tracking";
+import { activateTracking, hasConsent, track, trackPageView, trackWhatsAppClick } from "@/lib/farc/tracking";
 import { contact, whatsappUrl } from "@/lib/farc/content";
 const navigation = [
   { to: "/", en: "Home", ar: "الرئيسية" },
@@ -51,7 +51,8 @@ export function Shell({ children }: { children: ReactNode }) {
   useEffect(() => {
     const saved = localStorage.getItem("farc-consent");
     setConsent(saved);
-    if (saved === "accepted") activateTracking();
+    // Returning visitor who accepted earlier: start tracking on load.
+    if (hasConsent()) activateTracking();
   }, []);
   useEffect(() => {
     setOpen(false);
