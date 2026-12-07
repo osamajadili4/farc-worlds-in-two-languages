@@ -185,7 +185,8 @@ export function trackEvent(name: string, params: Params = {}, options: VendorOpt
   w.dataLayer = w.dataLayer || [];
   w.dataLayer.push({ event: name, ...params });
   w.gtag?.("event", name, params);
-  w.fbq?.(META_STANDARD.has(name) ? "track" : "trackCustom", name, params);
+  if (options.metaEvent) w.fbq?.("track", options.metaEvent, params);
+  else w.fbq?.(META_STANDARD.has(name) ? "track" : "trackCustom", name, params);
   w.ttq?.track(options.tiktokEvent ?? name, params);
 }
 
@@ -213,6 +214,6 @@ export function trackPageView(path: string) {
 export const track = trackEvent;
 
 export const trackWhatsAppClick = (placement?: string) =>
-  trackEvent("whatsapp_click", placement ? { placement } : {}, { tiktokEvent: "Contact" });
+  trackEvent("whatsapp_click", placement ? { placement } : {}, { tiktokEvent: "Contact", metaEvent: "Contact" });
 export const trackEmailClick = (placement?: string) =>
-  trackEvent("email_click", placement ? { placement } : {}, { tiktokEvent: "Contact" });
+  trackEvent("email_click", placement ? { placement } : {}, { tiktokEvent: "Contact", metaEvent: "Contact" });
