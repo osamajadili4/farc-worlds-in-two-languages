@@ -137,6 +137,41 @@ export const conceptExamples = [
 export type Project = { slug: string; category: string; title: Copy; image: string | null; description: Copy };
 // Add only projects approved by FARC for public presentation.
 export const projects: Project[] = [];
+export type Visual = {
+  id: string;
+  image: "render-villa-arches" | "render-villa-street" | "render-garden-courtyard";
+  alt: Copy;
+  caption: Copy;
+};
+export const visuals: Visual[] = [
+  {
+    id: "arches",
+    image: "render-villa-arches",
+    alt: {
+      en: "3D visualization of a villa entrance framed by tall white arched portals, with landscaped garden and palms",
+      ar: "تصور ثلاثي الأبعاد لمدخل فيلا بإطارات بيضاء مقوسة شاهقة وحديقة ونخيل",
+    },
+    caption: { en: "Villa entrance · 3D visualization", ar: "مدخل فيلا · تصور ثلاثي الأبعاد" },
+  },
+  {
+    id: "street",
+    image: "render-villa-street",
+    alt: {
+      en: "3D visualization of a contemporary villa facade with stone and timber-toned cladding and a rooftop terrace, seen from the street",
+      ar: "تصور ثلاثي الأبعاد لواجهة فيلا معاصرة بكسوة حجرية وتراس علوي من جهة الشارع",
+    },
+    caption: { en: "Villa facade · 3D visualization", ar: "واجهة فيلا · تصور ثلاثي الأبعاد" },
+  },
+  {
+    id: "courtyard",
+    image: "render-garden-courtyard",
+    alt: {
+      en: "3D visualization of a glass-fronted garden courtyard with timber paneling and planting",
+      ar: "تصور ثلاثي الأبعاد لفناء حديقة بواجهة زجاجية وتكسية خشبية ونباتات",
+    },
+    caption: { en: "Garden courtyard · 3D visualization", ar: "فناء حديقة · تصور ثلاثي الأبعاد" },
+  },
+];
 export function whatsappUrl(message = "Hello FARC — DESIGNERS & MORE, I would like to discuss a project.") {
   return `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(message)}`;
 }
