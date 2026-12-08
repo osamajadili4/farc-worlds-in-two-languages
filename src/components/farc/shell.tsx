@@ -3,8 +3,16 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowUpRight, Globe2, Menu, X, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "./language";
-import { FarcWordmark } from "./brand-art";
-import { activateTracking, getConsent, hasConsent, setConsent as saveConsent, track, trackPageView, trackWhatsAppClick } from "@/lib/farc/tracking";
+import { FarcLogo } from "./farc-logo";
+import {
+  activateTracking,
+  getConsent,
+  hasConsent,
+  setConsent as saveConsent,
+  track,
+  trackPageView,
+  trackWhatsAppClick,
+} from "@/lib/farc/tracking";
 import { contact, whatsappUrl } from "@/lib/farc/content";
 const navigation = [
   { to: "/", en: "Home", ar: "الرئيسية" },
@@ -16,7 +24,9 @@ const navigation = [
 export function Logo() {
   return (
     <Link to="/" className="wordmark" aria-label="FARC — DESIGNERS & MORE" dir="ltr">
-      <FarcWordmark />
+      <span className="logo-frame" dir="ltr">
+        <FarcLogo variant="full" aria-hidden="true" role="presentation" />
+      </span>
     </Link>
   );
 }
@@ -111,9 +121,11 @@ export function Shell({ children }: { children: ReactNode }) {
               variant="ghost"
               size="icon"
               className="menu-button"
-              aria-label={open
-                ? t({ en: "Close menu", ar: "إغلاق القائمة" })
-                : t({ en: "Open menu", ar: "فتح القائمة" })}
+              aria-label={
+                open
+                  ? t({ en: "Close menu", ar: "إغلاق القائمة" })
+                  : t({ en: "Open menu", ar: "فتح القائمة" })
+              }
               aria-expanded={open}
               onClick={() => setOpen(!open)}
             >
@@ -122,7 +134,10 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
         </div>
         {open && (
-          <nav className="mobile-nav" aria-label={t({ en: "Mobile navigation", ar: "قائمة الهاتف" })}>
+          <nav
+            className="mobile-nav"
+            aria-label={t({ en: "Mobile navigation", ar: "قائمة الهاتف" })}
+          >
             {navigation.map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)}>
                 {n[lang]}
@@ -207,7 +222,10 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </footer>
       {consent === null && (
-        <aside className="cookie-notice" aria-label={t({ en: "Cookie preferences", ar: "تفضيلات ملفات الارتباط" })}>
+        <aside
+          className="cookie-notice"
+          aria-label={t({ en: "Cookie preferences", ar: "تفضيلات ملفات الارتباط" })}
+        >
           <p>
             {t({
               en: "We use optional analytics cookies to understand visits. They stay off unless you accept. You can change your choice anytime.",
