@@ -337,13 +337,10 @@ export function AboutPage() {
           <article data-reveal={index % 2 ? "end" : "start"} key={index}>
             <p>{imageAlt(paragraph)}</p>
             {index < 2 && (
-              <>
-                <Image
-                  name={index === 0 ? "render-villa-arches" : "render-garden-courtyard"}
-                  alt={imageAlt(about.title)}
-                />
-                <DraftChip />
-              </>
+              <Image
+                name={index === 0 ? "render-villa-arches" : "render-garden-courtyard"}
+                alt={imageAlt(about.title)}
+              />
             )}
           </article>
         ))}

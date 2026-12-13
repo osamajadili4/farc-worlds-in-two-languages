@@ -12,12 +12,9 @@ export function MotionEffects() {
     if (!motionIsActive(true, reduced)) return () => root.classList.remove("js", "motion-enabled");
     root.classList.add("motion-enabled");
     let seen = false;
-    let logoSeen = false;
     try {
       seen = sessionStorage.getItem("farc-intro-seen") === "1";
       if (!seen) sessionStorage.setItem("farc-intro-seen", "1");
-      logoSeen = sessionStorage.getItem("farc-logo-seen") === "1";
-      if (!logoSeen) sessionStorage.setItem("farc-logo-seen", "1");
     } catch {
       /* Session storage is optional. */
     }
@@ -25,7 +22,6 @@ export function MotionEffects() {
       setIntro(true);
       window.setTimeout(() => setIntro(false), 1100);
     }
-    if (!logoSeen) root.classList.add("logo-animate");
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
@@ -73,7 +69,7 @@ export function MotionEffects() {
       revealObserver.disconnect();
       window.removeEventListener("pointermove", onMove);
       cancelAnimationFrame(frame);
-      root.classList.remove("js", "motion-enabled", "logo-animate");
+      root.classList.remove("js", "motion-enabled");
     };
   }, []);
   return (
