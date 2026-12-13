@@ -1,27 +1,83 @@
+import manifest from "@/assets/projects/images.manifest.json";
+
 /**
- * FARC site content — single source of truth for the redesigned site.
+ * FARC site content — single source of truth for the site.
  * Arabic text comes verbatim from FARC's "محتوى الموقع" document.
- * English is a DRAFT translation and stays hidden until `englishEnabled` is true.
- * Entries marked `proposed` are UI labels that are NOT in FARC's document.
+ * English is a translation kept hidden until `englishEnabled` is true.
+ * Entries marked `proposed` are UI labels that are not in FARC's document.
  */
 export type Localized = { ar: string; en: string };
-export type ImageName = "render-villa-arches" | "render-villa-street" | "render-garden-courtyard";
+
+/** Every image name comes from images.manifest.json, so a typo in a name fails the type check. */
+export type ImageName = keyof typeof manifest;
+const withPrefix = (prefix: string): ImageName[] =>
+  (Object.keys(manifest) as ImageName[]).filter((n) => n.startsWith(prefix)).sort();
+
+/** r0266-01 is a render with an information card drawn into it; the site shows that data as text. */
+const excluded: ImageName[] = ["r0266-01"];
+/**
+ * Renders that show a building-name sign or clear third-party brand logos. They stay in the
+ * repository but are not shown until FARC confirms they may be published.
+ */
+const heldForReview: ImageName[] = [
+  "r0266-07",
+  "r0266-08",
+  "r0266-09",
+  "r0266-10",
+  "r0266-11",
+  "r0266-12",
+  "r0266-13",
+  "r0266-17",
+  "r0266-18",
+  "r0266-19",
+];
+const isPublic = (n: ImageName) => !excluded.includes(n) && !heldForReview.includes(n);
+
+/** Hand-ordered first, then every other public image of FARC's largest project. */
+const showcase: ImageName[] = [
+  "r0266-03",
+  "r0266-02",
+  "r0266-14",
+  "r0266-20",
+  "r0266-23",
+  "r0266-26",
+  "r0266-29",
+  "r0266-32",
+];
+export const projectImages: ImageName[] = [
+  ...showcase,
+  ...withPrefix("r0266-").filter((n) => isPublic(n) && !showcase.includes(n)),
+];
+export const interiorImages: ImageName[] = withPrefix("interior-");
 
 export const flags = {
   /** English UI/content stays hidden until the Arabic is approved. */
   englishEnabled: false,
-  /** Shows a small "preliminary version" marker and labels placeholder imagery. */
-  draftMode: true,
 } as const;
-export const shouldShowDraft = (isDraft: boolean, draftMode: boolean = flags.draftMode) =>
-  draftMode || !isDraft;
-export const privacyTitle: Localized = {
-  ar: "\u0633\u064a\u0627\u0633\u0629 \u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629",
-  en: "Privacy policy",
+
+export const heroImage: ImageName = "r0266-03";
+/** Home page: three full-bleed bands (counter 1 / 3 ... 3 / 3). */
+export const featuredBands: ImageName[] = ["r0266-14", "r0266-20", "r0266-23"];
+/** Same camera view at day, dusk and night: used for the scroll crossfade section. */
+export const timeOfDay = {
+  day: "r0266-02" as ImageName,
+  dusk: "r0266-03" as ImageName,
+  night: "r0266-04" as ImageName,
+  labels: {
+    day: { ar: "نهاراً", en: "Day" }, // proposed
+    dusk: { ar: "غروباً", en: "Dusk" }, // proposed
+    night: { ar: "ليلاً", en: "Night" }, // proposed
+  },
+} as const;
+/** Hero image of each inner page. */
+export const pageImages: Record<"about" | "services" | "projects" | "contact", ImageName> = {
+  about: "r0266-26",
+  services: "r0266-14",
+  projects: "r0266-02",
+  contact: "r0266-05",
 };
 
-export const draftLabel: Localized = { ar: "نسخة أولية للعرض", en: "Preliminary preview" };
-export const draftImageLabel: Localized = { ar: "صورة مؤقتة", en: "Placeholder image" };
+export const privacyTitle: Localized = { ar: "سياسة الخصوصية", en: "Privacy policy" }; // proposed label
 
 export const nav = [
   { id: "home", to: "/", label: { ar: "الرئيسية", en: "Home" } }, // proposed label
@@ -94,8 +150,7 @@ export const services = {
         ar: "تقديم المشورة الفنية ودراسة متطلبات المشاريع، ومساعدة العملاء على تقييم الخيارات واتخاذ قرارات مدروسة تتناسب مع أهدافهم.",
         en: "Technical advice and study of project requirements, helping clients evaluate options and make well-considered decisions that suit their objectives.",
       },
-      image: "render-villa-arches" as ImageName, // placeholder until FARC approves service imagery
-      objectPosition: "30% 50%",
+      images: ["r0266-05"],
     },
     {
       id: "engineering-design",
@@ -104,8 +159,9 @@ export const services = {
         ar: "إعداد التصاميم والمخططات الهندسية بما يراعي احتياجات المشروع، ويحقق التكامل بين الجوانب الجمالية والوظيفية والمتطلبات الفنية.",
         en: "Preparing engineering designs and drawings that respond to the project's needs and integrate aesthetic, functional and technical requirements.",
       },
-      image: "render-villa-street" as ImageName,
-      objectPosition: "50% 40%",
+      /** Different views of FARC's largest project are shown in this section. */
+      images: projectImages,
+      projectId: "r0266",
     },
     {
       id: "interior-design",
@@ -114,8 +170,7 @@ export const services = {
         ar: "تطوير مساحات داخلية تعبّر عن هوية المستخدم واحتياجاته، من خلال توزيع مدروس للفراغات وتناسق المواد والألوان والإضاءة، بما يحقق الراحة وكفاءة الاستخدام.",
         en: "Developing interior spaces that express the user's identity and needs, through considered spatial planning and coordinated materials, colors and lighting, for comfort and efficient use.",
       },
-      image: "render-garden-courtyard" as ImageName,
-      objectPosition: "50% 50%",
+      images: interiorImages,
     },
     {
       id: "supervision",
@@ -124,8 +179,7 @@ export const services = {
         ar: "متابعة الأعمال في الموقع ومراجعة مدى توافقها مع المخططات والمواصفات المعتمدة، ورصد الملاحظات الفنية ومتابعة معالجتها ضمن نطاق الإشراف المتفق عليه.",
         en: "Following up on site works and reviewing their conformity with approved drawings and specifications, recording technical observations and following their resolution within the agreed scope of supervision.",
       },
-      image: "render-villa-arches" as ImageName,
-      objectPosition: "75% 55%",
+      images: ["r0266-30"],
     },
     {
       id: "project-management",
@@ -134,8 +188,7 @@ export const services = {
         ar: "تنظيم مراحل المشروع والتنسيق بين أطرافه، ومتابعة التقدم والجداول الزمنية والتكاليف والجودة، بما يدعم سير العمل وتحقيق الأهداف المحددة.",
         en: "Organizing project phases and coordinating between parties, tracking progress, schedules, costs and quality to support workflow and the achievement of defined objectives.",
       },
-      image: "render-villa-street" as ImageName,
-      objectPosition: "20% 60%",
+      images: ["r0266-29"],
     },
   ],
 } as const;
@@ -154,12 +207,14 @@ export const portfolio = {
   ],
   /** Spec labels requested in FARC's voice notes; wording is proposed. */
   specLabels: {
+    type: { ar: "النوع", en: "Type" }, // proposed
     location: { ar: "الموقع", en: "Location" },
     area: { ar: "مساحة البناء", en: "Building area" },
     scope: { ar: "نطاق مساهمتنا", en: "Our contribution" },
     stage: { ar: "المرحلة", en: "Stage" },
     areaUnit: { ar: "م²", en: "m²" },
   },
+  /** Only shown when a project sets `status`. */
   statusLabels: {
     built: { ar: "منفّذ", en: "Completed" },
     inProgress: { ar: "قيد التنفيذ", en: "In progress" },
@@ -172,53 +227,46 @@ export type ProjectStatus = "built" | "inProgress" | "design" | "visualization";
 export type Project = {
   id: string;
   featured?: boolean;
-  /** true = placeholder shown only while flags.draftMode is on. */
-  draft: boolean;
   image: ImageName;
-  gallery?: ImageName[];
+  gallery: ImageName[];
   title: Localized;
-  status: ProjectStatus;
-  /** Optional fields: omit from the UI when null. */
+  /** Optional fields: omitted from the UI when null. */
+  type: Localized | null;
+  status: ProjectStatus | null;
   location: Localized | null;
   buildingAreaM2: number | null;
   scope: Localized | null;
   stage: Localized | null;
 };
 
-/**
- * Placeholder projects for the preliminary preview only. Replace with the real list
- * (first entry = FARC's largest project, which they want to lead with).
- */
+/** Building area as shown on the site, e.g. "٢١٬٣٠٠ م²". */
+export function formatArea(m2: number, lang: "ar" | "en" = "ar"): string {
+  const n = new Intl.NumberFormat(lang === "ar" ? "ar-SA" : "en-US").format(m2);
+  return `${n} ${portfolio.specLabels.areaUnit[lang]}`;
+}
+
+/** First project = FARC's largest project, the one they lead with. */
 export const projects: Project[] = [
   {
-    id: "draft-1",
+    id: "r0266",
     featured: true,
-    draft: true,
-    image: "render-villa-arches",
-    title: { ar: "مشروع سكني (نموذج مؤقت)", en: "Residential project (placeholder)" },
-    status: "visualization",
-    location: null,
-    buildingAreaM2: null,
+    image: heroImage,
+    gallery: projectImages,
+    title: { ar: "مشروع تجاري – إداري", en: "Commercial – administrative project" },
+    type: { ar: "تجاري – إداري", en: "Commercial – administrative" },
+    status: null,
+    location: { ar: "سيهات", en: "Saihat" },
+    buildingAreaM2: 21300,
     scope: null,
     stage: null,
   },
   {
-    id: "draft-2",
-    draft: true,
-    image: "render-villa-street",
-    title: { ar: "فيلا سكنية (نموذج مؤقت)", en: "Villa (placeholder)" },
-    status: "visualization",
-    location: null,
-    buildingAreaM2: null,
-    scope: null,
-    stage: null,
-  },
-  {
-    id: "draft-3",
-    draft: true,
-    image: "render-garden-courtyard",
-    title: { ar: "فناء وحديقة (نموذج مؤقت)", en: "Courtyard (placeholder)" },
-    status: "visualization",
+    id: "interior",
+    image: "interior-staircase-tree",
+    gallery: interiorImages,
+    title: { ar: "نماذج من التصميم الداخلي", en: "Interior design work" },
+    type: { ar: "تصميم داخلي", en: "Interior design" },
+    status: null,
     location: null,
     buildingAreaM2: null,
     scope: null,
@@ -232,7 +280,7 @@ export const accreditations = {
     ar: "نعرض فيما يلي الجهات الواردة ضمن اعتمادات المكتب:",
     en: "Below are the bodies included in the office's accreditations:",
   },
-  /** Text only. No official logos without written permission; registration numbers pending. */
+  /** Text only: official logos are not used without written permission. */
   items: [
     { ar: "الهيئة السعودية للمهندسين.", en: "Saudi Council of Engineers." },
     { ar: "وزارة البلديات والإسكان.", en: "Ministry of Municipalities and Housing." },
@@ -240,7 +288,7 @@ export const accreditations = {
   ],
 } as const;
 
-/** Urban planning section: title is from the document; text and image are pending from FARC. */
+/** Urban planning section: rendered only when `intro` or `image` is set. */
 export const planning = {
   title: { ar: "التخطيط العمراني", en: "Urban planning" },
   intro: null as Localized | null,
@@ -276,12 +324,11 @@ export const contact = {
     ar: "المملكة العربية السعودية – الدمام – شارع الملك عبد العزيز – برج مهنا للأعمال – الدور الرابع – مكتب 403",
     en: "Saudi Arabia – Dammam – King Abdulaziz Street – Mahna Business Tower – 4th Floor – Office 403",
   },
-  /** Landline per FARC's document; also used for the WhatsApp link by decision. */
+  /** Landline per FARC's document; also used for the WhatsApp link. */
   phoneDisplay: "+966 13 808 2521",
   phoneTel: "+966138082521",
-  /** Digits only for wa.me. Landline: WhatsApp may not be registered on it. Confirm with FARC. */
+  /** Digits only, for wa.me. */
   whatsappNumber: "966138082521",
-  whatsappNeedsConfirmation: true,
   whatsappMessage: {
     ar: "مرحباً فارك، أرغب في الاستفسار عن خدماتكم.", // proposed
     en: "Hello FARC, I would like to enquire about your services.",

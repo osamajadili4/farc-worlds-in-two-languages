@@ -195,7 +195,7 @@
   },
   "r0266-01": {
     "aspect": "6250/3519",
-    "maxWidth": 2560,
+    "maxWidth": 1920,
     "placeholder": "#736f6c",
     "variants": [
       {
@@ -215,12 +215,6 @@
         "width": 1920,
         "height": 1081,
         "bytes": 268678
-      },
-      {
-        "file": "r0266-01-2560.webp",
-        "width": 2560,
-        "height": 1441,
-        "bytes": 394398
       }
     ]
   },
@@ -288,7 +282,7 @@
   },
   "r0266-04": {
     "aspect": "6250/3519",
-    "maxWidth": 1920,
+    "maxWidth": 2560,
     "placeholder": "#4d3c29",
     "variants": [
       {
@@ -308,12 +302,18 @@
         "width": 1920,
         "height": 1081,
         "bytes": 371346
+      },
+      {
+        "file": "r0266-04-2560.webp",
+        "width": 2560,
+        "height": 1441,
+        "bytes": 535514
       }
     ]
   },
   "r0266-05": {
     "aspect": "6250/3519",
-    "maxWidth": 1920,
+    "maxWidth": 2560,
     "placeholder": "#7e8384",
     "variants": [
       {
@@ -333,6 +333,12 @@
         "width": 1920,
         "height": 1081,
         "bytes": 426156
+      },
+      {
+        "file": "r0266-05-2560.webp",
+        "width": 2560,
+        "height": 1441,
+        "bytes": 637190
       }
     ]
   },
@@ -538,7 +544,7 @@
   },
   "r0266-14": {
     "aspect": "6250/3519",
-    "maxWidth": 1920,
+    "maxWidth": 2560,
     "placeholder": "#7d7e77",
     "variants": [
       {
@@ -558,6 +564,12 @@
         "width": 1920,
         "height": 1081,
         "bytes": 513600
+      },
+      {
+        "file": "r0266-14-2560.webp",
+        "width": 2560,
+        "height": 1441,
+        "bytes": 759886
       }
     ]
   },
@@ -688,7 +700,7 @@
   },
   "r0266-20": {
     "aspect": "6250/3519",
-    "maxWidth": 1920,
+    "maxWidth": 2560,
     "placeholder": "#909492",
     "variants": [
       {
@@ -708,6 +720,12 @@
         "width": 1920,
         "height": 1081,
         "bytes": 395204
+      },
+      {
+        "file": "r0266-20-2560.webp",
+        "width": 2560,
+        "height": 1441,
+        "bytes": 603198
       }
     ]
   },
@@ -763,7 +781,7 @@
   },
   "r0266-23": {
     "aspect": "6250/3519",
-    "maxWidth": 1920,
+    "maxWidth": 2560,
     "placeholder": "#818176",
     "variants": [
       {
@@ -783,6 +801,12 @@
         "width": 1920,
         "height": 1081,
         "bytes": 462430
+      },
+      {
+        "file": "r0266-23-2560.webp",
+        "width": 2560,
+        "height": 1441,
+        "bytes": 700676
       }
     ]
   },
@@ -838,7 +862,7 @@
   },
   "r0266-26": {
     "aspect": "6250/3519",
-    "maxWidth": 1920,
+    "maxWidth": 2560,
     "placeholder": "#80827e",
     "variants": [
       {
@@ -858,6 +882,12 @@
         "width": 1920,
         "height": 1081,
         "bytes": 514372
+      },
+      {
+        "file": "r0266-26-2560.webp",
+        "width": 2560,
+        "height": 1441,
+        "bytes": 763658
       }
     ]
   },
