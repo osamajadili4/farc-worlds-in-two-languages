@@ -1,17 +1,16 @@
-import { images } from "./content";
 import { marketingConfig } from "./tracking";
 export function pageHead(
   title: string,
   description: string,
   path: string,
-  image: string | null = images.villa,
+  image: string | null = null,
 ) {
   const base = marketingConfig.siteUrl.replace(/\/$/, "");
   return {
     meta: [
-      { title: `${title} | FARC Architecture & Engineering` },
+      { title: `${title} | \u0641\u0627\u0631\u0643` },
       { name: "description", content: description },
-      { property: "og:title", content: `${title} | FARC` },
+      { property: "og:title", content: `${title} | \u0641\u0627\u0631\u0643` },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

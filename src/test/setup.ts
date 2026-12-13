@@ -1,10 +1,6 @@
-import "@testing-library/jest-dom/vitest";
+﻿import "@testing-library/jest-dom/vitest";
 
-Object.defineProperty(window, "scrollTo", {
-  writable: true,
-  value: () => {},
-});
-
+Object.defineProperty(window, "scrollTo", { writable: true, value: () => {} });
 Object.defineProperty(window, "matchMedia", {
   writable: true,
   value: (query: string) => ({
@@ -15,6 +11,39 @@ Object.defineProperty(window, "matchMedia", {
     removeListener: () => {},
     addEventListener: () => {},
     removeEventListener: () => {},
-    dispatchEvent: () => {},
+    dispatchEvent: () => false,
   }),
 });
+
+const storage = new Map<string, string>();
+Object.defineProperty(window, "localStorage", {
+  configurable: true,
+  value: {
+    getItem: (key: string) => storage.get(key) ?? null,
+    setItem: (key: string, value: string) => storage.set(key, String(value)),
+    removeItem: (key: string) => storage.delete(key),
+    clear: () => storage.clear(),
+  },
+});
+if (!("showModal" in HTMLDialogElement.prototype))
+  Object.defineProperty(HTMLDialogElement.prototype, "showModal", {
+    value() {
+      this.setAttribute("open", "");
+    },
+  });
+if (!("close" in HTMLDialogElement.prototype))
+  Object.defineProperty(HTMLDialogElement.prototype, "close", {
+    value() {
+      this.removeAttribute("open");
+      this.dispatchEvent(new Event("close"));
+    },
+  });
+if (!("IntersectionObserver" in window))
+  Object.defineProperty(window, "IntersectionObserver", {
+    value: class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  });
+Object.defineProperty(Element.prototype, "scrollIntoView", { configurable: true, value: () => {} });

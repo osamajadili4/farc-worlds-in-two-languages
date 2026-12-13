@@ -6,7 +6,11 @@ const Context = createContext<{
   lang: Language;
   setLang: (lang: Language) => void;
   t: (copy: Copy) => string;
-}>({ lang: flags.englishEnabled ? "en" : "ar", setLang: () => {}, t: (copy) => flags.englishEnabled ? copy.en : copy.ar });
+}>({
+  lang: flags.englishEnabled ? "en" : "ar",
+  setLang: () => {},
+  t: (copy) => (flags.englishEnabled ? copy.en : copy.ar),
+});
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLanguage] = useState<Language>(flags.englishEnabled ? "en" : "ar");
   useEffect(() => {
@@ -24,6 +28,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [lang]);
   function setLang(value: Language) {
     if (!flags.englishEnabled) return;
+    document.documentElement.lang = value;
+    document.documentElement.dir = value === "ar" ? "rtl" : "ltr";
     setLanguage(value);
     try {
       window.localStorage.setItem("farc-language", value);

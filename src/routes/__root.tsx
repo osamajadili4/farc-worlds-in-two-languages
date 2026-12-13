@@ -23,9 +23,7 @@ function NotFoundComponent() {
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">الصفحة غير موجودة</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          تعذر العثور على الصفحة المطلوبة.
-        </p>
+        <p className="mt-2 text-sm text-muted-foreground">تعذر العثور على الصفحة المطلوبة.</p>
         <div className="mt-6">
           <Link
             to="/"
@@ -49,9 +47,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          تعذر تحميل الصفحة
-        </h1>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">تعذر تحميل الصفحة</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           حدث خطأ. يرجى المحاولة مجدداً أو العودة للرئيسية.
         </p>
@@ -92,7 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: about.paragraphs[0].ar,
       },
       { name: "author", content: "FARC" },
-      { property: "og:title", content: "FARC â€” DESIGNERS & MORE" },
+      { property: "og:title", content: `${about.title.ar} | فارك` },
       {
         property: "og:description",
         content: about.paragraphs[0].ar,
@@ -127,7 +123,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang={flags.englishEnabled ? "en" : "ar"} dir={flags.englishEnabled ? "ltr" : "rtl"} suppressHydrationWarning>
+    <html
+      lang={flags.englishEnabled ? "en" : "ar"}
+      dir={flags.englishEnabled ? "ltr" : "rtl"}
+      suppressHydrationWarning
+    >
       <head>
         <HeadContent />
       </head>
@@ -153,5 +153,3 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
-
-

@@ -13,6 +13,12 @@ export const flags = {
   /** Shows a small "preliminary version" marker and labels placeholder imagery. */
   draftMode: true,
 } as const;
+export const shouldShowDraft = (isDraft: boolean, draftMode: boolean = flags.draftMode) =>
+  draftMode || !isDraft;
+export const privacyTitle: Localized = {
+  ar: "\u0633\u064a\u0627\u0633\u0629 \u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629",
+  en: "Privacy policy",
+};
 
 export const draftLabel: Localized = { ar: "نسخة أولية للعرض", en: "Preliminary preview" };
 export const draftImageLabel: Localized = { ar: "صورة مؤقتة", en: "Placeholder image" };

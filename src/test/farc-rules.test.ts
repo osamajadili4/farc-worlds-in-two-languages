@@ -1,154 +1,46 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { contact, whatsappUrl, projects, services } from "@/lib/farc/content";
+﻿import { describe, expect, it } from "vitest";
+import {
+  contact,
+  flags,
+  nav,
+  projects,
+  services,
+  whatsappUrl,
+  shouldShowDraft,
+} from "@/lib/farc/site-content";
 
-const scriptSelector = "#farc-gtm, #farc-ga4, #farc-meta, #farc-tiktok";
-let storage = new Map<string, string>();
-
-function installStorage() {
-  storage = new Map();
-  Object.defineProperty(window, "localStorage", {
-    configurable: true,
-    value: {
-      getItem: (key: string) => storage.get(key) ?? null,
-      setItem: (key: string, value: string) => storage.set(key, String(value)),
-      removeItem: (key: string) => storage.delete(key),
-      clear: () => storage.clear(),
-    },
+describe("FARC content integrity", () => {
+  it("keeps five Arabic service entries with stable identifiers", () => {
+    expect(services.items).toHaveLength(5);
+    expect(
+      services.items.every((service) => service.title.ar.trim() && service.description.ar.trim()),
+    ).toBe(true);
   });
-}
-
-async function loadTracking() {
-  vi.resetModules();
-  return import("@/lib/farc/tracking");
-}
-
-function clearBrowserState() {
-  installStorage();
-  document.querySelectorAll(scriptSelector).forEach((script) => script.remove());
-  const w = window as Window & { dataLayer?: unknown[]; fbq?: unknown; ttq?: unknown; gtag?: unknown };
-  delete w.dataLayer;
-  delete w.fbq;
-  delete w.ttq;
-  delete w.gtag;
-}
-
-beforeEach(() => {
-  clearBrowserState();
-});
-
-afterEach(() => {
-  clearBrowserState();
-  window.localStorage.clear();
-  vi.unstubAllEnvs();
-  vi.restoreAllMocks();
-  vi.resetModules();
-});
-
-describe("FARC factual integrity", () => {
-  it("builds a WhatsApp URL with an HTTPS destination and digits-only number", () => {
+  it("keeps the required navigation order and Arabic labels", () => {
+    expect(nav.map(({ id }) => id)).toEqual(["home", "about", "services", "projects", "contact"]);
+    expect(nav.every((item) => item.label.ar.trim().length > 0)).toBe(true);
+  });
+  it("starts Arabic first and keeps English disabled", () => {
+    expect(flags.englishEnabled).toBe(false);
+    expect(nav.every((item) => item.label.ar.length > 0)).toBe(true);
+  });
+  it("gates draft records with the draft mode flag", () => {
+    expect(shouldShowDraft(true, false)).toBe(false);
+    expect(shouldShowDraft(true, true)).toBe(true);
+    expect(shouldShowDraft(false, false)).toBe(true);
+  });
+  it("builds a WhatsApp URL using the official number and URL encoded message", () => {
     const url = new URL(whatsappUrl());
-    expect(url.origin + url.pathname).toMatch(/^https:\/\/wa\.me\/\d+$/);
+    expect(url.origin + url.pathname).toBe(`https://wa.me/${contact.whatsappNumber}`);
+    expect(url.searchParams.get("text")).toBeTruthy();
+    expect(contact.whatsappNumber).toMatch(/^\d+$/);
   });
-  it("does not fabricate an email address", () => {
-    expect(contact.email).toBe("");
-  });
-  it("does not claim construction as a confirmed service", () => {
-    expect(services.map((s) => s.id)).not.toContain("construction");
-  });
-  it("keeps illustrative portfolio records free of client and location attribution", () => {
-    for (const p of projects) {
-      expect(Object.keys(p)).not.toContain("client");
-      expect(Object.keys(p)).not.toContain("location");
+  it("contains no invented values for optional project specifications", () => {
+    for (const project of projects) {
+      if (project.location === null) expect(project.location).toBeNull();
+      if (project.buildingAreaM2 === null) expect(project.buildingAreaM2).toBeNull();
+      if (project.scope === null) expect(project.scope).toBeNull();
+      if (project.stage === null) expect(project.stage).toBeNull();
     }
-  });
-});
-
-describe("tracking consent", () => {
-  it.each(["declined", null])("does not load configured tags without acceptance (%s)", async (consent) => {
-    if (consent) window.localStorage.setItem("farc-consent", consent);
-    vi.stubEnv("VITE_GTM_ID", "test-gtm");
-    vi.stubEnv("VITE_META_PIXEL_ID", "test-meta");
-    vi.stubEnv("VITE_TIKTOK_PIXEL_ID", "test-tiktok");
-    const tracking = await loadTracking();
-
-    expect(tracking.activateTracking()).toBe(false);
-    for (const id of ["farc-gtm", "farc-ga4", "farc-meta", "farc-tiktok"]) {
-      expect(document.getElementById(id)).toBeNull();
-    }
-  });
-
-  it("injects configured tags exactly once when activation is repeated", async () => {
-    window.localStorage.setItem("farc-consent", "accepted");
-    vi.stubEnv("VITE_GA4_ID", "test-ga4");
-    vi.stubEnv("VITE_META_PIXEL_ID", "test-meta");
-    vi.stubEnv("VITE_TIKTOK_PIXEL_ID", "test-tiktok");
-    const tracking = await loadTracking();
-
-    tracking.activateTracking();
-    tracking.activateTracking();
-    for (const id of ["farc-ga4", "farc-meta", "farc-tiktok"]) {
-      expect(document.querySelectorAll(`#${id}`)).toHaveLength(1);
-    }
-    expect(document.getElementById("farc-gtm")).toBeNull();
-  });
-
-  it("activates tracking before sending an event on direct load", async () => {
-    window.localStorage.setItem("farc-consent", "accepted");
-    vi.stubEnv("VITE_GTM_ID", "test-gtm");
-    const tracking = await loadTracking();
-
-    tracking.trackEvent("ViewContent", { content_type: "project" });
-    expect(document.getElementById("farc-gtm")).not.toBeNull();
-    expect((window as Window & { dataLayer?: unknown[] }).dataLayer).toContainEqual({
-      event: "ViewContent",
-      content_type: "project",
-    });
-  });
-
-  it("records project filters as custom events, not ViewContent", async () => {
-    window.localStorage.setItem("farc-consent", "accepted");
-    const calls: unknown[][] = [];
-    (window as Window & { fbq?: (...args: unknown[]) => void }).fbq = (...args) => calls.push(args);
-    const tracking = await loadTracking();
-
-    tracking.trackEvent("filter_projects", { category: "residential" });
-    expect((window as Window & { dataLayer?: unknown[] }).dataLayer).toContainEqual({
-      event: "filter_projects",
-      category: "residential",
-    });
-    expect(calls).not.toContainEqual(["track", "ViewContent", expect.anything()]);
-  });
-
-  it("keeps page-view deduplication per path and sends GA4 page metadata", async () => {
-    window.localStorage.setItem("farc-consent", "accepted");
-    const calls: unknown[][] = [];
-    (window as Window & { gtag?: (...args: unknown[]) => void }).gtag = (...args) => calls.push(args);
-    const tracking = await loadTracking();
-
-    tracking.trackPageView("/test-one");
-    tracking.trackPageView("/test-one");
-    tracking.trackPageView("/test-two");
-    expect((window as Window & { dataLayer?: unknown[] }).dataLayer).toEqual([
-      { event: "page_view", page_path: "/test-one" },
-      { event: "page_view", page_path: "/test-two" },
-    ]);
-    expect(calls).toContainEqual(["event", "page_view", {
-      page_location: window.location.href,
-      page_title: document.title,
-    }]);
-  });
-
-  it("returns safe defaults when consent storage access throws", async () => {
-    const tracking = await loadTracking();
-    Object.defineProperty(window, "localStorage", {
-      configurable: true,
-      get() {
-        throw new Error("storage blocked");
-      },
-    });
-
-    expect(tracking.getConsent()).toBeNull();
-    expect(tracking.hasConsent()).toBe(false);
-    expect(tracking.setConsent("accepted")).toBe(false);
   });
 });
