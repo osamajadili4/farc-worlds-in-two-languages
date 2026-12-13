@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { FarcLogo } from "./farc-logo";
 import { useLanguage } from "./language";
 import { MotionEffects } from "./motion-effects";
@@ -62,6 +62,7 @@ export function ContactCTA({ placement = "home_final" }: { placement?: string })
 
 export function Shell({ children }: { children: ReactNode }) {
   const { lang, setLang } = useLanguage();
+  const navigate = useNavigate();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [menuOpen, setMenuOpen] = useState(false);
   const [consent, setConsentState] = useState<string | null>("unloaded");
@@ -160,7 +161,15 @@ export function Shell({ children }: { children: ReactNode }) {
           </button>
           <nav aria-label={labels.navigation}>
             {nav.map((item, index) => (
-              <Link key={item.id} to={item.to} onClick={() => setMenuOpen(false)}>
+              <Link
+                key={item.id}
+                to={item.to}
+                onClick={(event) => {
+                  event.preventDefault();
+                  setMenuOpen(false);
+                  window.setTimeout(() => navigate({ to: item.to }), 50);
+                }}
+              >
                 <span>{new Intl.NumberFormat("ar").format(index + 1)}</span>
                 {localize(item.label)}
               </Link>

@@ -6,6 +6,8 @@ import {
   flags,
   heroImage,
   featuredBands,
+  timeOfDay,
+  projectImages,
   pageImages,
   hero,
   about,
@@ -151,6 +153,7 @@ function ProjectLightbox({
         <h2>{imageAlt(project.title)}</h2>
         {project.status && <p>{imageAlt(portfolio.statusLabels[project.status])}</p>}
         <div className="spec-row">
+          {project.type && <span>{imageAlt(project.type)}</span>}
           {project.location && (
             <span>
               {imageAlt(portfolio.specLabels.location)}: {imageAlt(project.location)}
@@ -158,8 +161,7 @@ function ProjectLightbox({
           )}
           {project.buildingAreaM2 != null && (
             <span>
-              {imageAlt(portfolio.specLabels.area)}: {project.buildingAreaM2}{" "}
-              {imageAlt(portfolio.specLabels.areaUnit)}
+              {imageAlt(portfolio.specLabels.area)}: {formatArea(project.buildingAreaM2)}
             </span>
           )}
           {project.scope && (
@@ -178,9 +180,85 @@ function ProjectLightbox({
   );
 }
 
+function TimeOfDay() {
+  const [active, setActive] = useState(0);
+  const track = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const root = track.current;
+    if (!root) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting)
+            setActive(Number((entry.target as HTMLElement).dataset["timeIndex"]));
+        });
+      },
+      { threshold: 0.6 },
+    );
+    root.querySelectorAll("[data-time-index]").forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
+  const views = [timeOfDay.day, timeOfDay.dusk, timeOfDay.night];
+  const labels = [timeOfDay.labels.day, timeOfDay.labels.dusk, timeOfDay.labels.night];
+  return (
+    <section className="time-of-day" ref={track} aria-label={imageAlt(portfolio.title)}>
+      <div className="time-stage">
+        <div className="time-views">
+          {views.map((name, index) => (
+            <div className={`time-view${active === index ? " is-active" : ""}`} key={name}>
+              <Image name={name} alt={imageAlt(portfolio.title)} sizes="100vw" />
+            </div>
+          ))}
+        </div>
+        <div className="time-labels" aria-live="polite">
+          {labels.map((label, index) => (
+            <span className={active === index ? "is-active" : ""} key={label.ar}>
+              {imageAlt(label)}
+            </span>
+          ))}
+        </div>
+        <span
+          className="time-indicator"
+          style={{ "--active-index": active } as React.CSSProperties}
+        />
+      </div>
+      <div className="time-sentinels" aria-hidden="true">
+        {views.map((view, index) => (
+          <span data-time-index={index} key={view} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function HomePage() {
   const [activeProject, setActiveProject] = useState<number | null>(null);
-  const shown = projects.slice(0, 3);
+  const shown = featuredBands;
+  const gallery = projectImages.map((image) => ({ ...projects[0]!, image }));
+  const [activeBand, setActiveBand] = useState(0);
+  const bandsRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const root = bandsRef.current;
+    if (!root) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const index = Number((entry.target as HTMLElement).dataset["bandIndex"]);
+          setActiveBand(index);
+          if (index > 0)
+            root
+              .querySelectorAll<HTMLElement>("[data-band-index]")
+              [index - 1]?.classList.add("is-covered");
+          const next = root.querySelectorAll<HTMLImageElement>("[data-band-index] img")[index + 1];
+          if (next?.decode) void next.decode().catch(() => undefined);
+        });
+      },
+      { threshold: 0.55, rootMargin: "120% 0px" },
+    );
+    root.querySelectorAll("[data-band-index]").forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
   return (
     <>
       <section className="editorial-hero">
@@ -219,18 +297,19 @@ export function HomePage() {
           ))}
         </div>
       </section>
-      <section className="featured-projects" data-curtain>
+      <section className="featured-projects" data-curtain ref={bandsRef}>
         <h2>{imageAlt(portfolio.title)}</h2>
-        {shown.map((project, index) => (
+        {shown.map((image, index) => (
           <button
             type="button"
-            key={project.id}
-            className="featured-project"
+            key={image}
+            className={`featured-project${activeBand === index ? " is-visible" : ""}`}
+            data-band-index={index}
             data-cursor={"\u0639\u0631\u0636"}
-            onClick={() => setActiveProject(index)}
+            onClick={() => setActiveProject(projectImages.indexOf(image))}
           >
-            <Image name={project.image} alt={imageAlt(project.title)} sizes="100vw" />
-            <span className="featured-project-title">{imageAlt(project.title)}</span>
+            <Image name={image} alt={imageAlt(projects[0]!.title)} sizes="100vw" />
+            <span className="featured-project-title">{imageAlt(projects[0]!.title)}</span>
             <span className="featured-project-counter">
               {new Intl.NumberFormat("ar").format(index + 1)} /{" "}
               {new Intl.NumberFormat("ar").format(shown.length)}
@@ -260,7 +339,7 @@ export function HomePage() {
       </section>
       {activeProject !== null && (
         <ProjectLightbox
-          items={shown}
+          items={gallery}
           index={activeProject}
           close={() => setActiveProject(null)}
           move={setActiveProject}
@@ -304,9 +383,26 @@ export function AboutPage() {
       <section className="content-section accreditations">
         <h2>{imageAlt(accreditations.title)}</h2>
         <p>{imageAlt(accreditations.intro)}</p>
-        <ul>
-          {accreditations.items.map((item) => (
-            <li key={item.ar}>{imageAlt(item)}</li>
+        <ul className="accreditation-list" data-reveal="start">
+          {accreditations.items.map((item, index) => (
+            <li key={item.ar}>
+              <span className="accreditation-number">
+                {new Intl.NumberFormat("ar", {
+                  minimumIntegerDigits: 2,
+                  useGrouping: false,
+                }).format(index + 1)}
+              </span>
+              <svg aria-hidden="true" viewBox="0 0 48 48">
+                <path
+                  d="M24 3 41 10v12c0 11-7 18-17 23C14 40 7 33 7 22V10l17-7Z"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                />
+                <path d="m16 24 5 5 11-12" fill="none" stroke="currentColor" strokeWidth="2" />
+              </svg>
+              <span>{imageAlt(item).replace(/\.$/, "")}</span>
+            </li>
           ))}
         </ul>
       </section>
@@ -319,6 +415,8 @@ export function ServicesPage() {
   const navigate = useNavigate();
   const hash = useRouterState({ select: (state) => state.location.hash });
   const [active, setActive] = useState<string>(services.items[0]?.id ?? "");
+  const [gallery, setGallery] = useState<Project[] | null>(null);
+  const [galleryIndex, setGalleryIndex] = useState(0);
   useEffect(() => {
     const id = hash;
     if (services.items.some((item) => item.id === id)) setActive(id);
@@ -330,10 +428,27 @@ export function ServicesPage() {
   }
   return (
     <>
-      <PageHero title={imageAlt(services.title)} />
+      <PageHero title={imageAlt(services.title)} image={pageImages.services} />
       <section className="services-accordion">
         {services.items.map((service, index) => {
           const isOpen = active === service.id;
+          const serviceImages: ImageName[] = [...service.images];
+          const galleryItems: Project[] = serviceImages.map((image) => ({
+            id: image,
+            image,
+            gallery: serviceImages,
+            title: service.title,
+            type: null,
+            status: null,
+            location: null,
+            buildingAreaM2: null,
+            scope: null,
+            stage: null,
+          }));
+          const associatedProject =
+            "projectId" in service
+              ? projects.find((project) => project.id === service.projectId)
+              : undefined;
           return (
             <article
               className="service-panel"
@@ -359,9 +474,63 @@ export function ServicesPage() {
               >
                 <div>
                   <div className="service-panel-inner">
-                    <Image name={service.images[0]!} alt={imageAlt(service.title)} />
+                    <div className="service-gallery">
+                      <button
+                        type="button"
+                        className="service-main-image"
+                        onClick={() => {
+                          setGallery(galleryItems);
+                          setGalleryIndex(0);
+                        }}
+                      >
+                        <Image
+                          name={service.images[0]!}
+                          alt={imageAlt(service.title)}
+                          sizes="(min-width:1024px) 50vw, 100vw"
+                        />
+                      </button>
+                      <div className="service-thumbnails">
+                        {serviceImages.slice(0, 6).map((image, imageIndex) => (
+                          <button
+                            type="button"
+                            key={image}
+                            aria-label={`${imageAlt(service.title)} ${new Intl.NumberFormat("ar").format(imageIndex + 1)}`}
+                            onClick={() => {
+                              setGallery(galleryItems);
+                              setGalleryIndex(imageIndex);
+                            }}
+                          >
+                            <Image name={image} alt="" sizes="160px" />
+                          </button>
+                        ))}
+                        {serviceImages.length > 6 && (
+                          <button
+                            className="gallery-more"
+                            type="button"
+                            onClick={() => {
+                              setGallery(galleryItems);
+                              setGalleryIndex(6);
+                            }}
+                          >
+                            +{serviceImages.length - 6}
+                          </button>
+                        )}
+                      </div>
+                    </div>
                     <div>
                       <p>{imageAlt(service.description)}</p>
+                      {associatedProject && (
+                        <p className="service-spec">
+                          {[
+                            associatedProject.type && imageAlt(associatedProject.type),
+                            associatedProject.location && imageAlt(associatedProject.location),
+                            associatedProject.buildingAreaM2 != null &&
+                              formatArea(associatedProject.buildingAreaM2),
+                          ]
+                            .filter(Boolean)
+                            .join(" \u00b7 ")}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -371,6 +540,14 @@ export function ServicesPage() {
         })}
       </section>
       <ContactCTA placement="services_cta" />
+      {gallery && (
+        <ProjectLightbox
+          items={gallery}
+          index={galleryIndex}
+          close={() => setGallery(null)}
+          move={setGalleryIndex}
+        />
+      )}
     </>
   );
 }
@@ -378,9 +555,13 @@ export function ServicesPage() {
 export function ProjectsPage() {
   const [active, setActive] = useState<number | null>(null);
   const shown = projects;
+  const gallery = shown.flatMap((project) =>
+    project.gallery.map((image) => ({ ...project, image })),
+  );
+  const projectStarts = shown.map((project) => gallery.findIndex((item) => item.id === project.id));
   return (
     <>
-      <PageHero title={imageAlt(portfolio.title)} />
+      <PageHero title={imageAlt(portfolio.title)} image={pageImages.projects} />
       <section className="content-section projects-intro">
         {portfolio.intro.map((paragraph, i) => (
           <p key={i}>{imageAlt(paragraph)}</p>
@@ -393,7 +574,7 @@ export function ProjectsPage() {
               type="button"
               className={`project-card${index === 0 ? " project-featured" : ""}`}
               key={project.id}
-              onClick={() => setActive(index)}
+              onClick={() => setActive(projectStarts[index]!)}
             >
               <Image name={project.image} alt={imageAlt(project.title)} />
               <strong>{imageAlt(project.title)}</strong>
@@ -404,6 +585,7 @@ export function ProjectsPage() {
               )}
               <span className="spec-row">
                 {[
+                  project.type && imageAlt(project.type),
                   project.location && imageAlt(project.location),
                   project.buildingAreaM2 != null && formatArea(project.buildingAreaM2),
                   project.scope && imageAlt(project.scope),
@@ -416,6 +598,7 @@ export function ProjectsPage() {
           ))}
         </section>
       )}
+      {projects[0] && <TimeOfDay />}
       {(planning.image || planning.intro) && (
         <section className="content-section planning-section">
           <h2>{imageAlt(planning.title)}</h2>
@@ -426,7 +609,7 @@ export function ProjectsPage() {
       <ContactCTA placement="projects_cta" />
       {active !== null && (
         <ProjectLightbox
-          items={shown}
+          items={gallery}
           index={active}
           close={() => setActive(null)}
           move={setActive}
@@ -440,7 +623,7 @@ export function ContactPage() {
   // WhatsApp currently points to the supplied office landline; its WhatsApp registration needs confirmation.
   return (
     <>
-      <PageHero title={imageAlt(nav[4].label)} />
+      <PageHero title={imageAlt(nav[4].label)} image={pageImages.contact} />
       <section className="contact-grid content-section">
         <address>
           {imageAlt(contact.address)}
