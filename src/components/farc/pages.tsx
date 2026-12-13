@@ -252,9 +252,9 @@ export function HomePage() {
           rel="noreferrer"
           onClick={() => trackWhatsAppClick("home_final")}
         >
-          {imageAlt(finalCta.whatsappLabel)}
+          {imageAlt(hero.primaryCta)}
         </a>
-        <a href={`mailto:${contact.email}`} onClick={() => trackEmailClick("home_final")}>
+        <a href={`mailto:${contact.email}`} dir="ltr" onClick={() => trackEmailClick("home_final")}>
           {contact.email}
         </a>
       </section>
@@ -444,15 +444,21 @@ export function ContactPage() {
       <section className="contact-grid content-section">
         <address>
           {imageAlt(contact.address)}
-          <a href={`tel:${contact.phoneTel}`}>{contact.phoneDisplay}</a>
+          <a href={`tel:${contact.phoneTel}`} dir="ltr">
+            {contact.phoneDisplay}
+          </a>
           <a
             className="button button-primary"
             href={whatsappUrl()}
             onClick={() => trackWhatsAppClick("contact_page")}
           >
-            {imageAlt(finalCta.whatsappLabel)}
+            {imageAlt(hero.primaryCta)}
           </a>
-          <a href={`mailto:${contact.email}`} onClick={() => trackEmailClick("contact_page")}>
+          <a
+            href={`mailto:${contact.email}`}
+            dir="ltr"
+            onClick={() => trackEmailClick("contact_page")}
+          >
             {contact.email}
           </a>
           <a href={contact.instagramUrl} target="_blank" rel="noreferrer">

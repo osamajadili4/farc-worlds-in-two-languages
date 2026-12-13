@@ -168,3 +168,19 @@ html.motion-enabled::view-transition-new(root) { animation-name:route-wipe-in; }
 html.motion-enabled.js .service-panel-content { transition:grid-template-rows .35s ease; }
 html.motion-enabled.js .service-panel-inner > .responsive-image { transition:opacity .3s ease,scale .3s ease; }
 
+
+
+/* Shared Arabic-first reading scale and keyboard navigation. */
+h1 { font-size:clamp(2.25rem,5vw + .5rem,4.75rem); line-height:1.15; font-weight:600; text-wrap:balance; }
+h2 { font-size:clamp(1.75rem,3.2vw + .5rem,3.25rem); line-height:1.2; font-weight:600; text-wrap:balance; }
+h3 { font-size:1.375rem; line-height:1.35; font-weight:600; text-wrap:balance; }
+p { font-size:1.0625rem; line-height:1.9; font-weight:400; text-wrap:pretty; text-align:start; }
+:where(.content-section p,.why-block p,.final-cta p,.service-panel-inner p) { max-inline-size:62ch; }
+:where(.desktop-nav a,.footer-nav a,.mobile-dialog nav a,.service-panel h2 button) { font-weight:500; }
+:where(a,button) { transition:color var(--dur-fast,200ms),background-color var(--dur-fast,200ms),transform var(--dur-fast,200ms); }
+:where(a:not(.button):hover) { text-decoration:underline; text-underline-offset:.22em; }
+:where(a:focus-visible,button:focus-visible) { outline:2px solid var(--ocean); outline-offset:4px; }
+.skip-link { position:fixed; z-index:200; inset-block-start:12px; inset-inline-start:12px; padding:12px 18px; transform:translateY(-160%); background:white; color:var(--deep-navy); }
+.skip-link:focus { transform:translateY(0); }
+.desktop-nav a[aria-current="page"] { color:white; text-decoration:underline; text-decoration-color:var(--ocean); text-underline-offset:8px; }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; } }

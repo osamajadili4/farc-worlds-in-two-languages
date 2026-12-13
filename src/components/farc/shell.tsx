@@ -12,7 +12,7 @@ import {
   trackPageView,
   trackWhatsAppClick,
 } from "@/lib/farc/tracking";
-import { contact, finalCta, flags, nav, whatsappUrl } from "@/lib/farc/site-content";
+import { contact, finalCta, flags, hero, nav, whatsappUrl } from "@/lib/farc/site-content";
 
 const localize = (value: { ar: string; en: string }) =>
   flags.englishEnabled &&
@@ -53,7 +53,7 @@ export function ContactCTA({ placement = "home_final" }: { placement?: string })
           rel="noreferrer"
           onClick={() => trackWhatsAppClick(placement)}
         >
-          {localize(finalCta.whatsappLabel)}
+          {localize(hero.primaryCta)}
         </a>
       </div>
     </section>
@@ -93,6 +93,9 @@ export function Shell({ children }: { children: ReactNode }) {
   }
   return (
     <>
+      <a className="skip-link" href="#main-content">
+        تخطّي إلى المحتوى
+      </a>
       <MotionEffects />
       <header className="site-header">
         <div className="container-studio nav-inner">
@@ -102,7 +105,11 @@ export function Shell({ children }: { children: ReactNode }) {
             aria-label={localize({ ar: labels.navigation, en: "Main navigation" })}
           >
             {nav.map((item) => (
-              <Link key={item.id} to={item.to}>
+              <Link
+                key={item.id}
+                to={item.to}
+                aria-current={pathname === item.to ? "page" : undefined}
+              >
                 {localize(item.label)}
               </Link>
             ))}
@@ -166,7 +173,9 @@ export function Shell({ children }: { children: ReactNode }) {
           )}
         </dialog>
       </header>
-      <main>{children}</main>
+      <main id="main-content" tabIndex={-1}>
+        {children}
+      </main>
       <footer className="footer">
         <div className="container-studio footer-wrap">
           <div className="footer-main">
@@ -180,11 +189,17 @@ export function Shell({ children }: { children: ReactNode }) {
             </nav>
             <address>
               {localize(contact.address)}
-              <a href={`tel:${contact.phoneTel}`}>{contact.phoneDisplay}</a>
+              <a href={`tel:${contact.phoneTel}`} dir="ltr">
+                {contact.phoneDisplay}
+              </a>
               <a href={whatsappUrl()} onClick={() => trackWhatsAppClick("footer")}>
                 {labels.whatsapp}
               </a>
-              <a href={`mailto:${contact.email}`} onClick={() => trackEmailClick("footer")}>
+              <a
+                href={`mailto:${contact.email}`}
+                dir="ltr"
+                onClick={() => trackEmailClick("footer")}
+              >
                 {contact.email}
               </a>
               <a href={contact.instagramUrl} target="_blank" rel="noreferrer">
