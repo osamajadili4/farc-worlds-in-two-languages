@@ -172,6 +172,7 @@ export function Shell({ children }: { children: ReactNode }) {
               <Link
                 key={item.id}
                 to={item.to}
+                data-no-transition="true"
                 onClick={(event) => {
                   event.preventDefault();
                   setMenuOpen(false);

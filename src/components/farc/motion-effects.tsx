@@ -1,7 +1,9 @@
 ﻿import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { MOTION_ENABLED, motionIsActive } from "@/lib/farc/motion";
 
 export function MotionEffects() {
+  const navigate = useNavigate();
   const [intro, setIntro] = useState(false);
   const ring = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -51,6 +53,41 @@ export function MotionEffects() {
     });
     const main = document.querySelector("main");
     if (main) routeObserver.observe(main, { childList: true, subtree: true });
+    const viewTransitionDocument = document as Document & {
+      startViewTransition?: (callback: () => Promise<void>) => unknown;
+    };
+    const onInternalNavigation = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        !viewTransitionDocument.startViewTransition
+      )
+        return;
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const anchor = target.closest<HTMLAnchorElement>("a[href]");
+      if (
+        !anchor ||
+        anchor.target === "_blank" ||
+        anchor.hasAttribute("download") ||
+        anchor.hasAttribute("data-no-transition")
+      )
+        return;
+      const destination = new URL(anchor.href, window.location.href);
+      if (destination.origin !== window.location.origin) return;
+      event.preventDefault();
+      const destinationPath = destination.pathname as
+        "/" | "/about" | "/services" | "/projects" | "/contact" | "/privacy";
+      const hash = destination.hash.slice(1);
+      void viewTransitionDocument.startViewTransition(() =>
+        navigate({ to: destinationPath, ...(hash ? { hash } : {}) }),
+      );
+    };
+    document.addEventListener("click", onInternalNavigation, true);
     const isDesktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     let frame = 0;
     let x = 0;
@@ -82,11 +119,12 @@ export function MotionEffects() {
     return () => {
       revealObserver.disconnect();
       routeObserver.disconnect();
+      document.removeEventListener("click", onInternalNavigation, true);
       window.removeEventListener("pointermove", onMove);
       cancelAnimationFrame(frame);
       root.classList.remove("js", "motion-enabled");
     };
-  }, []);
+  }, [navigate]);
   return (
     <>
       {intro && MOTION_ENABLED && <div className="motion-intro" aria-hidden="true" />}

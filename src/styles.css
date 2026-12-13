@@ -238,7 +238,7 @@ html.motion-enabled.js .mobile-dialog nav a { opacity:0; transform:translateY(16
   html.motion-enabled.js [data-curtain]::after { transition:none; animation:curtain-right linear both; animation-timeline:view(); animation-range:entry 0% entry 100%; }
   @keyframes curtain-left { to { transform:translateX(-101%); } }
   @keyframes curtain-right { to { transform:translateX(101%); } }
-  @media (min-width:1024px) { html.motion-enabled.js .featured-project.is-covered img { animation:band-cover linear both; animation-timeline:view(); animation-range:exit 0% exit 100%; } }
+  @media (min-width:1024px) { html.motion-enabled.js .featured-project img { transform:scale(1.1); transition:transform var(--dur-hero) var(--ease-out); }.featured-project.is-visible img { transform:scale(1); } html.motion-enabled.js .featured-project.is-covered img { animation:band-cover linear both; animation-timeline:view(); animation-range:exit 0% exit 100%; } }
   html.motion-enabled.js .featured-project::before { content:""; position:absolute; z-index:1; inset:0; background:var(--midnight); opacity:0; animation:band-overlay linear both; animation-timeline:view(); animation-range:exit 0% exit 100%; }
   @keyframes band-cover { to { transform:scale(1.06); } }
   @keyframes band-overlay { to { opacity:.45; } }
@@ -252,3 +252,12 @@ html.motion-enabled.js .mobile-dialog nav a { opacity:0; transform:translateY(16
 }
 
 html[dir="rtl"] .motion-intro { transform-origin:right center; }
+
+@media (hover:hover) {
+  html.motion-enabled.js .project-card:hover { transform:translateY(-4px); }
+  html.motion-enabled.js .project-card img { transition:transform var(--dur-base) var(--ease-out); }
+  html.motion-enabled.js .project-card:hover img { transform:scale(1.04); }
+  html.motion-enabled.js .button:active { transform:scale(.98); }
+  html.motion-enabled.js .services-strip a { transition:transform var(--dur-base) var(--ease-out); }
+  html.motion-enabled.js .services-strip a:hover { transform:translateY(-4px); }
+}
