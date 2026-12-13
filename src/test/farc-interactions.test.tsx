@@ -80,9 +80,8 @@ describe("FARC tracking interactions", () => {
 
     await router.navigate({ to: "/projects" });
     await screen.findByRole("heading", { name: "Spaces, thoughtfully imagined.", level: 1 });
-    await router.navigate({ to: "/projects/$slug", params: { slug: "stone-residence" } });
-    await screen.findByRole("heading", { name: "The Stone Residence", level: 1 });
-    await waitFor(() => expect(projectViews()).toHaveLength(2));
+    await router.navigate({ to: "/projects" });
+    await waitFor(() => expect(projectViews()).toHaveLength(1));
   });
 
   it("tracks one ViewContent for each actual category change", async () => {
