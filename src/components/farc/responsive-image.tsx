@@ -15,6 +15,19 @@ function imageUrl(file: string) {
   return entry[1];
 }
 
+export function getImageSources(name: ImageName) {
+  const data: ImageData = manifest[name];
+  const variants = [...data.variants].sort((a, b) => a.width - b.width);
+  const largest = variants[variants.length - 1];
+  if (!largest) return null;
+  return {
+    src: imageUrl(largest.file),
+    srcSet: variants.map((variant) => `${imageUrl(variant.file)} ${variant.width}w`).join(", "),
+    width: largest.width,
+    height: largest.height,
+  };
+}
+
 export function ResponsiveImage({
   name,
   alt,
@@ -29,12 +42,8 @@ export function ResponsiveImage({
   className?: string;
 }) {
   const data: ImageData = manifest[name];
-  const variants = [...data.variants].sort((a, b) => a.width - b.width);
-  const largest = variants[variants.length - 1];
-  if (!largest) return null;
-  const srcSet = variants
-    .map((variant) => `${imageUrl(variant.file)} ${variant.width}w`)
-    .join(", ");
+  const sources = getImageSources(name);
+  if (!sources) return null;
 
   return (
     <span
@@ -42,11 +51,11 @@ export function ResponsiveImage({
       style={{ aspectRatio: data.aspect.replace("/", " / "), backgroundColor: data.placeholder }}
     >
       <img
-        src={imageUrl(largest.file)}
-        srcSet={srcSet}
+        src={sources.src}
+        srcSet={sources.srcSet}
         sizes={sizes}
-        width={largest.width}
-        height={largest.height}
+        width={sources.width}
+        height={sources.height}
         alt={alt}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
