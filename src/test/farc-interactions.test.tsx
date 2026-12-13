@@ -75,11 +75,6 @@ describe("Arabic-first site interactions", () => {
       ),
     ).toBe(true);
   });
-  it("shows the draft ribbon only when draft mode is enabled", async () => {
-    await renderAt("/");
-    expect(document.querySelector(".draft-ribbon")).toBeInTheDocument();
-    expect(flags.draftMode).toBe(true);
-  });
   it("opens and closes a project lightbox", async () => {
     await renderAt("/projects");
     fireEvent.click(document.querySelector("button.project-card")!);

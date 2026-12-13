@@ -50,7 +50,6 @@ body { background:var(--paper); color:var(--deep-navy); font-size:16px; }
 .mobile-dialog nav a { display:flex; align-items:center; gap:24px; min-height:64px; font-size:24px; }
 .mobile-dialog nav span { color:var(--ocean); font-size:16px; }
 .dialog-close { position:absolute; inset-block-start:24px; inset-inline-end:24px; width:48px; height:48px; font-size:30px; color:inherit; background:none; border:1px solid currentColor; }
-.draft-ribbon { position:fixed; inset-block-start:10px; inset-inline-end:10px; z-index:30; padding:8px 12px; background:var(--ice); color:var(--deep-navy); font-size:12px; pointer-events:none; }
 .footer-wrap { padding-block:50px 20px; }
 .footer-main { display:grid; grid-template-columns:1fr 1fr 1fr; gap:30px; align-items:start; }
 .footer-main address { display:grid; gap:12px; font-style:normal; }
@@ -77,13 +76,8 @@ body { background:var(--paper); color:var(--deep-navy); font-size:16px; }
 .intro-block { display:grid; grid-template-columns:minmax(0,2fr) 1fr; gap:40px; align-items:end; }
 .intro-block p { font-size:clamp(20px,2.4vw,32px); line-height:1.65; }
 .intro-block a { text-decoration:underline; text-underline-offset:6px; font-size:18px; }
-.video-section { padding:24px clamp(20px,7vw,100px) 70px; background:var(--paper); }
-.video-poster { display:block; position:relative; width:min(100%,1200px); aspect-ratio:16/9; overflow:hidden; margin-inline:auto; padding:0; border:0; background:var(--midnight); color:white; cursor:pointer; }
-.video-poster img { width:100%; height:100%; object-fit:cover; }
-.video-poster > span { position:absolute; inset-block-start:50%; inset-inline-start:50%; translate:-50% -50%; display:grid; place-items:center; width:76px; height:76px; border-radius:50%; background:var(--royal); color:white; font-size:30px; }
 .media-dialog { position:fixed; inset:0; width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:clamp(20px,5vw,70px); border:0; background:rgb(13 16 31 / 97%); color:white; }
 .media-dialog::backdrop { background:rgb(13 16 31 / 85%); }
-.media-dialog video { display:block; width:min(100%,1280px); max-height:85dvh; margin:5vh auto; background:black; }
 .services-strip,.featured-projects,.content-section,.services-accordion,.project-grid,.values-grid { padding:clamp(48px,8vw,110px) max(24px,calc((100vw - 1280px)/2)); }
 .services-strip { background:var(--ice); }
 .services-strip h2,.featured-projects > h2 { font-size:clamp(30px,4vw,52px); margin-block-end:36px; }
@@ -99,7 +93,6 @@ body { background:var(--paper); color:var(--deep-navy); font-size:16px; }
 .featured-project img { width:100%; height:100%; object-fit:cover; }
 .featured-project-title,.featured-project-counter { position:absolute; z-index:1; inset-inline-start:max(24px,calc((100vw - 1280px)/2)); inset-block-end:50px; font-size:clamp(32px,7vw,88px); font-weight:700; line-height:1.2; }
 .featured-project-counter { inset-inline-start:auto; inset-inline-end:max(24px,calc((100vw - 1280px)/2)); font-size:22px; }
-.featured-project .draft-chip { position:absolute; inset-block-start:20px; inset-inline-end:20px; z-index:2; }
 .why-block { background:var(--ice); }
 .why-block h2,.content-section h2 { font-size:clamp(30px,4vw,48px); margin-block-end:20px; }
 .why-block p,.content-section p { font-size:18px; line-height:1.9; max-width:75ch; margin-block-end:18px; }
@@ -136,9 +129,7 @@ body { background:var(--paper); color:var(--deep-navy); font-size:16px; }
 .project-card strong { font-size:24px; }
 .project-featured { grid-column:1/-1; grid-template-columns:1.5fr 1fr; align-items:center; }
 .project-featured > .responsive-image { grid-row:span 3; aspect-ratio:16/9; }
-.status-chip,.draft-chip { width:max-content; padding:7px 11px; color:var(--deep-navy); background:var(--ice); font-size:13px; }
 .spec-row { display:flex; flex-wrap:wrap; gap:10px 18px; font-size:15px; line-height:1.7; }
-.project-card .draft-chip { position:absolute; inset-block-start:24px; inset-inline-start:24px; }
 .lightbox-image { width:min(100%,1200px); height:min(66vh,800px); margin-inline:auto; }
 .lightbox-image > .responsive-image { width:100%; height:100%; aspect-ratio:auto !important; }
 .lightbox-image img { width:100%; height:100%; object-fit:contain; }
@@ -148,10 +139,8 @@ body { background:var(--paper); color:var(--deep-navy); font-size:16px; }
 .lightbox-prev { inset-inline-start:20px; }.lightbox-next { inset-inline-end:20px; }
 .contact-grid address { display:grid; gap:22px; font-size:19px; font-style:normal; line-height:1.8; }
 .privacy-page { min-height:60svh; }
-.draft-chip { display:inline-flex; align-items:center; min-height:32px; }
 @media (min-width:1024px) { .featured-projects { display:block; }.featured-project { position:sticky; inset-block-start:0; height:78svh; min-height:600px; } }
 @media (max-width:1023px) { .services-strip > div { grid-template-columns:repeat(2,minmax(0,1fr)); }.featured-project { min-height:55svh; } }
-@media (max-width:767px) { .editorial-hero { min-height:min(78svh,700px); }.editorial-hero-copy { margin-inline:24px; padding-block:50px; }.intro-block,.about-copy article,.about-copy article:nth-child(even),.service-panel-inner,.project-featured { grid-template-columns:1fr; }.about-copy article:nth-child(even) > p { order:0; }.values-grid { grid-template-columns:1fr; }.services-strip > div,.project-grid { grid-template-columns:1fr; }.project-featured { grid-column:auto; }.project-featured > .responsive-image { grid-row:auto; }.featured-project { min-height:52svh; }.featured-project-title { font-size:clamp(30px,9vw,54px); inset-block-end:30px; }.featured-project-counter { inset-block-end:32px; font-size:16px; }.page-hero { min-height:35svh; }.service-panel-inner { padding-block-start:12px; }.media-dialog { padding:68px 14px 20px; }.media-dialog video { margin-block:7vh; }.lightbox-image { height:54vh; }.lightbox-prev { inset-inline-start:8px; }.lightbox-next { inset-inline-end:8px; } }
 @media(prefers-reduced-motion:reduce) { .service-panel-content,.service-panel-inner > .responsive-image { transition:none; } }
 
 /* Motion system: all interactions opt in through the global switch class. */

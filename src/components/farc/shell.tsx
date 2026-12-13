@@ -12,7 +12,7 @@ import {
   trackPageView,
   trackWhatsAppClick,
 } from "@/lib/farc/tracking";
-import { contact, draftLabel, finalCta, flags, nav, whatsappUrl } from "@/lib/farc/site-content";
+import { contact, finalCta, flags, nav, whatsappUrl } from "@/lib/farc/site-content";
 
 const localize = (value: { ar: string; en: string }) =>
   flags.englishEnabled &&
@@ -166,11 +166,6 @@ export function Shell({ children }: { children: ReactNode }) {
           )}
         </dialog>
       </header>
-      {flags.draftMode && (
-        <div className="draft-ribbon" aria-label={localize(draftLabel)}>
-          {localize(draftLabel)}
-        </div>
-      )}
       <main>{children}</main>
       <footer className="footer">
         <div className="container-studio footer-wrap">

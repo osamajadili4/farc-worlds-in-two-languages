@@ -4,6 +4,9 @@ import { ResponsiveImage } from "./responsive-image";
 import { ContactCTA } from "./shell";
 import {
   flags,
+  heroImage,
+  featuredBands,
+  pageImages,
   hero,
   about,
   services,
@@ -17,8 +20,7 @@ import {
   nav,
   privacyTitle,
   whatsappUrl,
-  shouldShowDraft,
-  draftImageLabel,
+  formatArea,
   type ImageName,
   type Project,
 } from "@/lib/farc/site-content";
@@ -31,7 +33,6 @@ const imageAlt = (value: { ar: string; en: string }) =>
     ? value.en
     : value.ar;
 const ui = {
-  play: "\u062a\u0634\u063a\u064a\u0644 \u0627\u0644\u0639\u0631\u0636 \u0627\u0644\u0645\u0631\u0626\u064a",
   close: "\u0625\u063a\u0644\u0627\u0642",
   previous: "\u0627\u0644\u0633\u0627\u0628\u0642",
   next: "\u0627\u0644\u062a\u0627\u0644\u064a",
@@ -41,9 +42,6 @@ const ui = {
   instagram: "\u0625\u0646\u0633\u062a\u063a\u0631\u0627\u0645",
 } as const;
 
-function DraftChip() {
-  return flags.draftMode ? <span className="draft-chip">{imageAlt(draftImageLabel)}</span> : null;
-}
 function Image({
   name,
   alt,
@@ -57,66 +55,13 @@ function Image({
 }) {
   return <ResponsiveImage name={name} alt={alt} priority={priority} sizes={sizes} />;
 }
-function PageHero({
-  title,
-  image = "render-villa-arches" as ImageName,
-}: {
-  title: string;
-  image?: ImageName;
-}) {
+function PageHero({ title, image = pageImages.projects }: { title: string; image?: ImageName }) {
   return (
     <section className="page-hero">
       <Image name={image} alt={title} sizes="100vw" />
       <div className="page-hero-copy">
         <h1>{title}</h1>
       </div>
-      <DraftChip />
-    </section>
-  );
-}
-function VideoBlock() {
-  const [open, setOpen] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const el = dialog.current;
-    if (!el) return;
-    if (open && !el.open) el.showModal();
-    if (!open && el.open) el.close();
-  }, [open]);
-  return (
-    <section className="video-section">
-      <button
-        className="video-poster"
-        data-cursor={"\u062a\u0634\u063a\u064a\u0644"}
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label={ui.play}
-      >
-        <img
-          src="/media/farc-showreel-poster.webp"
-          alt=""
-          width="1280"
-          height="720"
-          loading="lazy"
-        />
-        <span aria-hidden="true">▶</span>
-      </button>
-      <dialog
-        ref={dialog}
-        className="media-dialog"
-        onClose={() => setOpen(false)}
-        onCancel={() => setOpen(false)}
-      >
-        <button className="dialog-close" aria-label={ui.close} onClick={() => setOpen(false)}>
-          {"\u00d7"}
-        </button>
-        {open && (
-          <video controls playsInline preload="none" poster="/media/farc-showreel-poster.webp">
-            <source src="/media/farc-showreel-720.mp4" type="video/mp4" />
-            <source src="/media/farc-showreel-480.mp4" type="video/mp4" />
-          </video>
-        )}
-      </dialog>
     </section>
   );
 }
@@ -204,7 +149,7 @@ function ProjectLightbox({
           {new Intl.NumberFormat("ar").format(items.length)}
         </span>
         <h2>{imageAlt(project.title)}</h2>
-        <p>{imageAlt(portfolio.statusLabels[project.status])}</p>
+        {project.status && <p>{imageAlt(portfolio.statusLabels[project.status])}</p>}
         <div className="spec-row">
           {project.location && (
             <span>
@@ -235,11 +180,11 @@ function ProjectLightbox({
 
 export function HomePage() {
   const [activeProject, setActiveProject] = useState<number | null>(null);
-  const shown = projects.filter((project) => shouldShowDraft(project.draft)).slice(0, 3);
+  const shown = projects.slice(0, 3);
   return (
     <>
       <section className="editorial-hero">
-        <Image name="render-villa-arches" alt={imageAlt(hero.slogan)} priority sizes="100vw" />
+        <Image name={heroImage} alt={imageAlt(hero.slogan)} priority sizes="100vw" />
         <div className="editorial-hero-copy">
           <h1>{imageAlt(hero.slogan)}</h1>
           <p>{imageAlt(hero.subline)}</p>
@@ -258,13 +203,11 @@ export function HomePage() {
             </Link>
           </div>
         </div>
-        <DraftChip />
       </section>
       <section className="editorial-section intro-block">
         <p>{imageAlt(about.paragraphs[0]!)}</p>
         <Link to="/about">{imageAlt(about.title)}</Link>
       </section>
-      <VideoBlock />
       <section className="services-strip">
         <h2>{imageAlt(services.title)}</h2>
         <div>
@@ -292,7 +235,6 @@ export function HomePage() {
               {new Intl.NumberFormat("ar").format(index + 1)} /{" "}
               {new Intl.NumberFormat("ar").format(shown.length)}
             </span>
-            {project.draft && <DraftChip />}
           </button>
         ))}
       </section>
@@ -331,14 +273,14 @@ export function HomePage() {
 export function AboutPage() {
   return (
     <>
-      <PageHero title={imageAlt(about.title)} image="render-villa-street" />
+      <PageHero title={imageAlt(about.title)} image={pageImages.about} />
       <section className="content-section about-copy">
         {about.paragraphs.map((paragraph, index) => (
           <article data-reveal={index % 2 ? "end" : "start"} key={index}>
             <p>{imageAlt(paragraph)}</p>
             {index < 2 && (
               <Image
-                name={index === 0 ? "render-villa-arches" : "render-garden-courtyard"}
+                name={index === 0 ? pageImages.about : featuredBands[index - 1]!}
                 alt={imageAlt(about.title)}
               />
             )}
@@ -417,10 +359,9 @@ export function ServicesPage() {
               >
                 <div>
                   <div className="service-panel-inner">
-                    <Image name={service.image} alt={imageAlt(service.title)} />
+                    <Image name={service.images[0]!} alt={imageAlt(service.title)} />
                     <div>
                       <p>{imageAlt(service.description)}</p>
-                      <DraftChip />
                     </div>
                   </div>
                 </div>
@@ -436,7 +377,7 @@ export function ServicesPage() {
 
 export function ProjectsPage() {
   const [active, setActive] = useState<number | null>(null);
-  const shown = projects.filter((project) => shouldShowDraft(project.draft));
+  const shown = projects;
   return (
     <>
       <PageHero title={imageAlt(portfolio.title)} />
@@ -456,15 +397,15 @@ export function ProjectsPage() {
             >
               <Image name={project.image} alt={imageAlt(project.title)} />
               <strong>{imageAlt(project.title)}</strong>
-              <span className="status-chip">
-                {imageAlt(portfolio.statusLabels[project.status])}
-              </span>
-              {project.draft && <DraftChip />}
+              {project.status && (
+                <span className="status-chip">
+                  {imageAlt(portfolio.statusLabels[project.status])}
+                </span>
+              )}
               <span className="spec-row">
                 {[
                   project.location && imageAlt(project.location),
-                  project.buildingAreaM2 != null &&
-                    `${project.buildingAreaM2} ${imageAlt(portfolio.specLabels.areaUnit)}`,
+                  project.buildingAreaM2 != null && formatArea(project.buildingAreaM2),
                   project.scope && imageAlt(project.scope),
                   project.stage && imageAlt(project.stage),
                 ]

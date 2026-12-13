@@ -1,13 +1,5 @@
 ﻿import { describe, expect, it } from "vitest";
-import {
-  contact,
-  flags,
-  nav,
-  projects,
-  services,
-  whatsappUrl,
-  shouldShowDraft,
-} from "@/lib/farc/site-content";
+import { contact, flags, nav, projects, services, whatsappUrl } from "@/lib/farc/site-content";
 
 describe("FARC content integrity", () => {
   it("keeps five Arabic service entries with stable identifiers", () => {
@@ -23,11 +15,6 @@ describe("FARC content integrity", () => {
   it("starts Arabic first and keeps English disabled", () => {
     expect(flags.englishEnabled).toBe(false);
     expect(nav.every((item) => item.label.ar.length > 0)).toBe(true);
-  });
-  it("gates draft records with the draft mode flag", () => {
-    expect(shouldShowDraft(true, false)).toBe(false);
-    expect(shouldShowDraft(true, true)).toBe(true);
-    expect(shouldShowDraft(false, false)).toBe(true);
   });
   it("builds a WhatsApp URL using the official number and URL encoded message", () => {
     const url = new URL(whatsappUrl());
