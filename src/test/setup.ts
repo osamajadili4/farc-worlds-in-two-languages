@@ -41,9 +41,28 @@ if (!("close" in HTMLDialogElement.prototype))
 if (!("IntersectionObserver" in window))
   Object.defineProperty(window, "IntersectionObserver", {
     value: class {
-      observe() {}
+      private callback: IntersectionObserverCallback;
+      constructor(callback: IntersectionObserverCallback) {
+        this.callback = callback;
+      }
+      observe(target: Element) {
+        this.callback(
+          [{ target, isIntersecting: true, intersectionRatio: 1 } as IntersectionObserverEntry],
+          this as unknown as IntersectionObserver,
+        );
+      }
       unobserve() {}
       disconnect() {}
+    },
+  });
+if (!("MutationObserver" in window))
+  Object.defineProperty(window, "MutationObserver", {
+    value: class {
+      observe() {}
+      disconnect() {}
+      takeRecords() {
+        return [];
+      }
     },
   });
 Object.defineProperty(Element.prototype, "scrollIntoView", { configurable: true, value: () => {} });

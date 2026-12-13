@@ -1,6 +1,6 @@
 ﻿import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { ResponsiveImage } from "./responsive-image";
+import { ResponsiveImage, getImageSources } from "./responsive-image";
 import { ContactCTA } from "./shell";
 import {
   flags,
@@ -48,7 +48,7 @@ function Image({
   name,
   alt,
   priority = false,
-  sizes = "(max-width: 760px) 100vw, 50vw",
+  sizes = "(min-width: 1024px) 33vw, 100vw",
 }: {
   name: ImageName;
   alt: string;
@@ -107,6 +107,30 @@ function ProjectLightbox({
     return () => window.removeEventListener("keydown", onKey);
   }, [index, items.length, move]);
   const project = items[index]!;
+  useEffect(() => {
+    const neighbors = new Set(
+      items.length > 1
+        ? [items[(index - 1 + items.length) % items.length], items[(index + 1) % items.length]]
+        : [],
+    );
+    const preloads: HTMLImageElement[] = [];
+    neighbors.forEach((neighbor) => {
+      if (!neighbor) return;
+      const source = getImageSources(neighbor.image);
+      if (!source) return;
+      const preload = new window.Image();
+      preload.decoding = "async";
+      preload.srcset = source.srcSet;
+      preload.sizes = "90vw";
+      preload.src = source.src;
+      preloads.push(preload);
+    });
+    return () =>
+      preloads.forEach((preload) => {
+        preload.removeAttribute("src");
+        preload.removeAttribute("srcset");
+      });
+  }, [index, items]);
   const backward = () =>
     move((index + (document.documentElement.dir === "rtl" ? 1 : -1) + items.length) % items.length);
   const forward = () =>
@@ -240,24 +264,38 @@ export function HomePage() {
   useEffect(() => {
     const root = bandsRef.current;
     if (!root) return;
-    const observer = new IntersectionObserver(
+    const bands = [...root.querySelectorAll<HTMLElement>("[data-band-index]")];
+    const activeObserver = new IntersectionObserver(
       (entries) => {
+        const current = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!current) return;
+        const index = Number((current.target as HTMLElement).dataset["bandIndex"]);
+        setActiveBand(index);
+        bands.forEach((band, bandIndex) => band.classList.toggle("is-covered", bandIndex < index));
+      },
+      { threshold: [0.55, 0.75] },
+    );
+    const decodeObserver = new IntersectionObserver(
+      (entries) =>
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const index = Number((entry.target as HTMLElement).dataset["bandIndex"]);
-          setActiveBand(index);
-          if (index > 0)
-            root
-              .querySelectorAll<HTMLElement>("[data-band-index]")
-              [index - 1]?.classList.add("is-covered");
-          const next = root.querySelectorAll<HTMLImageElement>("[data-band-index] img")[index + 1];
+          const next = bands[index + 1]?.querySelector("img");
           if (next?.decode) void next.decode().catch(() => undefined);
-        });
-      },
-      { threshold: 0.55, rootMargin: "120% 0px" },
+          decodeObserver.unobserve(entry.target);
+        }),
+      { rootMargin: "120% 0px" },
     );
-    root.querySelectorAll("[data-band-index]").forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
+    bands.forEach((band) => {
+      activeObserver.observe(band);
+      decodeObserver.observe(band);
+    });
+    return () => {
+      activeObserver.disconnect();
+      decodeObserver.disconnect();
+    };
   }, []);
   return (
     <>
@@ -470,6 +508,7 @@ export function ServicesPage() {
                 id={`${service.id}-content`}
                 className="service-panel-content"
                 aria-hidden={!isOpen}
+                inert={!isOpen}
                 style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
               >
                 <div>
@@ -490,26 +529,28 @@ export function ServicesPage() {
                         />
                       </button>
                       <div className="service-thumbnails">
-                        {serviceImages.slice(0, 6).map((image, imageIndex) => (
-                          <button
-                            type="button"
-                            key={image}
-                            aria-label={`${imageAlt(service.title)} ${new Intl.NumberFormat("ar").format(imageIndex + 1)}`}
-                            onClick={() => {
-                              setGallery(galleryItems);
-                              setGalleryIndex(imageIndex);
-                            }}
-                          >
-                            <Image name={image} alt="" sizes="160px" />
-                          </button>
-                        ))}
+                        {serviceImages
+                          .slice(0, serviceImages.length > 6 ? 5 : 6)
+                          .map((image, imageIndex) => (
+                            <button
+                              type="button"
+                              key={image}
+                              aria-label={`${imageAlt(service.title)} ${new Intl.NumberFormat("ar").format(imageIndex + 1)}`}
+                              onClick={() => {
+                                setGallery(galleryItems);
+                                setGalleryIndex(imageIndex);
+                              }}
+                            >
+                              <Image name={image} alt="" sizes="160px" />
+                            </button>
+                          ))}
                         {serviceImages.length > 6 && (
                           <button
                             className="gallery-more"
                             type="button"
                             onClick={() => {
                               setGallery(galleryItems);
-                              setGalleryIndex(6);
+                              setGalleryIndex(5);
                             }}
                           >
                             +{serviceImages.length - 6}

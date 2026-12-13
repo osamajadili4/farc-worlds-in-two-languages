@@ -1,26 +1,14 @@
-# Farc Worlds In Two Languages
+﻿# FARC website
 
-Implement exactly the screenshot and nothing else
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://farc-worlds-in-two-languages.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/a7f66ce9-d6a5-437f-8865-9bf67c2af40c).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Arabic first, right to left website for FARC engineering office. Shared Arabic page copy, services, projects and contact details are maintained in `src/lib/farc/site-content.ts`.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requirements: Node.js and npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+For deployment setup, sitemap generation and approved content updates, see [DEPLOYMENT.md](DEPLOYMENT.md).

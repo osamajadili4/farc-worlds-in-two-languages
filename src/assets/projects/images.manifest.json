@@ -2,7 +2,7 @@
   "interior-staircase-tree": {
     "aspect": "6667/4763",
     "maxWidth": 2560,
-    "placeholder": "#7d6c64",
+    "dominantColor": "#7d6c64",
     "variants": [
       {
         "file": "interior-staircase-tree-640.webp",
@@ -33,7 +33,7 @@
   "interior-living-lamp": {
     "aspect": "3500/2260",
     "maxWidth": 1920,
-    "placeholder": "#8e7d74",
+    "dominantColor": "#8e7d74",
     "variants": [
       {
         "file": "interior-living-lamp-640.webp",
@@ -58,7 +58,7 @@
   "interior-living-artwork": {
     "aspect": "3200/2246",
     "maxWidth": 1920,
-    "placeholder": "#8e8178",
+    "dominantColor": "#8e8178",
     "variants": [
       {
         "file": "interior-living-artwork-640.webp",
@@ -83,7 +83,7 @@
   "interior-staircase-garden": {
     "aspect": "3144/2268",
     "maxWidth": 1920,
-    "placeholder": "#7c6b60",
+    "dominantColor": "#7c6b60",
     "variants": [
       {
         "file": "interior-staircase-garden-640.webp",
@@ -108,7 +108,7 @@
   "interior-dining-warm": {
     "aspect": "3200/2286",
     "maxWidth": 1920,
-    "placeholder": "#87786f",
+    "dominantColor": "#87786f",
     "variants": [
       {
         "file": "interior-dining-warm-640.webp",
@@ -133,7 +133,7 @@
   "r0266-01": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#736f6c",
+    "dominantColor": "#736f6c",
     "variants": [
       {
         "file": "r0266-01-640.webp",
@@ -158,7 +158,7 @@
   "r0266-02": {
     "aspect": "6250/3519",
     "maxWidth": 2560,
-    "placeholder": "#7a868d",
+    "dominantColor": "#7a868d",
     "variants": [
       {
         "file": "r0266-02-640.webp",
@@ -189,7 +189,7 @@
   "r0266-03": {
     "aspect": "6250/3519",
     "maxWidth": 2560,
-    "placeholder": "#625d60",
+    "dominantColor": "#625d60",
     "variants": [
       {
         "file": "r0266-03-640.webp",
@@ -220,7 +220,7 @@
   "r0266-04": {
     "aspect": "6250/3519",
     "maxWidth": 2560,
-    "placeholder": "#4d3c29",
+    "dominantColor": "#4d3c29",
     "variants": [
       {
         "file": "r0266-04-640.webp",
@@ -251,7 +251,7 @@
   "r0266-05": {
     "aspect": "6250/3519",
     "maxWidth": 2560,
-    "placeholder": "#7e8384",
+    "dominantColor": "#7e8384",
     "variants": [
       {
         "file": "r0266-05-640.webp",
@@ -282,7 +282,7 @@
   "r0266-06": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#767378",
+    "dominantColor": "#767378",
     "variants": [
       {
         "file": "r0266-06-640.webp",
@@ -307,7 +307,7 @@
   "r0266-07": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#49392a",
+    "dominantColor": "#49392a",
     "variants": [
       {
         "file": "r0266-07-640.webp",
@@ -332,7 +332,7 @@
   "r0266-08": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#838c89",
+    "dominantColor": "#838c89",
     "variants": [
       {
         "file": "r0266-08-640.webp",
@@ -357,7 +357,7 @@
   "r0266-09": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#7a7573",
+    "dominantColor": "#7a7573",
     "variants": [
       {
         "file": "r0266-09-640.webp",
@@ -382,7 +382,7 @@
   "r0266-10": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#4b3d2f",
+    "dominantColor": "#4b3d2f",
     "variants": [
       {
         "file": "r0266-10-640.webp",
@@ -407,7 +407,7 @@
   "r0266-11": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#85898c",
+    "dominantColor": "#85898c",
     "variants": [
       {
         "file": "r0266-11-640.webp",
@@ -432,7 +432,7 @@
   "r0266-12": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#756866",
+    "dominantColor": "#756866",
     "variants": [
       {
         "file": "r0266-12-640.webp",
@@ -457,7 +457,7 @@
   "r0266-13": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#4f3c2e",
+    "dominantColor": "#4f3c2e",
     "variants": [
       {
         "file": "r0266-13-640.webp",
@@ -482,7 +482,7 @@
   "r0266-14": {
     "aspect": "6250/3519",
     "maxWidth": 2560,
-    "placeholder": "#7d7e77",
+    "dominantColor": "#7d7e77",
     "variants": [
       {
         "file": "r0266-14-640.webp",
@@ -513,7 +513,7 @@
   "r0266-15": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#79695b",
+    "dominantColor": "#79695b",
     "variants": [
       {
         "file": "r0266-15-640.webp",
@@ -538,7 +538,7 @@
   "r0266-16": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#6a5033",
+    "dominantColor": "#6a5033",
     "variants": [
       {
         "file": "r0266-16-640.webp",
@@ -563,7 +563,7 @@
   "r0266-17": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#969898",
+    "dominantColor": "#969898",
     "variants": [
       {
         "file": "r0266-17-640.webp",
@@ -588,7 +588,7 @@
   "r0266-18": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#82797d",
+    "dominantColor": "#82797d",
     "variants": [
       {
         "file": "r0266-18-640.webp",
@@ -613,7 +613,7 @@
   "r0266-19": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#57473c",
+    "dominantColor": "#57473c",
     "variants": [
       {
         "file": "r0266-19-640.webp",
@@ -638,7 +638,7 @@
   "r0266-20": {
     "aspect": "6250/3519",
     "maxWidth": 2560,
-    "placeholder": "#909492",
+    "dominantColor": "#909492",
     "variants": [
       {
         "file": "r0266-20-640.webp",
@@ -669,7 +669,7 @@
   "r0266-21": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#8a7f76",
+    "dominantColor": "#8a7f76",
     "variants": [
       {
         "file": "r0266-21-640.webp",
@@ -694,7 +694,7 @@
   "r0266-22": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#5f4c38",
+    "dominantColor": "#5f4c38",
     "variants": [
       {
         "file": "r0266-22-640.webp",
@@ -719,7 +719,7 @@
   "r0266-23": {
     "aspect": "6250/3519",
     "maxWidth": 2560,
-    "placeholder": "#818176",
+    "dominantColor": "#818176",
     "variants": [
       {
         "file": "r0266-23-640.webp",
@@ -750,7 +750,7 @@
   "r0266-24": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#7a6857",
+    "dominantColor": "#7a6857",
     "variants": [
       {
         "file": "r0266-24-640.webp",
@@ -775,7 +775,7 @@
   "r0266-25": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#644b31",
+    "dominantColor": "#644b31",
     "variants": [
       {
         "file": "r0266-25-640.webp",
@@ -800,7 +800,7 @@
   "r0266-26": {
     "aspect": "6250/3519",
     "maxWidth": 2560,
-    "placeholder": "#80827e",
+    "dominantColor": "#80827e",
     "variants": [
       {
         "file": "r0266-26-640.webp",
@@ -831,7 +831,7 @@
   "r0266-27": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#665c57",
+    "dominantColor": "#665c57",
     "variants": [
       {
         "file": "r0266-27-640.webp",
@@ -856,7 +856,7 @@
   "r0266-28": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#644b31",
+    "dominantColor": "#644b31",
     "variants": [
       {
         "file": "r0266-28-640.webp",
@@ -881,7 +881,7 @@
   "r0266-29": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#7a7d7b",
+    "dominantColor": "#7a7d7b",
     "variants": [
       {
         "file": "r0266-29-640.webp",
@@ -906,7 +906,7 @@
   "r0266-30": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#6a615d",
+    "dominantColor": "#6a615d",
     "variants": [
       {
         "file": "r0266-30-640.webp",
@@ -931,7 +931,7 @@
   "r0266-31": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#433527",
+    "dominantColor": "#433527",
     "variants": [
       {
         "file": "r0266-31-640.webp",
@@ -956,7 +956,7 @@
   "r0266-32": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#6e6f71",
+    "dominantColor": "#6e6f71",
     "variants": [
       {
         "file": "r0266-32-640.webp",
@@ -981,7 +981,7 @@
   "r0266-33": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#5f5b5f",
+    "dominantColor": "#5f5b5f",
     "variants": [
       {
         "file": "r0266-33-640.webp",
@@ -1006,7 +1006,7 @@
   "r0266-34": {
     "aspect": "6250/3519",
     "maxWidth": 1920,
-    "placeholder": "#4a3727",
+    "dominantColor": "#4a3727",
     "variants": [
       {
         "file": "r0266-34-640.webp",

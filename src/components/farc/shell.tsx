@@ -83,6 +83,14 @@ export function Shell({ children }: { children: ReactNode }) {
     if (menuOpen && !dialog.open) dialog.showModal();
     if (!menuOpen && dialog.open) dialog.close();
   }, [menuOpen]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [menuOpen]);
   function choose(value: string) {
     const previous = getConsent();
     setConsent(value);

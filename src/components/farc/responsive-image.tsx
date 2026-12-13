@@ -17,7 +17,9 @@ function imageUrl(file: string) {
 
 export function getImageSources(name: ImageName) {
   const data: ImageData = manifest[name];
-  const variants = [...data.variants].sort((a, b) => a.width - b.width);
+  const variants = [...data.variants]
+    .filter((variant) => variant.width <= data.maxWidth)
+    .sort((a, b) => a.width - b.width);
   const largest = variants[variants.length - 1];
   if (!largest) return null;
   return {
@@ -48,7 +50,7 @@ export function ResponsiveImage({
   return (
     <span
       className={`responsive-image${className ? ` ${className}` : ""}`}
-      style={{ aspectRatio: data.aspect.replace("/", " / "), backgroundColor: data.placeholder }}
+      style={{ aspectRatio: data.aspect.replace("/", " / "), backgroundColor: data.dominantColor }}
     >
       <img
         src={sources.src}

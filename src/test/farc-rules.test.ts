@@ -1,5 +1,13 @@
-﻿import { describe, expect, it } from "vitest";
-import { contact, flags, nav, projects, services, whatsappUrl } from "@/lib/farc/site-content";
+import { describe, expect, it } from "vitest";
+import {
+  contact,
+  flags,
+  formatArea,
+  nav,
+  projects,
+  services,
+  whatsappUrl,
+} from "@/lib/farc/site-content";
 
 describe("FARC content integrity", () => {
   it("keeps five Arabic service entries with stable identifiers", () => {
@@ -16,18 +24,24 @@ describe("FARC content integrity", () => {
     expect(flags.englishEnabled).toBe(false);
     expect(nav.every((item) => item.label.ar.length > 0)).toBe(true);
   });
+  it("keeps the lead project facts verbatim", () => {
+    expect(projects[0]?.type?.ar).toBe(
+      "\u062a\u062c\u0627\u0631\u064a \u2013 \u0625\u062f\u0627\u0631\u064a",
+    );
+    expect(projects[0]?.location?.ar).toBe("\u0633\u064a\u0647\u0627\u062a");
+    expect(formatArea(21300)).toBe("\u0662\u0661\u066c\u0663\u0660\u0660 \u0645\u00b2");
+  });
   it("builds a WhatsApp URL using the official number and URL encoded message", () => {
     const url = new URL(whatsappUrl());
     expect(url.origin + url.pathname).toBe(`https://wa.me/${contact.whatsappNumber}`);
     expect(url.searchParams.get("text")).toBeTruthy();
     expect(contact.whatsappNumber).toMatch(/^\d+$/);
   });
-  it("contains no invented values for optional project specifications", () => {
-    for (const project of projects) {
-      if (project.location === null) expect(project.location).toBeNull();
-      if (project.buildingAreaM2 === null) expect(project.buildingAreaM2).toBeNull();
-      if (project.scope === null) expect(project.scope).toBeNull();
-      if (project.stage === null) expect(project.stage).toBeNull();
-    }
+  it("does not invent optional project specifications", () => {
+    expect(projects[0]?.buildingAreaM2).toBe(21300);
+    expect(projects[0]?.scope).toBeNull();
+    expect(projects[0]?.stage).toBeNull();
+    expect(projects[1]?.location).toBeNull();
+    expect(projects[1]?.buildingAreaM2).toBeNull();
   });
 });
