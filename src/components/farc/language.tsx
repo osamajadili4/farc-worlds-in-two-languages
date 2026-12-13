@@ -1,12 +1,14 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
-import type { Copy, Language } from "@/lib/farc/content";
+import type { Localized as Copy } from "@/lib/farc/site-content";
+import { flags } from "@/lib/farc/site-content";
+type Language = "en" | "ar";
 const Context = createContext<{
   lang: Language;
   setLang: (lang: Language) => void;
   t: (copy: Copy) => string;
-}>({ lang: "en", setLang: () => {}, t: (copy) => copy.en });
+}>({ lang: flags.englishEnabled ? "en" : "ar", setLang: () => {}, t: (copy) => flags.englishEnabled ? copy.en : copy.ar });
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLanguage] = useState<Language>("en");
+  const [lang, setLanguage] = useState<Language>(flags.englishEnabled ? "en" : "ar");
   useEffect(() => {
     let saved: string | null = null;
     try {
@@ -14,13 +16,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     } catch {
       // Language preferences are optional; keep the default language if storage is blocked.
     }
-    if (saved === "ar") setLanguage("ar");
+    if (flags.englishEnabled && (saved === "ar" || saved === "en")) setLanguage(saved);
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   }, [lang]);
   function setLang(value: Language) {
+    if (!flags.englishEnabled) return;
     setLanguage(value);
     try {
       window.localStorage.setItem("farc-language", value);
