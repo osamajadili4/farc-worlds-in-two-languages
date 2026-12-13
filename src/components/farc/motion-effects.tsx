@@ -31,11 +31,26 @@ export function MotionEffects() {
           }
         });
       },
-      { threshold: 0.25 },
+      { threshold: 0.15 },
     );
-    document
-      .querySelectorAll("[data-reveal], [data-curtain]")
-      .forEach((element) => revealObserver.observe(element));
+    const observeReveals = (root: ParentNode = document) => {
+      root
+        .querySelectorAll("[data-reveal]:not(.is-visible), [data-curtain]:not(.is-visible)")
+        .forEach((element) => revealObserver.observe(element));
+    };
+    observeReveals();
+    const routeObserver = new MutationObserver((records) => {
+      for (const record of records) {
+        record.addedNodes.forEach((node) => {
+          if (node instanceof HTMLElement) {
+            if (node.matches("[data-reveal], [data-curtain]")) revealObserver.observe(node);
+            observeReveals(node);
+          }
+        });
+      }
+    });
+    const main = document.querySelector("main");
+    if (main) routeObserver.observe(main, { childList: true, subtree: true });
     const isDesktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     let frame = 0;
     let x = 0;
@@ -44,8 +59,7 @@ export function MotionEffects() {
     let targetY = 0;
     const cursor = ring.current;
     const onMove = (event: PointerEvent) => {
-      targetX =
-        document.documentElement.dir === "rtl" ? window.innerWidth - event.clientX : event.clientX;
+      targetX = event.clientX;
       targetY = event.clientY;
       const target = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-cursor]");
       if (cursor) {
@@ -67,6 +81,7 @@ export function MotionEffects() {
     }
     return () => {
       revealObserver.disconnect();
+      routeObserver.disconnect();
       window.removeEventListener("pointermove", onMove);
       cancelAnimationFrame(frame);
       root.classList.remove("js", "motion-enabled");
