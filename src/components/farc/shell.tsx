@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { FarcLogo } from "./farc-logo";
 import { activateTracking, getConsent, hasConsent, setConsent, trackEmailClick, trackPageView, trackWhatsAppClick } from "@/lib/farc/tracking";
 import { contact, draftLabel, flags, nav, whatsappUrl } from "@/lib/farc/site-content";
+import { MotionEffects } from "./motion-effects";
 
 const localize = (value: { ar: string; en: string }) => flags.englishEnabled ? value.en : value.ar;
 
@@ -24,6 +25,7 @@ export function Shell({ children }: { children: ReactNode }) {
   useEffect(() => { const dialog = dialogRef.current; if (!dialog) return; if (menuOpen && !dialog.open) dialog.showModal(); if (!menuOpen && dialog.open) dialog.close(); }, [menuOpen]);
   function choose(value: string) { const previous = getConsent(); setConsent(value); setConsentState(value); if (value === "accepted") { activateTracking(); trackPageView(pathname); } else if (previous === "accepted") window.location.reload(); }
   return <>
+    <MotionEffects />
     <header className="site-header"><div className="container-studio nav-inner"><Logo /><nav className="desktop-nav" aria-label={localize({ ar: "التنقل الرئيسي", en: "Main navigation" })}>{nav.map((item) => <Link key={item.id} to={item.to}>{localize(item.label)}</Link>)}</nav><a className="button button-primary header-contact" href={whatsappUrl()} target="_blank" rel="noreferrer" onClick={() => trackWhatsAppClick("header")}>{localize({ ar: "واتساب", en: "WhatsApp" })}</a><button type="button" className="menu-button" aria-label={menuOpen ? "إغلاق القائمة" : "فتح القائمة"} aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>☰</button></div>
       <dialog ref={dialogRef} className="mobile-dialog" onCancel={() => setMenuOpen(false)} onClick={(event) => { if (event.target === dialogRef.current) setMenuOpen(false); }}><button type="button" className="dialog-close" aria-label="إغلاق القائمة" onClick={() => setMenuOpen(false)}>×</button><nav aria-label="التنقل الرئيسي">{nav.map((item, index) => <Link key={item.id} to={item.to} onClick={() => setMenuOpen(false)}><span>{new Intl.NumberFormat("ar").format(index + 1)}</span>{localize(item.label)}</Link>)}</nav></dialog>
     </header>
