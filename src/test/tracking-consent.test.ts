@@ -71,9 +71,16 @@ describe("configured vendor consent gating", () => {
 
     tracking.trackPageView("/accepted");
     tracking.trackPageView("/accepted");
-    expect(w.dataLayer?.filter((value) => {
-      return typeof value === "object" && value !== null && "event" in value && value.event === "page_view";
-    })).toEqual([{ event: "page_view", page_path: "/accepted" }]);
+    expect(
+      w.dataLayer?.filter((value) => {
+        return (
+          typeof value === "object" &&
+          value !== null &&
+          "event" in value &&
+          value.event === "page_view"
+        );
+      }),
+    ).toEqual([{ event: "page_view", page_path: "/accepted" }]);
     expect(w.ttq?.filter((call) => call[0] === "page")).toEqual([["page"]]);
   });
 });

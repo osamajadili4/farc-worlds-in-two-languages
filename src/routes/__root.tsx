@@ -19,21 +19,13 @@ import { flags, about } from "@/lib/farc/site-content";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">الصفحة غير موجودة</h2>
-        <p className="mt-2 text-sm text-muted-foreground">تعذر العثور على الصفحة المطلوبة.</p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            الرئيسية
-          </Link>
-        </div>
-      </div>
-    </div>
+    <section className="content-section not-found">
+      <h1>الصفحة غير موجودة</h1>
+      <p>تعذر العثور على الصفحة المطلوبة.</p>
+      <Link className="button button-primary" to="/">
+        الرئيسية
+      </Link>
+    </section>
   );
 }
 
@@ -82,13 +74,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#1B1D51" },
-      { title: `${about.title.ar} | فارك` },
+      { title: "Farc sa" },
       {
         name: "description",
         content: about.paragraphs[0].ar,
       },
       { name: "author", content: "FARC" },
-      { property: "og:title", content: `${about.title.ar} | فارك` },
+      { property: "og:title", content: "Farc sa" },
       {
         property: "og:description",
         content: about.paragraphs[0].ar,
@@ -107,11 +99,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap",
+        rel: "preload",
+        href: "/fonts/readex-pro-arabic-wght-normal.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
       },
     ],
   }),

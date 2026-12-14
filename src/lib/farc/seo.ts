@@ -3,6 +3,7 @@ import { getImageSources } from "@/components/farc/responsive-image";
 import { marketingConfig } from "./tracking";
 
 export function pageHead(title: string, description: string, path: string) {
+  const pageTitle = path === "/" ? "Farc sa" : `${title} | Farc sa`;
   const base = marketingConfig.siteUrl.replace(/\/$/, "");
   const safeDescription =
     description.length > 160 ? `${description.slice(0, 157).trimEnd()}\u2026` : description;
@@ -23,9 +24,9 @@ export function pageHead(title: string, description: string, path: string) {
   const absoluteImage = base && image ? new URL(image.src, `${base}/`).href : null;
   return {
     meta: [
-      { title: `${title} | \u0641\u0627\u0631\u0643` },
+      { title: pageTitle },
       { name: "description", content: safeDescription },
-      { property: "og:title", content: `${title} | \u0641\u0627\u0631\u0643` },
+      { property: "og:title", content: pageTitle },
       { property: "og:description", content: safeDescription },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "ar_SA" },

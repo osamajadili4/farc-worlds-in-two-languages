@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { formatNumber } from "@/lib/farc/format";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { FarcLogo } from "./farc-logo";
 import { useLanguage } from "./language";
@@ -11,6 +12,7 @@ import {
   trackEmailClick,
   trackPageView,
   trackWhatsAppClick,
+  marketingConfig,
 } from "@/lib/farc/tracking";
 import { contact, finalCta, flags, hero, nav, whatsappUrl } from "@/lib/farc/site-content";
 
@@ -29,6 +31,9 @@ const labels = {
   privacy: "\u0633\u064a\u0627\u0633\u0629 \u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629",
   cookie:
     "\u062a\u0641\u0636\u064a\u0644\u0627\u062a \u0645\u0644\u0641\u0627\u062a \u0627\u0644\u0627\u0631\u062a\u0628\u0627\u0637",
+  cookieTitle: "ملفات تعريف الارتباط",
+  cookieText:
+    "نستخدم ملفات تعريف الارتباط لقياس الزيارات وتحسين تجربتكم على الموقع، ولا نفعّلها إلا بموافقتكم.",
   accept: "\u0642\u0628\u0648\u0644",
   decline: "\u0631\u0641\u0636",
 } as const;
@@ -65,8 +70,25 @@ export function Shell({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [menuOpen, setMenuOpen] = useState(false);
+  const trackingConfigured = Boolean(
+    marketingConfig.ga4 || marketingConfig.gtm || marketingConfig.meta || marketingConfig.tiktok,
+  );
   const [consent, setConsentState] = useState<string | null>("unloaded");
   const dialogRef = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    // Focus outlines are for keyboard users only: no square around things that were clicked or tapped.
+    const root = document.documentElement;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Tab" || event.key.startsWith("Arrow")) root.dataset["kb"] = "";
+    };
+    const onPointer = () => delete root.dataset["kb"];
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer, true);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer, true);
+    };
+  }, []);
   useEffect(() => {
     const value = getConsent();
     setConsentState(value);
@@ -179,7 +201,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   window.setTimeout(() => navigate({ to: item.to }), 50);
                 }}
               >
-                <span>{new Intl.NumberFormat("ar").format(index + 1)}</span>
+                <span>{formatNumber(index + 1)}</span>
                 {localize(item.label)}
               </Link>
             ))}
@@ -227,16 +249,21 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
           <div className="footer-bottom">
             <Link to="/privacy">{labels.privacy}</Link>
-            <button type="button" onClick={() => setConsentState(null)}>
-              {labels.cookie}
-            </button>
+            {trackingConfigured && (
+              <button type="button" onClick={() => setConsentState(null)}>
+                {labels.cookie}
+              </button>
+            )}
             <span>© {new Date().getFullYear()} FARC</span>
           </div>
         </div>
       </footer>
-      {consent === null && (
-        <aside className="cookie-notice" aria-label={labels.cookie}>
-          <p>{labels.cookie}</p>
+      {trackingConfigured && consent === null && (
+        <aside className="cookie-notice" aria-labelledby="cookie-title">
+          <h2 id="cookie-title">{labels.cookieTitle}</h2>
+          <p>
+            {labels.cookieText} <Link to="/privacy">{labels.privacy}</Link>
+          </p>
           <div className="cookie-actions">
             <button type="button" onClick={() => choose("declined")}>
               {labels.decline}

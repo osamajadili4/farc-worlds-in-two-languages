@@ -104,7 +104,7 @@ function loadGa4(w: TrackerWindow, id: string) {
 function loadMeta(w: TrackerWindow, id: string) {
   if (!w.fbq) {
     const fbq = function (...args: unknown[]) {
-      if (fbq.callMethod) fbq.callMethod.apply(fbq, args);
+      if (fbq.callMethod) fbq.callMethod(...args);
       else fbq.queue.push(args);
     } as Fbq;
     fbq.push = fbq;
@@ -123,8 +123,19 @@ function loadTikTok(w: TrackerWindow, id: string) {
     w.TiktokAnalyticsObject = "ttq";
     const ttq = [] as unknown as Ttq;
     ttq.methods = [
-      "page", "track", "identify", "instances", "debug", "on", "off", "once", "ready",
-      "alias", "group", "enableCookie", "disableCookie",
+      "page",
+      "track",
+      "identify",
+      "instances",
+      "debug",
+      "on",
+      "off",
+      "once",
+      "ready",
+      "alias",
+      "group",
+      "enableCookie",
+      "disableCookie",
     ];
     ttq._i = {};
     ttq._u = {};
@@ -214,6 +225,12 @@ export function trackPageView(path: string) {
 export const track = trackEvent;
 
 export const trackWhatsAppClick = (placement?: string) =>
-  trackEvent("whatsapp_click", placement ? { placement } : {}, { tiktokEvent: "Contact", metaEvent: "Contact" });
+  trackEvent("whatsapp_click", placement ? { placement } : {}, {
+    tiktokEvent: "Contact",
+    metaEvent: "Contact",
+  });
 export const trackEmailClick = (placement?: string) =>
-  trackEvent("email_click", placement ? { placement } : {}, { tiktokEvent: "Contact", metaEvent: "Contact" });
+  trackEvent("email_click", placement ? { placement } : {}, {
+    tiktokEvent: "Contact",
+    metaEvent: "Contact",
+  });

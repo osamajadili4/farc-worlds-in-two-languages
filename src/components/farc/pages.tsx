@@ -1,13 +1,18 @@
-﻿import { useEffect, useRef, useState } from "react";
+﻿import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { ResponsiveImage, getImageSources } from "./responsive-image";
 import { ContactCTA } from "./shell";
+import { Slideshow } from "./slideshow";
+import { OfficeMap, mapLinks } from "./office-map";
 import {
   flags,
   heroImage,
-  featuredBands,
-  timeOfDay,
-  projectImages,
+  homeServiceImages,
+  homeWorkImages,
+  homeWhyImage,
+  homeCtaImage,
+  homeAboutImage,
+  imagePlan,
   pageImages,
   hero,
   about,
@@ -20,12 +25,15 @@ import {
   contact,
   accreditations,
   nav,
+  privacy,
   privacyTitle,
+  siteLabels,
   whatsappUrl,
   formatArea,
   type ImageName,
   type Project,
 } from "@/lib/farc/site-content";
+import { formatNumber } from "@/lib/farc/format";
 import { trackEmailClick, trackWhatsAppClick } from "@/lib/farc/tracking";
 
 const t = (copy: { ar: string; en: string }) => (flags.englishEnabled ? copy.en : copy.ar);
@@ -171,8 +179,7 @@ function ProjectLightbox({
       </button>
       <div className="lightbox-info">
         <span>
-          {new Intl.NumberFormat("ar").format(index + 1)} /{" "}
-          {new Intl.NumberFormat("ar").format(items.length)}
+          {formatNumber(index + 1)} / {formatNumber(items.length)}
         </span>
         <h2>{imageAlt(project.title)}</h2>
         {project.status && <p>{imageAlt(portfolio.statusLabels[project.status])}</p>}
@@ -204,52 +211,263 @@ function ProjectLightbox({
   );
 }
 
-function TimeOfDay() {
-  const [active, setActive] = useState(0);
-  const track = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const root = track.current;
-    if (!root) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting)
-            setActive(Number((entry.target as HTMLElement).dataset["timeIndex"]));
-        });
-      },
-      { threshold: 0.6 },
-    );
-    root.querySelectorAll("[data-time-index]").forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, []);
-  const views = [timeOfDay.day, timeOfDay.dusk, timeOfDay.night];
-  const labels = [timeOfDay.labels.day, timeOfDay.labels.dusk, timeOfDay.labels.night];
+function HomeServices() {
+  const [open, setOpen] = useState(1);
   return (
-    <section className="time-of-day" ref={track} aria-label={imageAlt(portfolio.title)}>
-      <div className="time-stage">
-        <div className="time-views">
-          {views.map((name, index) => (
-            <div className={`time-view${active === index ? " is-active" : ""}`} key={name}>
-              <Image name={name} alt={imageAlt(portfolio.title)} sizes="100vw" />
-            </div>
+    <section className="hx-services">
+      <div className="hx-wrap">
+        <h2 data-reveal>{imageAlt(services.title)}</h2>
+        <div className="hx-panels">
+          {services.items.map((service, index) => (
+            <article
+              key={service.id}
+              className={`hx-panel${open === index ? " open" : ""}`}
+              onMouseEnter={() => {
+                if (window.matchMedia("(hover: hover)").matches) setOpen(index);
+              }}
+            >
+              <Image
+                name={homeServiceImages[index]!}
+                alt=""
+                sizes="(max-width: 860px) 100vw, 60vw"
+              />
+              <button
+                type="button"
+                className="hx-panel-hit"
+                aria-expanded={open === index}
+                onClick={() => setOpen(index)}
+                onFocus={() => setOpen(index)}
+              >
+                <span className="hx-panel-num">{formatNumber(index + 1)}</span>
+                <strong>{imageAlt(service.title)}</strong>
+              </button>
+              <div className="hx-panel-body">
+                <p>{imageAlt(service.description)}</p>
+                <Link to="/services" hash={service.id} tabIndex={open === index ? 0 : -1}>
+                  {imageAlt(siteLabels.readMore)}
+                </Link>
+              </div>
+            </article>
           ))}
         </div>
-        <div className="time-labels" aria-live="polite">
-          {labels.map((label, index) => (
-            <span className={active === index ? "is-active" : ""} key={label.ar}>
-              {imageAlt(label)}
-            </span>
-          ))}
-        </div>
-        <span
-          className="time-indicator"
-          style={{ "--active-index": active } as React.CSSProperties}
-        />
       </div>
-      <div className="time-sentinels" aria-hidden="true">
-        {views.map((view, index) => (
-          <span data-time-index={index} key={view} />
+    </section>
+  );
+}
+
+function HomeWorks({ onOpen }: { onOpen: (index: number) => void }) {
+  const project = projects[0]!;
+  const count = homeWorkImages.length;
+  const wheel = useRef<HTMLDivElement>(null);
+  const items = useRef<(HTMLButtonElement | null)[]>([]);
+  const dots = useRef<(HTMLSpanElement | null)[]>([]);
+  const state = useRef({ pos: 0, target: 0, drag: false, startX: 0, startPos: 0, moved: 0 });
+  const idle = useRef(0);
+  const hovering = useRef(false);
+
+  const wrap = useCallback(
+    (d: number) => {
+      const r = ((d % count) + count) % count;
+      return r > count / 2 ? r - count : r;
+    },
+    [count],
+  );
+  const goTo = useCallback((target: number) => {
+    state.current.target = target;
+    idle.current = performance.now();
+  }, []);
+
+  useEffect(() => {
+    const el = wheel.current;
+    if (!el) return;
+    const s = state.current;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let current = -1;
+    let frame = 0;
+    let last = performance.now();
+    let acc = 0;
+    idle.current = last;
+    const draw = () => {
+      const width = items.current[0]?.offsetWidth ?? 600;
+      const radius = width * 1.05;
+      items.current.forEach((item, i) => {
+        if (!item) return;
+        const d = wrap(i - s.pos);
+        const angle = d * 0.27;
+        const far = Math.abs(d);
+        const x = Math.sin(angle) * radius * 1.35;
+        const y = (1 - Math.cos(angle)) * radius * 0.62;
+        const scale = Math.max(0.38, 1 - 0.2 * far);
+        const opacity = far > 3.4 ? 0 : 1 - Math.max(0, far - 2.6) * 1.25;
+        item.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(angle * 52).toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        item.style.opacity = String(Math.max(0, opacity));
+        item.style.zIndex = String(100 - Math.round(far * 10));
+        item.style.setProperty("--dim", String(Math.min(0.55, far * 0.28)));
+        item.style.pointerEvents = opacity <= 0 ? "none" : "auto";
+        item.tabIndex = far < 0.5 ? 0 : -1;
+      });
+      const centre = ((Math.round(s.pos) % count) + count) % count;
+      if (centre !== current) {
+        current = centre;
+        dots.current.forEach((dot, i) => dot?.classList.toggle("on", i === centre));
+      }
+    };
+    const tick = (now: number) => {
+      const dt = Math.min(50, now - last);
+      last = now;
+      if (
+        !s.drag &&
+        !hovering.current &&
+        !document.hidden &&
+        !reduced.matches &&
+        now - idle.current > 2200
+      ) {
+        acc += dt;
+        if (acc > 4200) {
+          acc = 0;
+          s.target = Math.round(s.target) + 1;
+        }
+      } else if (s.drag || hovering.current) {
+        acc = 0;
+      }
+      s.pos += (s.target - s.pos) * Math.min(1, dt * 0.006);
+      if (Math.abs(s.target - s.pos) < 0.0005) s.pos = s.target;
+      draw();
+      frame = requestAnimationFrame(tick);
+    };
+    draw();
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [count, wrap]);
+
+  const onPointerDown = (event: React.PointerEvent) => {
+    const s = state.current;
+    s.drag = true;
+    s.moved = 0;
+    s.startX = event.clientX;
+    s.startPos = s.target;
+    wheel.current?.classList.add("drag");
+  };
+  const onPointerMove = (event: React.PointerEvent) => {
+    const s = state.current;
+    if (!s.drag) return;
+    const d = event.clientX - s.startX;
+    s.moved = Math.max(s.moved, Math.abs(d));
+    const width = items.current[0]?.offsetWidth ?? 600;
+    s.target = s.startPos - d / (width * 0.55);
+    idle.current = performance.now();
+  };
+  const endDrag = () => {
+    const s = state.current;
+    if (!s.drag) return;
+    s.drag = false;
+    wheel.current?.classList.remove("drag");
+    s.target = Math.round(s.target);
+    idle.current = performance.now();
+  };
+  const onItemClick = (index: number) => {
+    const s = state.current;
+    if (s.moved > 6) {
+      s.moved = 0;
+      return;
+    }
+    const centre = ((Math.round(s.pos) % count) + count) % count;
+    if (index === centre) onOpen(index);
+    else goTo(Math.round(s.pos) + wrap(index - Math.round(s.pos)));
+  };
+  const onKeyDown = (event: React.KeyboardEvent) => {
+    const s = state.current;
+    if (event.key === "ArrowRight") goTo(Math.round(s.target) - 1);
+    if (event.key === "ArrowLeft") goTo(Math.round(s.target) + 1);
+  };
+
+  return (
+    <section className="hx-works">
+      <div className="hx-wrap hx-works-head">
+        <h2 data-reveal>{imageAlt(portfolio.title)}</h2>
+        <div className="hx-specs">
+          {project.type && (
+            <div>
+              <span>{imageAlt(portfolio.specLabels.type)}</span>
+              <strong>{imageAlt(project.type)}</strong>
+            </div>
+          )}
+          {project.location && (
+            <div>
+              <span>{imageAlt(portfolio.specLabels.location)}</span>
+              <strong>{imageAlt(project.location)}</strong>
+            </div>
+          )}
+          {project.buildingAreaM2 != null && (
+            <div>
+              <span>{imageAlt(portfolio.specLabels.area)}</span>
+              <strong>{formatArea(project.buildingAreaM2)}</strong>
+            </div>
+          )}
+        </div>
+      </div>
+      <div
+        className="hx-wheel"
+        ref={wheel}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onPointerLeave={endDrag}
+        onMouseEnter={() => (hovering.current = true)}
+        onMouseLeave={() => (hovering.current = false)}
+        onKeyDown={onKeyDown}
+      >
+        {homeWorkImages.map((image, index) => (
+          <button
+            type="button"
+            className="hx-work"
+            key={image}
+            ref={(node) => {
+              items.current[index] = node;
+            }}
+            aria-label={imageAlt(project.title)}
+            onClick={() => onItemClick(index)}
+          >
+            <Image
+              name={image}
+              alt={imageAlt(project.title)}
+              sizes="(max-width: 860px) 74vw, 58vw"
+            />
+            <span className="hx-dim" />
+          </button>
         ))}
+      </div>
+      <div className="hx-wheel-ctl">
+        <button
+          type="button"
+          className="hx-wheel-arrow"
+          aria-label="‹"
+          onClick={() => goTo(Math.round(state.current.target) - 1)}
+        >
+          ‹
+        </button>
+        <div className="hx-wheel-dots" aria-hidden="true">
+          {homeWorkImages.map((image, index) => (
+            <span
+              key={image}
+              ref={(node) => {
+                dots.current[index] = node;
+              }}
+              onClick={() =>
+                goTo(Math.round(state.current.pos) + wrap(index - Math.round(state.current.pos)))
+              }
+            />
+          ))}
+        </div>
+        <button
+          type="button"
+          className="hx-wheel-arrow"
+          aria-label="›"
+          onClick={() => goTo(Math.round(state.current.target) + 1)}
+        >
+          ›
+        </button>
       </div>
     </section>
   );
@@ -257,51 +475,12 @@ function TimeOfDay() {
 
 export function HomePage() {
   const [activeProject, setActiveProject] = useState<number | null>(null);
-  const shown = featuredBands;
-  const gallery = projectImages.map((image) => ({ ...projects[0]!, image }));
-  const [activeBand, setActiveBand] = useState(0);
-  const bandsRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const root = bandsRef.current;
-    if (!root) return;
-    const bands = [...root.querySelectorAll<HTMLElement>("[data-band-index]")];
-    const activeObserver = new IntersectionObserver(
-      (entries) => {
-        const current = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!current) return;
-        const index = Number((current.target as HTMLElement).dataset["bandIndex"]);
-        setActiveBand(index);
-        bands.forEach((band, bandIndex) => band.classList.toggle("is-covered", bandIndex < index));
-      },
-      { threshold: [0.55, 0.75] },
-    );
-    const decodeObserver = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const index = Number((entry.target as HTMLElement).dataset["bandIndex"]);
-          const next = bands[index + 1]?.querySelector("img");
-          if (next?.decode) void next.decode().catch(() => undefined);
-          decodeObserver.unobserve(entry.target);
-        }),
-      { rootMargin: "120% 0px" },
-    );
-    bands.forEach((band) => {
-      activeObserver.observe(band);
-      decodeObserver.observe(band);
-    });
-    return () => {
-      activeObserver.disconnect();
-      decodeObserver.disconnect();
-    };
-  }, []);
+  const gallery = homeWorkImages.map((image) => ({ ...projects[0]!, image }));
   return (
     <>
-      <section className="editorial-hero">
+      <section className="hx-hero">
         <Image name={heroImage} alt={imageAlt(hero.slogan)} priority sizes="100vw" />
-        <div className="editorial-hero-copy">
+        <div className="hx-hero-copy">
           <h1>{imageAlt(hero.slogan)}</h1>
           <p>{imageAlt(hero.subline)}</p>
           <div className="hero-actions">
@@ -320,60 +499,63 @@ export function HomePage() {
           </div>
         </div>
       </section>
-      <section className="editorial-section intro-block">
-        <p>{imageAlt(about.paragraphs[0]!)}</p>
-        <Link to="/about">{imageAlt(about.title)}</Link>
-      </section>
-      <section className="services-strip">
-        <h2>{imageAlt(services.title)}</h2>
-        <div>
-          {services.items.map((service) => (
-            <Link key={service.id} to="/services" hash={service.id}>
-              <span>{service.id}</span>
-              <strong>{imageAlt(service.title)}</strong>
-            </Link>
-          ))}
+      <section className="hx-about">
+        <div className="hx-about-copy">
+          <h2 data-reveal>{imageAlt(about.title)}</h2>
+          <p>{imageAlt(about.paragraphs[0]!)}</p>
+          <p>{imageAlt(about.paragraphs[1]!)}</p>
+          <Link className="button button-light" to="/about">
+            {imageAlt(siteLabels.readMore)}
+          </Link>
+        </div>
+        <div className="hx-about-photo">
+          <Image
+            name={homeAboutImage}
+            alt={imageAlt(about.title)}
+            sizes="(max-width: 860px) 100vw, 55vw"
+          />
         </div>
       </section>
-      <section className="featured-projects" data-curtain ref={bandsRef}>
-        <h2>{imageAlt(portfolio.title)}</h2>
-        {shown.map((image, index) => (
-          <button
-            type="button"
-            key={image}
-            className={`featured-project${activeBand === index ? " is-visible" : ""}`}
-            data-band-index={index}
-            data-cursor={"\u0639\u0631\u0636"}
-            onClick={() => setActiveProject(projectImages.indexOf(image))}
-          >
-            <Image name={image} alt={imageAlt(projects[0]!.title)} sizes="100vw" />
-            <span className="featured-project-title">{imageAlt(projects[0]!.title)}</span>
-            <span className="featured-project-counter">
-              {new Intl.NumberFormat("ar").format(index + 1)} /{" "}
-              {new Intl.NumberFormat("ar").format(shown.length)}
-            </span>
-          </button>
-        ))}
+      <HomeServices />
+      <HomeWorks onOpen={setActiveProject} />
+      <section className="hx-why">
+        <Image name={homeWhyImage} alt="" sizes="100vw" />
+        <div className="hx-wrap hx-why-grid">
+          <h2 data-reveal>{imageAlt(whyFarc.title)}</h2>
+          <p className="hx-card hx-card-a" data-reveal>
+            {imageAlt(whyFarc.paragraphs[0]!)}
+          </p>
+          <p className="hx-card hx-card-b" data-reveal>
+            {imageAlt(whyFarc.paragraphs[1]!)}
+          </p>
+        </div>
       </section>
-      <section className="editorial-section why-block">
-        <h2>{imageAlt(whyFarc.title)}</h2>
-        <p>{imageAlt(whyFarc.paragraphs[0]!)}</p>
-      </section>
-      <section className="final-cta" data-curtain>
-        <h2>{imageAlt(finalCta.title)}</h2>
-        <p>{imageAlt(finalCta.text)}</p>
-        <a
-          className="button button-primary"
-          href={whatsappUrl()}
-          target="_blank"
-          rel="noreferrer"
-          onClick={() => trackWhatsAppClick("home_final")}
-        >
-          {imageAlt(hero.primaryCta)}
-        </a>
-        <a href={`mailto:${contact.email}`} dir="ltr" onClick={() => trackEmailClick("home_final")}>
-          {contact.email}
-        </a>
+      <section className="hx-cta">
+        <Image name={homeCtaImage} alt="" sizes="100vw" />
+        <div className="hx-wrap hx-cta-grid">
+          <div data-reveal>
+            <h2>{imageAlt(finalCta.title)}</h2>
+            <p>{imageAlt(finalCta.text)}</p>
+          </div>
+          <div className="hx-cta-actions">
+            <a
+              className="button button-light"
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => trackWhatsAppClick("home_final")}
+            >
+              {imageAlt(hero.primaryCta)}
+            </a>
+            <a
+              href={`mailto:${contact.email}`}
+              dir="ltr"
+              onClick={() => trackEmailClick("home_final")}
+            >
+              {contact.email}
+            </a>
+          </div>
+        </div>
       </section>
       {activeProject !== null && (
         <ProjectLightbox
@@ -393,18 +575,15 @@ export function AboutPage() {
       <PageHero title={imageAlt(about.title)} image={pageImages.about} />
       <section className="content-section about-copy">
         {about.paragraphs.map((paragraph, index) => (
-          <article data-reveal={index % 2 ? "end" : "start"} key={index}>
+          <article data-reveal={index % 2 ? "end" : "start"} key={index} suppressHydrationWarning>
             <p>{imageAlt(paragraph)}</p>
-            {index < 2 && (
-              <Image
-                name={index === 0 ? pageImages.about : featuredBands[index - 1]!}
-                alt={imageAlt(about.title)}
-              />
+            {imagePlan.about.body[index] && (
+              <Image name={imagePlan.about.body[index]!} alt={imageAlt(about.title)} />
             )}
           </article>
         ))}
       </section>
-      <section className="values-grid" data-curtain>
+      <section className="values-grid" data-curtain suppressHydrationWarning>
         {[about.vision, about.mission, about.goal].map((item) => (
           <article key={item.title.ar}>
             <h2>{imageAlt(item.title)}</h2>
@@ -421,15 +600,10 @@ export function AboutPage() {
       <section className="content-section accreditations">
         <h2>{imageAlt(accreditations.title)}</h2>
         <p>{imageAlt(accreditations.intro)}</p>
-        <ul className="accreditation-list" data-reveal="start">
+        <ul className="accreditation-list" data-reveal="start" suppressHydrationWarning>
           {accreditations.items.map((item, index) => (
             <li key={item.ar}>
-              <span className="accreditation-number">
-                {new Intl.NumberFormat("ar", {
-                  minimumIntegerDigits: 2,
-                  useGrouping: false,
-                }).format(index + 1)}
-              </span>
+              <span className="accreditation-number">{formatNumber(index + 1, 2)}</span>
               <svg aria-hidden="true" viewBox="0 0 48 48">
                 <path
                   d="M24 3 41 10v12c0 11-7 18-17 23C14 40 7 33 7 22V10l17-7Z"
@@ -449,136 +623,202 @@ export function AboutPage() {
   );
 }
 
+/** Stack of images that replace each other with a soft wipe; the previous one stays underneath. */
+function WipeStack({
+  items,
+  active,
+  alt,
+  sizes,
+}: {
+  items: { key: string; name: ImageName }[];
+  active: string;
+  alt: string;
+  sizes: string;
+}) {
+  const [pair, setPair] = useState<{ cur: string; prev: string | null }>({
+    cur: active,
+    prev: null,
+  });
+  if (pair.cur !== active) setPair({ cur: active, prev: pair.cur });
+  return (
+    <div className="wipe-stack">
+      {items.map((item) => (
+        <div
+          key={item.key}
+          className={`wipe-item${item.key === active ? " on" : item.key === pair.prev ? " prev" : ""}`}
+          aria-hidden={item.key !== active}
+        >
+          <ResponsiveImage
+            name={item.name}
+            alt={item.key === active ? alt : ""}
+            sizes={sizes}
+            eager
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function ServicesPage() {
-  const navigate = useNavigate();
   const hash = useRouterState({ select: (state) => state.location.hash });
   const [active, setActive] = useState<string>(services.items[0]?.id ?? "");
+  const [shot, setShot] = useState(0);
   const [gallery, setGallery] = useState<Project[] | null>(null);
   const [galleryIndex, setGalleryIndex] = useState(0);
+  const tabs = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const id = hash;
-    if (services.items.some((item) => item.id === id)) setActive(id);
+    if (services.items.some((item) => item.id === hash)) {
+      setActive(hash);
+      setShot(0);
+    }
   }, [hash]);
   function select(id: string) {
     setActive(id);
-    if (id) navigate({ to: "/services", hash: id, replace: true, resetScroll: false });
-    else navigate({ to: "/services", replace: true, resetScroll: false });
+    setShot(0);
+  }
+  // Keep the active tab visible inside the horizontal strip (phones) without moving the page.
+  useEffect(() => {
+    const strip = tabs.current;
+    const tab = strip?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!strip || !tab || strip.scrollWidth <= strip.clientWidth + 1) return;
+    const target = tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
+    strip.scrollTo({ left: target, behavior: "smooth" });
+  }, [active]);
+  const activeIndex = Math.max(
+    0,
+    services.items.findIndex((item) => item.id === active),
+  );
+  const service = services.items[activeIndex]!;
+  const serviceImages: ImageName[] = [...service.images];
+  const galleryItems: Project[] = serviceImages.map((image) => ({
+    id: image,
+    image,
+    gallery: serviceImages,
+    title: service.title,
+    type: null,
+    status: null,
+    location: null,
+    buildingAreaM2: null,
+    scope: null,
+    stage: null,
+  }));
+  const associatedProject =
+    "projectId" in service
+      ? projects.find((project) => project.id === service.projectId)
+      : undefined;
+  const stageItems = services.items.flatMap((item) =>
+    item.images.map((name, position) => ({ key: `${item.id}:${position}`, name })),
+  );
+  const total = services.items.length;
+  const step = (delta: number) => select(services.items[(activeIndex + delta + total) % total]!.id);
+  function onKeyDown(event: React.KeyboardEvent) {
+    const move =
+      event.key === "ArrowDown" || event.key === "ArrowLeft"
+        ? 1
+        : event.key === "ArrowUp" || event.key === "ArrowRight"
+          ? -1
+          : 0;
+    if (!move) return;
+    event.preventDefault();
+    const next = services.items[(activeIndex + move + total) % total]!;
+    select(next.id);
+    tabs.current?.querySelector<HTMLElement>(`#tab-${next.id}`)?.focus();
   }
   return (
     <>
       <PageHero title={imageAlt(services.title)} image={pageImages.services} />
-      <section className="services-accordion">
-        {services.items.map((service, index) => {
-          const isOpen = active === service.id;
-          const serviceImages: ImageName[] = [...service.images];
-          const galleryItems: Project[] = serviceImages.map((image) => ({
-            id: image,
-            image,
-            gallery: serviceImages,
-            title: service.title,
-            type: null,
-            status: null,
-            location: null,
-            buildingAreaM2: null,
-            scope: null,
-            stage: null,
-          }));
-          const associatedProject =
-            "projectId" in service
-              ? projects.find((project) => project.id === service.projectId)
-              : undefined;
-          return (
-            <article
-              className="service-panel"
-              id={service.id}
-              key={service.id}
-              data-reveal={index % 2 ? "end" : "start"}
+      <section className="services-showcase">
+        <div
+          className="services-tabs"
+          role="tablist"
+          aria-orientation="vertical"
+          ref={tabs}
+          onKeyDown={onKeyDown}
+        >
+          {services.items.map((item, index) => (
+            <button
+              type="button"
+              role="tab"
+              key={item.id}
+              id={`tab-${item.id}`}
+              aria-selected={active === item.id}
+              aria-controls="services-stage"
+              tabIndex={active === item.id ? 0 : -1}
+              onClick={() => select(item.id)}
             >
-              <h2>
-                <button
-                  aria-expanded={isOpen}
-                  aria-controls={`${service.id}-content`}
-                  onClick={() => select(isOpen ? "" : service.id)}
-                >
-                  <span>{new Intl.NumberFormat("ar").format(index + 1)}</span>
-                  {imageAlt(service.title)}
-                </button>
-              </h2>
-              <div
-                id={`${service.id}-content`}
-                className="service-panel-content"
-                aria-hidden={!isOpen}
-                inert={!isOpen}
-                style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
-              >
-                <div>
-                  <div className="service-panel-inner">
-                    <div className="service-gallery">
-                      <button
-                        type="button"
-                        className="service-main-image"
-                        onClick={() => {
-                          setGallery(galleryItems);
-                          setGalleryIndex(0);
-                        }}
-                      >
-                        <Image
-                          name={service.images[0]!}
-                          alt={imageAlt(service.title)}
-                          sizes="(min-width:1024px) 50vw, 100vw"
-                        />
-                      </button>
-                      <div className="service-thumbnails">
-                        {serviceImages
-                          .slice(0, serviceImages.length > 6 ? 5 : 6)
-                          .map((image, imageIndex) => (
-                            <button
-                              type="button"
-                              key={image}
-                              aria-label={`${imageAlt(service.title)} ${new Intl.NumberFormat("ar").format(imageIndex + 1)}`}
-                              onClick={() => {
-                                setGallery(galleryItems);
-                                setGalleryIndex(imageIndex);
-                              }}
-                            >
-                              <Image name={image} alt="" sizes="160px" />
-                            </button>
-                          ))}
-                        {serviceImages.length > 6 && (
-                          <button
-                            className="gallery-more"
-                            type="button"
-                            onClick={() => {
-                              setGallery(galleryItems);
-                              setGalleryIndex(5);
-                            }}
-                          >
-                            +{serviceImages.length - 6}
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                    <div>
-                      <p>{imageAlt(service.description)}</p>
-                      {associatedProject && (
-                        <p className="service-spec">
-                          {[
-                            associatedProject.type && imageAlt(associatedProject.type),
-                            associatedProject.location && imageAlt(associatedProject.location),
-                            associatedProject.buildingAreaM2 != null &&
-                              formatArea(associatedProject.buildingAreaM2),
-                          ]
-                            .filter(Boolean)
-                            .join(" \u00b7 ")}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </div>
+              <span>{formatNumber(index + 1)}</span>
+              <strong>{imageAlt(item.title)}</strong>
+            </button>
+          ))}
+        </div>
+        <div
+          className="services-stage"
+          id="services-stage"
+          role="tabpanel"
+          aria-labelledby={`tab-${service.id}`}
+        >
+          <div className="services-media">
+            <WipeStack
+              items={stageItems}
+              active={`${service.id}:${Math.min(shot, serviceImages.length - 1)}`}
+              alt={imageAlt(service.title)}
+              sizes="(min-width:1024px) 55vw, 100vw"
+            />
+            <button
+              type="button"
+              className="services-open"
+              aria-label={imageAlt(service.title)}
+              data-cursor={"عرض"}
+              onClick={() => {
+                setGallery(galleryItems);
+                setGalleryIndex(Math.min(shot, serviceImages.length - 1));
+              }}
+            />
+            <div className="services-arrows">
+              <button type="button" aria-label={ui.previous} onClick={() => step(-1)}>
+                {"›"}
+              </button>
+              <button type="button" aria-label={ui.next} onClick={() => step(1)}>
+                {"‹"}
+              </button>
+            </div>
+          </div>
+          <div className="services-copy" key={service.id}>
+            <p className="services-count">
+              {formatNumber(activeIndex + 1)} / {formatNumber(total)}
+            </p>
+            <h2>{imageAlt(service.title)}</h2>
+            <p>{imageAlt(service.description)}</p>
+            {associatedProject && (
+              <p className="service-spec">
+                {[
+                  associatedProject.type && imageAlt(associatedProject.type),
+                  associatedProject.location && imageAlt(associatedProject.location),
+                  associatedProject.buildingAreaM2 != null &&
+                    formatArea(associatedProject.buildingAreaM2),
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            )}
+            {serviceImages.length > 1 && (
+              <div className="services-thumbs">
+                {serviceImages.map((image, imageIndex) => (
+                  <button
+                    type="button"
+                    key={image}
+                    aria-pressed={imageIndex === shot}
+                    aria-label={`${imageAlt(service.title)} ${formatNumber(imageIndex + 1)}`}
+                    onClick={() => setShot(imageIndex)}
+                  >
+                    <Image name={image} alt="" sizes="160px" />
+                  </button>
+                ))}
               </div>
-            </article>
-          );
-        })}
+            )}
+          </div>
+        </div>
       </section>
       <ContactCTA placement="services_cta" />
       {gallery && (
@@ -593,13 +833,44 @@ export function ServicesPage() {
   );
 }
 
+type GalleryLayout = "slideshow" | "rail" | "mosaic" | "duo";
+/** Every group of the portfolio is presented differently: [layout, number of images]. */
+const galleryPlans: Record<string, [GalleryLayout, number][]> = {
+  r0266: [
+    ["slideshow", 4],
+    ["rail", 5],
+    ["mosaic", 4],
+  ],
+  interior: [["duo", 2]],
+};
+
 export function ProjectsPage() {
   const [active, setActive] = useState<number | null>(null);
+  const [tab, setTab] = useState(0);
   const shown = projects;
   const gallery = shown.flatMap((project) =>
     project.gallery.map((image) => ({ ...project, image })),
   );
   const projectStarts = shown.map((project) => gallery.findIndex((item) => item.id === project.id));
+  const project = shown[tab] ?? shown[0]!;
+  const start = projectStarts[tab] ?? 0;
+  const rest = project.gallery.slice(1);
+  const blocks: { layout: GalleryLayout; items: ImageName[]; offset: number }[] = [];
+  let cursor = 0;
+  (galleryPlans[project.id] ?? [["mosaic", rest.length]]).forEach(([layout, size], n, all) => {
+    const take = n === all.length - 1 ? rest.length - cursor : size;
+    if (take > 0) blocks.push({ layout, items: rest.slice(cursor, cursor + take), offset: cursor });
+    cursor += take;
+  });
+  const specs = [
+    project.location && [portfolio.specLabels.location, imageAlt(project.location)],
+    project.buildingAreaM2 != null && [
+      portfolio.specLabels.area,
+      formatArea(project.buildingAreaM2),
+    ],
+    project.scope && [portfolio.specLabels.scope, imageAlt(project.scope)],
+    project.stage && [portfolio.specLabels.stage, imageAlt(project.stage)],
+  ].filter(Boolean) as [{ ar: string; en: string }, string][];
   return (
     <>
       <PageHero title={imageAlt(portfolio.title)} image={pageImages.projects} />
@@ -608,38 +879,98 @@ export function ProjectsPage() {
           <p key={i}>{imageAlt(paragraph)}</p>
         ))}
       </section>
-      {shown.length > 0 && (
-        <section className="project-grid">
-          {shown.map((project, index) => (
+      <div className="project-tabs" role="tablist">
+        {shown.map((item, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${item.id}`}
+            aria-selected={tab === index}
+            aria-controls="project-panel"
+            key={item.id}
+            className={tab === index ? "is-active" : ""}
+            onClick={() => setTab(index)}
+          >
+            {item.type ? imageAlt(item.type) : imageAlt(item.title)}
+          </button>
+        ))}
+      </div>
+      <section
+        className="project-panel"
+        id="project-panel"
+        role="tabpanel"
+        aria-labelledby={`tab-${project.id}`}
+        key={project.id}
+      >
+        <header className="project-detail">
+          <h2>{imageAlt(project.title)}</h2>
+          {project.status && (
+            <span className="status-chip">{imageAlt(portfolio.statusLabels[project.status])}</span>
+          )}
+          {specs.length > 0 && (
+            <dl>
+              {specs.map(([label, value]) => (
+                <div key={label.ar}>
+                  <dt>{imageAlt(label)}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </header>
+        <div className="gallery-section">
+          <div className="gallery-block gallery-cover">
             <button
               type="button"
-              className={`project-card${index === 0 ? " project-featured" : ""}`}
-              key={project.id}
-              onClick={() => setActive(projectStarts[index]!)}
+              data-cursor={"\u0639\u0631\u0636"}
+              aria-label={imageAlt(project.title)}
+              onClick={() => setActive(start)}
             >
-              <Image name={project.image} alt={imageAlt(project.title)} />
-              <strong>{imageAlt(project.title)}</strong>
-              {project.status && (
-                <span className="status-chip">
-                  {imageAlt(portfolio.statusLabels[project.status])}
-                </span>
-              )}
-              <span className="spec-row">
-                {[
-                  project.type && imageAlt(project.type),
-                  project.location && imageAlt(project.location),
-                  project.buildingAreaM2 != null && formatArea(project.buildingAreaM2),
-                  project.scope && imageAlt(project.scope),
-                  project.stage && imageAlt(project.stage),
-                ]
-                  .filter(Boolean)
-                  .join(" \u00b7 ")}
-              </span>
+              <Image name={project.gallery[0]!} alt={imageAlt(project.title)} sizes="100vw" />
             </button>
-          ))}
-        </section>
-      )}
-      {projects[0] && <TimeOfDay />}
+          </div>
+          {blocks.map((block) => {
+            const open = (position: number) => setActive(start + 1 + block.offset + position);
+            if (block.layout === "slideshow")
+              return (
+                <Slideshow
+                  key={block.layout}
+                  className="gallery-slideshow"
+                  effect="slide"
+                  images={block.items}
+                  alt={imageAlt(project.title)}
+                  sizes="(min-width: 1024px) 1100px, 100vw"
+                  interval={3400}
+                  onOpen={open}
+                  labels={{ previous: ui.previous, next: ui.next }}
+                />
+              );
+            return (
+              <div className={`gallery-block gallery-${block.layout}`} key={block.layout}>
+                {block.items.map((image, position) => (
+                  <button
+                    type="button"
+                    key={image}
+                    data-cursor={"\u0639\u0631\u0636"}
+                    aria-label={`${imageAlt(project.title)} ${formatNumber(block.offset + position + 2)}`}
+                    onClick={() => open(position)}
+                  >
+                    <Image
+                      name={image}
+                      alt={imageAlt(project.title)}
+                      sizes={
+                        block.layout === "rail"
+                          ? "(min-width: 1024px) 40vw, 82vw"
+                          : "(min-width: 1024px) 33vw, 50vw"
+                      }
+                    />
+                  </button>
+                ))}
+              </div>
+            );
+          })}
+        </div>
+      </section>
       {(planning.image || planning.intro) && (
         <section className="content-section planning-section">
           <h2>{imageAlt(planning.title)}</h2>
@@ -666,31 +997,36 @@ export function ContactPage() {
     <>
       <PageHero title={imageAlt(nav[4].label)} image={pageImages.contact} />
       <section className="contact-grid content-section">
-        <address>
-          {imageAlt(contact.address)}
-          <a href={`tel:${contact.phoneTel}`} dir="ltr">
-            {contact.phoneDisplay}
-          </a>
-          <a
-            className="button button-primary"
-            href={whatsappUrl()}
-            onClick={() => trackWhatsAppClick("contact_page")}
-          >
-            {imageAlt(hero.primaryCta)}
-          </a>
-          <a
-            href={`mailto:${contact.email}`}
-            dir="ltr"
-            onClick={() => trackEmailClick("contact_page")}
-          >
-            {contact.email}
-          </a>
-          <a href={contact.instagramUrl} target="_blank" rel="noreferrer">
-            {ui.instagram}
-          </a>
-          {contact.hours && <p>{imageAlt(contact.hours)}</p>}
-          {contact.mapUrl && <a href={contact.mapUrl}>{ui.map}</a>}
-        </address>
+        <div className="contact-layout">
+          <address>
+            {imageAlt(contact.address)}
+            <a href={`tel:${contact.phoneTel}`} dir="ltr">
+              {contact.phoneDisplay}
+            </a>
+            <a
+              className="button button-primary"
+              href={whatsappUrl()}
+              onClick={() => trackWhatsAppClick("contact_page")}
+            >
+              {imageAlt(hero.primaryCta)}
+            </a>
+            <a
+              href={`mailto:${contact.email}`}
+              dir="ltr"
+              onClick={() => trackEmailClick("contact_page")}
+            >
+              {contact.email}
+            </a>
+            <a href={contact.instagramUrl} target="_blank" rel="noreferrer">
+              {ui.instagram}
+            </a>
+            {contact.hours && <p>{imageAlt(contact.hours)}</p>}
+            <a href={mapLinks().open} target="_blank" rel="noreferrer">
+              {ui.map}
+            </a>
+          </address>
+          <OfficeMap address={imageAlt(contact.address)} />
+        </div>
       </section>
     </>
   );
@@ -699,6 +1035,17 @@ export function PrivacyPage() {
   return (
     <section className="content-section privacy-page">
       <h1>{imageAlt(privacyTitle)}</h1>
+      {privacy.sections.map((section) => (
+        <article key={section.title.ar}>
+          <h2>{imageAlt(section.title)}</h2>
+          <p>{imageAlt(section.text)}</p>
+        </article>
+      ))}
+      <p>
+        <a href={`mailto:${contact.email}`} dir="ltr" onClick={() => trackEmailClick("privacy")}>
+          {contact.email}
+        </a>
+      </p>
     </section>
   );
 }

@@ -17,9 +17,9 @@ export const Route = createFileRoute("/")({
                 rel: "preload",
                 as: "image",
                 href: sources.src,
-                imagesrcset: sources.srcSet,
-                imagesizes: "100vw",
-                fetchpriority: "high",
+                imageSrcSet: sources.srcSet,
+                imageSizes: "100vw",
+                fetchPriority: "high" as const,
               },
             ]
           : []),

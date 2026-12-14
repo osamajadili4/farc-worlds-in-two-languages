@@ -42,25 +42,23 @@ describe("Arabic-first site interactions", () => {
       screen.queryByText("Thoughtful engineering solutions, and spaces that reflect your vision."),
     ).not.toBeInTheDocument();
   });
-  it("renders Arabic service content and changes only one expanded panel", async () => {
+  it("shows one service at a time and switches between services with tabs", async () => {
     await renderAt("/services");
-    const buttons = services.items.map((service) =>
-      document.querySelector<HTMLButtonElement>(`#${service.id} h2 button`)!,
-    );
-    expect(buttons[0]).toHaveAttribute("aria-expanded", "true");
-    fireEvent.click(buttons[2]!);
-    expect(buttons[2]).toHaveAttribute("aria-expanded", "true");
-    expect(
-      buttons.filter((button) => button.getAttribute("aria-expanded") === "true"),
-    ).toHaveLength(1);
-    expect(buttons.every((button) => button.getAttribute("aria-controls"))).toBe(true);
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    expect(tabs).toHaveLength(services.items.length);
+    expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+    const first = document.querySelector(".services-copy h2")!.textContent;
+    fireEvent.click(tabs[2]!);
+    expect(tabs[2]).toHaveAttribute("aria-selected", "true");
+    expect(tabs.filter((tab) => tab.getAttribute("aria-selected") === "true")).toHaveLength(1);
+    expect(document.querySelector(".services-copy h2")!.textContent).not.toBe(first);
+    expect(document.querySelectorAll(".wipe-item.on")).toHaveLength(1);
+    fireEvent.keyDown(tabs[2]!, { key: "ArrowDown" });
+    expect(tabs[3]).toHaveAttribute("aria-selected", "true");
   });
-  it("opens the service panel selected by a plain hash deep link", async () => {
+  it("opens the service selected by a plain hash deep link", async () => {
     await renderAt("/services#supervision");
-    expect(document.querySelector<HTMLButtonElement>("#supervision h2 button")!).toHaveAttribute(
-      "aria-expanded",
-      "true",
-    );
+    expect(document.querySelector("#tab-supervision")!).toHaveAttribute("aria-selected", "true");
   });
   it("renders first project specifications and hides urban planning when empty", async () => {
     await renderAt("/projects");
@@ -76,27 +74,14 @@ describe("Arabic-first site interactions", () => {
       }),
     ).not.toBeInTheDocument();
   });
-  it("never renders held back project images", async () => {
-    const held = [
-      "r0266-01",
-      "r0266-07",
-      "r0266-08",
-      "r0266-09",
-      "r0266-10",
-      "r0266-11",
-      "r0266-12",
-      "r0266-13",
-      "r0266-17",
-      "r0266-18",
-      "r0266-19",
-    ];
+  it("never renders the render that has an info card drawn into it", async () => {
     for (const path of ["/", "/about", "/services", "/projects", "/contact"]) {
       cleanup();
       await renderAt(path);
       const imageAttrs = [...document.querySelectorAll("img")].map(
         (img) => `${img.src} ${img.srcset}`,
       );
-      for (const name of held) expect(imageAttrs.join(" ")).not.toContain(name);
+      expect(imageAttrs.join(" ")).not.toContain("r0266-01");
     }
   });
   it("renders three text-only accreditation entries", async () => {
@@ -136,7 +121,7 @@ describe("Arabic-first site interactions", () => {
   });
   it("opens and closes a project lightbox", async () => {
     await renderAt("/projects");
-    fireEvent.click(document.querySelector("button.project-card")!);
+    fireEvent.click(document.querySelector(".gallery-cover button")!);
     const dialog = await screen.findByRole("dialog");
     expect(dialog).toBeInTheDocument();
     const initialImage = dialog.querySelector("img")?.getAttribute("src");
@@ -164,7 +149,8 @@ describe("launch readiness", () => {
     const visit = (path: string) => {
       const stat = statSync(path);
       if (stat.isDirectory()) {
-        if (path.endsWith("components\\ui") || path.endsWith("src\\test")) return;
+        const normalized = path.replaceAll("\\", "/");
+        if (normalized.endsWith("components/ui") || normalized.endsWith("src/test")) return;
         readdirSync(path).forEach((name) => visit(join(path, name)));
       } else if (
         /\.(tsx?|css|html|svg|txt|xml)$/.test(path) &&
@@ -194,5 +180,138 @@ describe("launch readiness", () => {
         if (contents.toLowerCase().includes(term.toLowerCase())) hits.push(`${file}: ${term}`);
     }
     expect(hits).toEqual([]);
+  });
+});
+
+describe("launch fixes", () => {
+  it("shows numbers, not raw service ids, in the home service panels", async () => {
+    await renderAt("/");
+    const panels = document.querySelector(".hx-panels")!;
+    expect(panels.querySelectorAll(".hx-panel").length).toBe(services.items.length);
+    for (const service of services.items) expect(panels.textContent).not.toContain(service.id);
+    expect(panels.textContent).toMatch(/[\u0660-\u0669]/);
+  });
+  it("opens a home service panel on click and links it to the services page", async () => {
+    await renderAt("/");
+    const hits = document.querySelectorAll<HTMLButtonElement>(".hx-panel-hit");
+    fireEvent.click(hits[3]!);
+    const panel = hits[3]!.closest(".hx-panel")!;
+    expect(panel.classList.contains("open")).toBe(true);
+    expect(document.querySelectorAll(".hx-panel.open").length).toBe(1);
+    expect(panel.querySelector("a")!.getAttribute("href")).toContain("supervision");
+  });
+  it("shows one hero image and a wheel of work that opens a lightbox", async () => {
+    await renderAt("/");
+    expect(document.querySelectorAll(".hx-hero img").length).toBe(1);
+    expect(document.querySelector(".hx-wheel")).not.toBeNull();
+    expect(document.querySelectorAll(".hx-wheel-dots span").length).toBe(9);
+    const works = document.querySelectorAll<HTMLButtonElement>(".hx-work");
+    expect(works.length).toBe(9);
+    fireEvent.click(works[0]!);
+    await waitFor(() => expect(document.querySelector("dialog.project-dialog")).not.toBeNull());
+  });
+  it("keeps interior renders out of the home page", async () => {
+    await renderAt("/");
+    const sources = [...document.querySelectorAll("img")].map(
+      (img) => img.getAttribute("src") ?? "",
+    );
+    expect(sources.filter((src) => src.includes("interior-"))).toEqual([]);
+  });
+  it("renders a real privacy policy with the official email", async () => {
+    await renderAt("/privacy");
+    expect(document.querySelectorAll(".privacy-page article").length).toBeGreaterThanOrEqual(5);
+    expect(document.querySelector(".privacy-page")!.textContent).toContain("info@farc.com.sa");
+  });
+  it("keeps the featured section out of the curtain and the curtain one-shot", async () => {
+    await renderAt("/");
+    expect(document.querySelector(".hx-works")!.hasAttribute("data-curtain")).toBe(false);
+    const { readFileSync } = await import("node:fs");
+    const css = readFileSync("src/styles.css", "utf8");
+    expect(css).not.toContain("curtain-left");
+    expect(css).not.toMatch(/data-curtain\][^{]*\{[^}]*animation-timeline/);
+  });
+  it("styles the skip link so it is hidden until focused", async () => {
+    const { readFileSync } = await import("node:fs");
+    const css = readFileSync("src/styles.css", "utf8");
+    expect(css).toMatch(/\.skip-link\s*\{[^}]*inset-block-start:\s*-/);
+    expect(css).toMatch(/\.skip-link:focus-visible/);
+  });
+  it("hides the cookie banner when no analytics or ads id is configured", async () => {
+    await renderAt("/");
+    expect(document.querySelector(".cookie-notice")).toBeNull();
+  });
+  it("publishes every approved render except the one with a drawn-in info card", async () => {
+    const { plannedImages, projectGalleryImages, interiorGalleryImages } =
+      await import("@/lib/farc/site-content");
+    const all = [...plannedImages, ...projectGalleryImages, ...interiorGalleryImages];
+    expect(all).not.toContain("r0266-01");
+    expect(all.filter((n) => n.startsWith("r0266-")).length).toBe(33);
+    expect(all.filter((n) => n.startsWith("interior-")).length).toBe(5);
+  });
+  it("assigns every image to exactly one place on the whole site", async () => {
+    const { plannedImages, projectGalleryImages, interiorGalleryImages } =
+      await import("@/lib/farc/site-content");
+    const all = [...plannedImages, ...projectGalleryImages, ...interiorGalleryImages];
+    expect(all.filter((n, i) => all.indexOf(n) !== i)).toEqual([]);
+  });
+  it("renders no image twice on any page", async () => {
+    for (const path of ["/", "/about", "/services", "/projects", "/contact"]) {
+      cleanup();
+      await renderAt(path);
+      const names = [...document.querySelectorAll("img")]
+        .filter((img) => !img.closest("dialog"))
+        .map((img) => (img.getAttribute("src") ?? "").replace(/-(640|1280|1920|2560)\.webp.*$/, ""))
+        .filter(Boolean);
+      expect(
+        names.filter((n, i) => names.indexOf(n) !== i),
+        path,
+      ).toEqual([]);
+    }
+  });
+  it("shows no time-of-day section and no title text over the home slideshow", async () => {
+    await renderAt("/projects");
+    expect(document.querySelector(".time-of-day")).toBeNull();
+    cleanup();
+    await renderAt("/");
+    expect(document.querySelector(".featured-project-title")).toBeNull();
+    expect(document.querySelector(".home-slideshow")).toBeNull();
+  });
+  it("shows commercial and interior design as separate tabs with details before the gallery", async () => {
+    await renderAt("/projects");
+    const tabs = screen.getAllByRole("tab");
+    expect(tabs.length).toBe(2);
+    expect(tabs[0]!.textContent).toBe("تجاري – إداري");
+    expect(tabs[1]!.textContent).toBe("تصميم داخلي");
+    const panel = document.querySelector(".project-panel")!;
+    expect(
+      panel
+        .querySelector(".project-detail")!
+        .compareDocumentPosition(panel.querySelector(".gallery-section")!) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    const kinds = [...panel.querySelectorAll(".gallery-section > *")].map((el) =>
+      el.classList.contains("slideshow") ? "slideshow" : [...el.classList].join(" "),
+    );
+    expect(new Set(kinds).size).toBe(kinds.length);
+    expect(kinds).toContain("slideshow");
+    fireEvent.click(tabs[1]!);
+    await waitFor(() =>
+      expect(document.querySelector(".project-panel h2")!.textContent).toContain("التصميم الداخلي"),
+    );
+  });
+  it("places the About intro under the hero with a proper heading and button", async () => {
+    await renderAt("/");
+    const section = document.querySelector(".hx-about")!;
+    expect(section.querySelector("h2")!.textContent).toBe("من نحن");
+    expect(section.querySelector("a.button")!.getAttribute("href")).toBe("/about");
+    const hero = document.querySelector(".hx-hero")!;
+    expect(hero.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+  it("loads the map only after the visitor clicks it", async () => {
+    await renderAt("/contact");
+    expect(document.querySelector(".office-map iframe")).toBeNull();
+    fireEvent.click(document.querySelector(".office-map-start")!);
+    const frame = document.querySelector<HTMLIFrameElement>(".office-map iframe")!;
+    expect(frame.src).toContain("google.com/maps");
   });
 });

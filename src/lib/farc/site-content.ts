@@ -15,69 +15,153 @@ const withPrefix = (prefix: string): ImageName[] =>
 
 /** r0266-01 is a render with an information card drawn into it; the site shows that data as text. */
 const excluded: ImageName[] = ["r0266-01"];
-/**
- * Renders that show a building-name sign or clear third-party brand logos. They stay in the
- * repository but are not shown until FARC confirms they may be published.
- */
-const heldForReview: ImageName[] = [
-  "r0266-07",
-  "r0266-08",
-  "r0266-09",
-  "r0266-10",
-  "r0266-11",
-  "r0266-12",
-  "r0266-13",
-  "r0266-17",
-  "r0266-18",
-  "r0266-19",
-];
-const isPublic = (n: ImageName) => !excluded.includes(n) && !heldForReview.includes(n);
-
-/** Hand-ordered first, then every other public image of FARC's largest project. */
-const showcase: ImageName[] = [
-  "r0266-03",
-  "r0266-02",
-  "r0266-14",
-  "r0266-20",
-  "r0266-23",
-  "r0266-26",
-  "r0266-29",
-  "r0266-32",
-];
-export const projectImages: ImageName[] = [
-  ...showcase,
-  ...withPrefix("r0266-").filter((n) => isPublic(n) && !showcase.includes(n)),
-];
-export const interiorImages: ImageName[] = withPrefix("interior-");
 
 export const flags = {
   /** English UI/content stays hidden until the Arabic is approved. */
   englishEnabled: false,
 } as const;
 
-export const heroImage: ImageName = "r0266-03";
-/** Home page: three full-bleed bands (counter 1 / 3 ... 3 / 3). */
-export const featuredBands: ImageName[] = ["r0266-14", "r0266-20", "r0266-23"];
-/** Same camera view at day, dusk and night: used for the scroll crossfade section. */
-export const timeOfDay = {
-  day: "r0266-02" as ImageName,
-  dusk: "r0266-03" as ImageName,
-  night: "r0266-04" as ImageName,
-  labels: {
-    day: { ar: "نهاراً", en: "Day" }, // proposed
-    dusk: { ar: "غروباً", en: "Dusk" }, // proposed
-    night: { ar: "ليلاً", en: "Night" }, // proposed
+/**
+ * Image plan: every image is assigned to ONE place only, so no picture appears twice on the site
+ * (a test enforces this). Whatever is not assigned here fills the project galleries below.
+ */
+export const imagePlan = {
+  /** One clear image on the home page hero. */
+  hero: "r0266-09" as ImageName,
+  homeAbout: "r0266-21" as ImageName,
+  /** Home services panels, in the order of `services.items`. */
+  homeServices: ["r0266-02", "r0266-06", "r0266-16", "r0266-12", "r0266-28"] as ImageName[],
+  /** Home "our work" wheel, in the order the photos turn. */
+  homeWorks: [
+    "r0266-05",
+    "r0266-27",
+    "r0266-24",
+    "r0266-17",
+    "r0266-11",
+    "r0266-15",
+    "r0266-14",
+    "r0266-26",
+    "r0266-19",
+  ] as ImageName[],
+  homeWhy: "r0266-23" as ImageName,
+  homeCta: "r0266-13" as ImageName,
+  about: { hero: "r0266-10" as ImageName, body: ["r0266-32", "r0266-33"] as ImageName[] },
+  services: {
+    hero: "r0266-22" as ImageName,
+    consultancy: ["r0266-29"] as ImageName[],
+    engineeringDesign: ["r0266-03"] as ImageName[],
+    interiorDesign: ["interior-dining-warm"] as ImageName[],
+    supervision: ["r0266-30"] as ImageName[],
+    management: ["r0266-31"] as ImageName[],
   },
-} as const;
-/** Hero image of each inner page. */
-export const pageImages: Record<"about" | "services" | "projects" | "contact", ImageName> = {
-  about: "r0266-26",
-  services: "r0266-14",
-  projects: "r0266-02",
-  contact: "r0266-05",
+  projectsHero: "r0266-34" as ImageName,
+  contactHero: "r0266-07" as ImageName,
+  /** Cover of each project card (it is the first image of that project's gallery). */
+  covers: { r0266: "r0266-08" as ImageName, interior: "interior-staircase-tree" as ImageName },
 };
 
+const flat = (value: unknown): ImageName[] =>
+  typeof value === "string"
+    ? [value as ImageName]
+    : Array.isArray(value)
+      ? value.flatMap(flat)
+      : value && typeof value === "object"
+        ? Object.values(value).flatMap(flat)
+        : [];
+/** Every image placed by the plan, in order. */
+export const plannedImages: ImageName[] = flat(imagePlan);
+
+/** Preferred order for the remaining project images (neighbours are different views). */
+const galleryOrder: ImageName[] = [
+  "r0266-11",
+  "r0266-15",
+  "r0266-18",
+  "r0266-24",
+  "r0266-27",
+  "r0266-12",
+  "r0266-16",
+  "r0266-19",
+  "r0266-25",
+  "r0266-28",
+  "r0266-13",
+  "r0266-22",
+  "r0266-34",
+];
+const unplaced = (prefix: string): ImageName[] => {
+  const rest = withPrefix(prefix).filter(
+    (n) => !excluded.includes(n) && !plannedImages.includes(n),
+  );
+  return [
+    ...galleryOrder.filter((n) => rest.includes(n)),
+    ...rest.filter((n) => !galleryOrder.includes(n)),
+  ];
+};
+/** Gallery images that are not used anywhere else. */
+export const projectGalleryImages: ImageName[] = unplaced("r0266-");
+export const interiorGalleryImages: ImageName[] = unplaced("interior-");
+
+export const heroImage: ImageName = imagePlan.hero;
+export const homeAboutImage: ImageName = imagePlan.homeAbout;
+export const homeServiceImages: ImageName[] = imagePlan.homeServices;
+export const homeWorkImages: ImageName[] = imagePlan.homeWorks;
+export const homeWhyImage: ImageName = imagePlan.homeWhy;
+export const homeCtaImage: ImageName = imagePlan.homeCta;
+/** Hero image of each inner page. */
+export const pageImages: Record<"about" | "services" | "projects" | "contact", ImageName> = {
+  about: imagePlan.about.hero,
+  services: imagePlan.services.hero,
+  projects: imagePlan.projectsHero,
+  contact: imagePlan.contactHero,
+};
+
+/** Proposed UI labels (not in FARC's document). */
+export const siteLabels = {
+  readMore: { ar: "اعرف المزيد", en: "Learn more" },
+  gallery: { ar: "معرض الصور", en: "Gallery" },
+} as const;
+
 export const privacyTitle: Localized = { ar: "سياسة الخصوصية", en: "Privacy policy" }; // proposed label
+
+/** Privacy policy text (proposed wording; it must be reviewed by FARC's legal adviser). */
+export const privacy = {
+  sections: [
+    {
+      title: { ar: "نطاق هذه السياسة", en: "Scope" },
+      text: {
+        ar: "توضح هذه السياسة كيف يتعامل موقع فارك مع المعلومات عند زيارتكم له أو تواصلكم معنا.",
+        en: "This policy explains how the FARC website handles information when you visit it or contact us.",
+      },
+    },
+    {
+      title: { ar: "المعلومات التي نستلمها", en: "Information we receive" },
+      text: {
+        ar: "لا يحتوي الموقع على نماذج لجمع البيانات. عند تواصلكم معنا عبر واتساب أو البريد الإلكتروني أو الهاتف، نستلم المعلومات التي ترسلونها بأنفسكم، ونستخدمها للرد على طلبكم فقط.",
+        en: "The website has no data-collection forms. When you contact us by WhatsApp, email or phone we receive the information you send, and we use it only to respond to your request.",
+      },
+    },
+    {
+      title: { ar: "ملفات تعريف الارتباط وقياس الزيارات", en: "Cookies and analytics" },
+      text: {
+        ar: "قد نستخدم أدوات لقياس الزيارات وتحسين الموقع. لا تُفعَّل هذه الأدوات إلا بعد موافقتكم، ويمكنكم رفضها أو تغيير اختياركم في أي وقت من خلال خيار تفضيلات ملفات الارتباط أسفل الصفحة.",
+        en: "We may use tools to measure visits and improve the site. They are enabled only after you consent, and you can decline or change your choice at any time through the cookie preferences option at the bottom of the page.",
+      },
+    },
+    {
+      title: { ar: "خدمات خارجية", en: "Third-party services" },
+      text: {
+        ar: "يحمّل الموقع خطوطه من خدمة Google Fonts، وتفتح روابط واتساب وإنستغرام خدمات خارجية لها سياساتها الخاصة بالخصوصية.",
+        en: "The site loads its fonts from Google Fonts, and the WhatsApp and Instagram links open external services that have their own privacy policies.",
+      },
+    },
+    {
+      title: { ar: "التواصل بشأن بياناتكم", en: "Contact about your data" },
+      text: {
+        ar: "لأي استفسار عن بياناتكم أو لطلب الاطلاع عليها أو تصحيحها أو حذفها، راسلونا على البريد الإلكتروني الرسمي للمكتب.",
+        en: "For any question about your data, or to request access, correction or deletion, email the office at its official address.",
+      },
+    },
+  ],
+} as const;
 
 export const nav = [
   { id: "home", to: "/", label: { ar: "الرئيسية", en: "Home" } }, // proposed label
@@ -150,7 +234,7 @@ export const services = {
         ar: "تقديم المشورة الفنية ودراسة متطلبات المشاريع، ومساعدة العملاء على تقييم الخيارات واتخاذ قرارات مدروسة تتناسب مع أهدافهم.",
         en: "Technical advice and study of project requirements, helping clients evaluate options and make well-considered decisions that suit their objectives.",
       },
-      images: ["r0266-05"],
+      images: imagePlan.services.consultancy,
     },
     {
       id: "engineering-design",
@@ -159,8 +243,7 @@ export const services = {
         ar: "إعداد التصاميم والمخططات الهندسية بما يراعي احتياجات المشروع، ويحقق التكامل بين الجوانب الجمالية والوظيفية والمتطلبات الفنية.",
         en: "Preparing engineering designs and drawings that respond to the project's needs and integrate aesthetic, functional and technical requirements.",
       },
-      /** Different views of FARC's largest project are shown in this section. */
-      images: projectImages,
+      images: imagePlan.services.engineeringDesign,
       projectId: "r0266",
     },
     {
@@ -170,7 +253,7 @@ export const services = {
         ar: "تطوير مساحات داخلية تعبّر عن هوية المستخدم واحتياجاته، من خلال توزيع مدروس للفراغات وتناسق المواد والألوان والإضاءة، بما يحقق الراحة وكفاءة الاستخدام.",
         en: "Developing interior spaces that express the user's identity and needs, through considered spatial planning and coordinated materials, colors and lighting, for comfort and efficient use.",
       },
-      images: interiorImages,
+      images: imagePlan.services.interiorDesign,
     },
     {
       id: "supervision",
@@ -179,7 +262,7 @@ export const services = {
         ar: "متابعة الأعمال في الموقع ومراجعة مدى توافقها مع المخططات والمواصفات المعتمدة، ورصد الملاحظات الفنية ومتابعة معالجتها ضمن نطاق الإشراف المتفق عليه.",
         en: "Following up on site works and reviewing their conformity with approved drawings and specifications, recording technical observations and following their resolution within the agreed scope of supervision.",
       },
-      images: ["r0266-30"],
+      images: imagePlan.services.supervision,
     },
     {
       id: "project-management",
@@ -188,7 +271,7 @@ export const services = {
         ar: "تنظيم مراحل المشروع والتنسيق بين أطرافه، ومتابعة التقدم والجداول الزمنية والتكاليف والجودة، بما يدعم سير العمل وتحقيق الأهداف المحددة.",
         en: "Organizing project phases and coordinating between parties, tracking progress, schedules, costs and quality to support workflow and the achievement of defined objectives.",
       },
-      images: ["r0266-29"],
+      images: imagePlan.services.management,
     },
   ],
 } as const;
@@ -241,7 +324,7 @@ export type Project = {
 
 /** Building area as shown on the site, e.g. "٢١٬٣٠٠ م²". */
 export function formatArea(m2: number, lang: "ar" | "en" = "ar"): string {
-  const n = new Intl.NumberFormat(lang === "ar" ? "ar-SA" : "en-US").format(m2);
+  const n = new Intl.NumberFormat(lang === "ar" ? "ar-SA-u-nu-arab" : "en-US").format(m2);
   return `${n} ${portfolio.specLabels.areaUnit[lang]}`;
 }
 
@@ -250,8 +333,8 @@ export const projects: Project[] = [
   {
     id: "r0266",
     featured: true,
-    image: heroImage,
-    gallery: projectImages,
+    image: imagePlan.covers.r0266,
+    gallery: [imagePlan.covers.r0266, ...projectGalleryImages],
     title: { ar: "مشروع تجاري – إداري", en: "Commercial – administrative project" },
     type: { ar: "تجاري – إداري", en: "Commercial – administrative" },
     status: null,
@@ -262,8 +345,8 @@ export const projects: Project[] = [
   },
   {
     id: "interior",
-    image: "interior-staircase-tree",
-    gallery: interiorImages,
+    image: imagePlan.covers.interior,
+    gallery: [imagePlan.covers.interior, ...interiorGalleryImages],
     title: { ar: "نماذج من التصميم الداخلي", en: "Interior design work" },
     type: { ar: "تصميم داخلي", en: "Interior design" },
     status: null,
@@ -338,6 +421,15 @@ export const contact = {
   instagramUrl: "https://www.instagram.com/farc_sa/",
   hours: null as Localized | null,
   mapUrl: null as string | null,
+  /**
+   * Map pin. Until FARC confirms exact coordinates (`lat`/`lng`) or a Google Maps share link
+   * (`mapUrl`), the map searches by the street address below, which may be approximate.
+   */
+  map: {
+    lat: null as number | null,
+    lng: null as number | null,
+    query: "Mahna Business Tower, King Abdulaziz Street, Dammam, Saudi Arabia",
+  },
 } as const;
 
 export function whatsappUrl(lang: "ar" | "en" = "ar", custom?: string): string {
