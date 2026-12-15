@@ -80,7 +80,7 @@ function Row({
   const body = (
     <>
       <span className="cl-badge">{icon}</span>
-      <span className="cl-text" dir={link ? "ltr" : undefined}>
+      <span className="cl-text" dir={link && !wide ? "ltr" : undefined}>
         {children}
       </span>
     </>
