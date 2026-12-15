@@ -3596,3 +3596,104 @@ main > :has(+ .accreditations) {
     order: 0;
   }
 }
+
+/* ===== v22: large centred footer logo, bare contact icons ===== */
+.footer .brand-logo {
+  block-size: 140px;
+}
+.footer .brand-logo svg {
+  block-size: 100%;
+  inline-size: auto;
+}
+.ft-top,
+.ft-top .footer-nav {
+  align-items: center;
+  justify-content: center;
+}
+@media (min-width: 901px) {
+  .ft-top {
+    flex-direction: column;
+    gap: 14px;
+  }
+}
+.ft-top {
+  text-align: center;
+}
+.footer .footer-nav a:first-child {
+  padding-inline-start: clamp(10px, 1.6vw, 20px);
+}
+.footer .footer-nav a:first-child::after {
+  inset-inline-start: clamp(10px, 1.6vw, 20px);
+}
+.footer .cl-row {
+  position: relative;
+  padding-block-end: 6px;
+}
+.footer .cl-row:not(.cl-address)::after,
+.footer .cl-row:not(.cl-address)::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 1px;
+  background: rgb(150 190 255 / 30%);
+}
+.footer .cl-row:not(.cl-address)::before {
+  z-index: 1;
+  height: 2px;
+  background: var(--ocean);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 0.45s var(--ease-out);
+}
+.footer .cl-row:hover::before,
+.footer .cl-row:focus-within::before {
+  transform: scaleX(1);
+}
+.footer .cl-badge,
+.footer .cl-row:hover .cl-badge,
+.footer .cl-row:focus-within .cl-badge,
+.footer .cl-link:hover .cl-badge,
+.footer .cl-link:focus-visible .cl-badge {
+  inline-size: 36px;
+  block-size: 36px;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+.footer .cl-badge {
+  color: var(--ocean);
+}
+.footer .cl-badge .cl-icon {
+  inline-size: 28px;
+  block-size: 28px;
+}
+.footer .cl-row:hover .cl-badge,
+.footer .cl-row:focus-within .cl-badge,
+.footer .cl-link:hover .cl-badge,
+.footer .cl-link:focus-visible .cl-badge {
+  color: #fff;
+  transform: translateY(-2px);
+}
+.footer .cl-address {
+  justify-content: center;
+}
+.ft-bottom {
+  grid-template-columns: 1fr;
+  gap: 6px;
+  justify-items: center;
+}
+@media (min-width: 901px) {
+  .ft-bottom {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .ft-legal {
+    justify-self: center;
+  }
+}
+@media (max-width: 600px) {
+  .footer .brand-logo {
+    block-size: 100px;
+  }
+}
