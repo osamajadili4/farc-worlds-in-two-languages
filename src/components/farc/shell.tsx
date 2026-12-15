@@ -49,18 +49,26 @@ export function Logo() {
 
 export function ContactCTA({ placement = "home_final" }: { placement?: string }) {
   return (
-    <section className="cta-band">
-      <div className="container-studio">
-        <h2>{localize(finalCta.title)}</h2>
-        <a
-          className="button button-primary"
-          href={whatsappUrl()}
-          target="_blank"
-          rel="noreferrer"
-          onClick={() => trackWhatsAppClick(placement)}
-        >
-          {localize(hero.primaryCta)}
-        </a>
+    <section className="hx-cta hx-cta-plain">
+      <div className="hx-wrap hx-cta-grid">
+        <div>
+          <h2>{localize(finalCta.title)}</h2>
+          <p>{localize(finalCta.text)}</p>
+        </div>
+        <div className="hx-cta-actions">
+          <a
+            className="button button-light"
+            href={whatsappUrl()}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => trackWhatsAppClick(placement)}
+          >
+            {localize(hero.primaryCta)}
+          </a>
+          <a href={`mailto:${contact.email}`} dir="ltr" onClick={() => trackEmailClick(placement)}>
+            {contact.email}
+          </a>
+        </div>
       </div>
     </section>
   );

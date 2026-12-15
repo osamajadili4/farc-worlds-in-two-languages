@@ -48,13 +48,13 @@ describe("Arabic-first site interactions", () => {
     expect(tabs).toHaveLength(services.items.length);
     expect(tabs[0]).toHaveAttribute("aria-selected", "true");
     const first = document.querySelector(".services-copy h2")!.textContent;
-    fireEvent.click(tabs[2]!);
-    expect(tabs[2]).toHaveAttribute("aria-selected", "true");
+    fireEvent.click(tabs[1]!);
+    expect(tabs[1]).toHaveAttribute("aria-selected", "true");
     expect(tabs.filter((tab) => tab.getAttribute("aria-selected") === "true")).toHaveLength(1);
     expect(document.querySelector(".services-copy h2")!.textContent).not.toBe(first);
     expect(document.querySelectorAll(".wipe-item.on")).toHaveLength(1);
-    fireEvent.keyDown(tabs[2]!, { key: "ArrowDown" });
-    expect(tabs[3]).toHaveAttribute("aria-selected", "true");
+    fireEvent.keyDown(tabs[1]!, { key: "ArrowDown" });
+    expect(tabs[2]).toHaveAttribute("aria-selected", "true");
   });
   it("opens the service selected by a plain hash deep link", async () => {
     await renderAt("/services#supervision");
@@ -240,13 +240,14 @@ describe("launch fixes", () => {
     await renderAt("/");
     expect(document.querySelector(".cookie-notice")).toBeNull();
   });
-  it("publishes every approved render except the one with a drawn-in info card", async () => {
+  it("publishes every high-resolution render except the one with a drawn-in info card", async () => {
     const { plannedImages, projectGalleryImages, interiorGalleryImages } =
       await import("@/lib/farc/site-content");
     const all = [...plannedImages, ...projectGalleryImages, ...interiorGalleryImages];
     expect(all).not.toContain("r0266-01");
     expect(all.filter((n) => n.startsWith("r0266-")).length).toBe(33);
-    expect(all.filter((n) => n.startsWith("interior-")).length).toBe(5);
+    // The lower-resolution interior photos are kept off the site.
+    expect(all.filter((n) => n.startsWith("interior-"))).toEqual([]);
   });
   it("assigns every image to exactly one place on the whole site", async () => {
     const { plannedImages, projectGalleryImages, interiorGalleryImages } =
@@ -276,12 +277,10 @@ describe("launch fixes", () => {
     expect(document.querySelector(".featured-project-title")).toBeNull();
     expect(document.querySelector(".home-slideshow")).toBeNull();
   });
-  it("shows commercial and interior design as separate tabs with details before the gallery", async () => {
+  it("shows the commercial project with its details before the gallery", async () => {
     await renderAt("/projects");
-    const tabs = screen.getAllByRole("tab");
-    expect(tabs.length).toBe(2);
-    expect(tabs[0]!.textContent).toBe("تجاري – إداري");
-    expect(tabs[1]!.textContent).toBe("تصميم داخلي");
+    expect(document.querySelectorAll('[role="tab"]').length).toBe(1);
+    expect(document.querySelector<HTMLElement>(".project-tabs")!.hidden).toBe(true);
     const panel = document.querySelector(".project-panel")!;
     expect(
       panel
@@ -294,10 +293,15 @@ describe("launch fixes", () => {
     );
     expect(new Set(kinds).size).toBe(kinds.length);
     expect(kinds).toContain("slideshow");
-    fireEvent.click(tabs[1]!);
+  });
+  it("shows interior design as a service without a photo", async () => {
+    await renderAt("/services");
+    fireEvent.click(screen.getByRole("tab", { name: /التصميم الداخلي/ }));
     await waitFor(() =>
-      expect(document.querySelector(".project-panel h2")!.textContent).toContain("التصميم الداخلي"),
+      expect(document.querySelector(".services-copy h2")!.textContent).toContain("التصميم الداخلي"),
     );
+    expect(document.querySelector(".services-stage")!.classList.contains("no-media")).toBe(true);
+    expect(document.querySelector(".services-media")).toBeNull();
   });
   it("places the About intro under the hero with a proper heading and button", async () => {
     await renderAt("/");

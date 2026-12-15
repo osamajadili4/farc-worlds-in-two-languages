@@ -774,37 +774,39 @@ export function ServicesPage() {
           ))}
         </div>
         <div
-          className="services-stage"
+          className={serviceImages.length ? "services-stage" : "services-stage no-media"}
           id="services-stage"
           role="tabpanel"
           aria-labelledby={`tab-${service.id}`}
         >
-          <div className="services-media">
-            <WipeStack
-              items={stageItems}
-              active={`${service.id}:${Math.min(shot, serviceImages.length - 1)}`}
-              alt={imageAlt(service.title)}
-              sizes="(min-width:1024px) 55vw, 100vw"
-            />
-            <button
-              type="button"
-              className="services-open"
-              aria-label={imageAlt(service.title)}
-              data-cursor={"عرض"}
-              onClick={() => {
-                setGallery(galleryItems);
-                setGalleryIndex(Math.min(shot, serviceImages.length - 1));
-              }}
-            />
-            <div className="services-arrows">
-              <button type="button" aria-label={ui.previous} onClick={() => step(-1)}>
-                {"›"}
-              </button>
-              <button type="button" aria-label={ui.next} onClick={() => step(1)}>
-                {"‹"}
-              </button>
+          {serviceImages.length > 0 && (
+            <div className="services-media">
+              <WipeStack
+                items={stageItems}
+                active={`${service.id}:${Math.min(shot, serviceImages.length - 1)}`}
+                alt={imageAlt(service.title)}
+                sizes="(min-width:1024px) 55vw, 100vw"
+              />
+              <button
+                type="button"
+                className="services-open"
+                aria-label={imageAlt(service.title)}
+                data-cursor={"عرض"}
+                onClick={() => {
+                  setGallery(galleryItems);
+                  setGalleryIndex(Math.min(shot, serviceImages.length - 1));
+                }}
+              />
+              <div className="services-arrows">
+                <button type="button" aria-label={ui.previous} onClick={() => step(-1)}>
+                  {"›"}
+                </button>
+                <button type="button" aria-label={ui.next} onClick={() => step(1)}>
+                  {"‹"}
+                </button>
+              </div>
             </div>
-          </div>
+          )}
           <div className="services-copy" key={service.id}>
             <p className="services-count">
               {formatNumber(activeIndex + 1)} / {formatNumber(total)}
@@ -900,7 +902,7 @@ export function ProjectsPage() {
           <p key={i}>{imageAlt(paragraph)}</p>
         ))}
       </section>
-      <div className="project-tabs" role="tablist">
+      <div className="project-tabs" role="tablist" hidden={shown.length < 2}>
         {shown.map((item, index) => (
           <button
             type="button"

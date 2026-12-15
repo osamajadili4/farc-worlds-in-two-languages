@@ -41,7 +41,7 @@ describe("FARC content integrity", () => {
     expect(projects[0]?.buildingAreaM2).toBe(21300);
     expect(projects[0]?.scope).toBeNull();
     expect(projects[0]?.stage).toBeNull();
-    expect(projects[1]?.location).toBeNull();
-    expect(projects[1]?.buildingAreaM2).toBeNull();
+    // Only the project with enough good photos is published.
+    expect(projects).toHaveLength(1);
   });
 });

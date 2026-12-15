@@ -14,7 +14,14 @@ const withPrefix = (prefix: string): ImageName[] =>
   (Object.keys(manifest) as ImageName[]).filter((n) => n.startsWith(prefix)).sort();
 
 /** r0266-01 is a render with an information card drawn into it; the site shows that data as text. */
-const excluded: ImageName[] = ["r0266-01"];
+const excluded: ImageName[] = ["r0266-01", ...withPrefix("interior-")];
+/**
+ * The interior-* photos are the weakest on the site: their source files are about half the
+ * resolution of the r0266 renders (3200-3500 px against 6250 px) and visibly softer, so they are
+ * left out everywhere. To bring them back, delete `withPrefix("interior-")` from `excluded`, give
+ * `imagePlan.services.interiorDesign` and `imagePlan.covers.interior` their images again, and the
+ * interior project below reappears.
+ */
 
 export const flags = {
   /** English UI/content stays hidden until the Arabic is approved. */
@@ -50,14 +57,14 @@ export const imagePlan = {
     hero: "r0266-22" as ImageName,
     consultancy: ["r0266-29"] as ImageName[],
     engineeringDesign: ["r0266-03"] as ImageName[],
-    interiorDesign: ["interior-dining-warm"] as ImageName[],
+    interiorDesign: [] as ImageName[],
     supervision: ["r0266-30"] as ImageName[],
     management: ["r0266-31"] as ImageName[],
   },
   projectsHero: "r0266-34" as ImageName,
   contactHero: "r0266-07" as ImageName,
   /** Cover of each project card (it is the first image of that project's gallery). */
-  covers: { r0266: "r0266-08" as ImageName, interior: "interior-staircase-tree" as ImageName },
+  covers: { r0266: "r0266-08" as ImageName, interior: null as ImageName | null },
 };
 
 const flat = (value: unknown): ImageName[] =>
@@ -329,33 +336,37 @@ export function formatArea(m2: number, lang: "ar" | "en" = "ar"): string {
 }
 
 /** First project = FARC's largest project, the one they lead with. */
-export const projects: Project[] = [
-  {
-    id: "r0266",
-    featured: true,
-    image: imagePlan.covers.r0266,
-    gallery: [imagePlan.covers.r0266, ...projectGalleryImages],
-    title: { ar: "مشروع تجاري – إداري", en: "Commercial – administrative project" },
-    type: { ar: "تجاري – إداري", en: "Commercial – administrative" },
-    status: null,
-    location: { ar: "سيهات", en: "Saihat" },
-    buildingAreaM2: 21300,
-    scope: null,
-    stage: null,
-  },
-  {
-    id: "interior",
-    image: imagePlan.covers.interior,
-    gallery: [imagePlan.covers.interior, ...interiorGalleryImages],
-    title: { ar: "نماذج من التصميم الداخلي", en: "Interior design work" },
-    type: { ar: "تصميم داخلي", en: "Interior design" },
-    status: null,
-    location: null,
-    buildingAreaM2: null,
-    scope: null,
-    stage: null,
-  },
-];
+export const projects: Project[] = (
+  [
+    {
+      id: "r0266",
+      featured: true,
+      image: imagePlan.covers.r0266,
+      gallery: [imagePlan.covers.r0266, ...projectGalleryImages],
+      title: { ar: "مشروع تجاري – إداري", en: "Commercial – administrative project" },
+      type: { ar: "تجاري – إداري", en: "Commercial – administrative" },
+      status: null,
+      location: { ar: "سيهات", en: "Saihat" },
+      buildingAreaM2: 21300,
+      scope: null,
+      stage: null,
+    },
+    {
+      id: "interior",
+      image: imagePlan.covers.interior as ImageName,
+      gallery: imagePlan.covers.interior
+        ? [imagePlan.covers.interior, ...interiorGalleryImages]
+        : [],
+      title: { ar: "نماذج من التصميم الداخلي", en: "Interior design work" },
+      type: { ar: "تصميم داخلي", en: "Interior design" },
+      status: null,
+      location: null,
+      buildingAreaM2: null,
+      scope: null,
+      stage: null,
+    },
+  ] as Project[]
+).filter((project) => project.gallery.length > 0);
 
 export const accreditations = {
   title: { ar: "الاعتمادات المهنية", en: "Professional accreditations" },
