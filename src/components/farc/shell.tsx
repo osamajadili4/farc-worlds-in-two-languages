@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { formatNumber } from "@/lib/farc/format";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { ContactLines } from "./contact-lines";
 import { FarcLogo } from "./farc-logo";
 import { useLanguage } from "./language";
 import { MotionEffects } from "./motion-effects";
@@ -228,23 +229,7 @@ export function Shell({ children }: { children: ReactNode }) {
               ))}
             </nav>
             <address>
-              {localize(contact.address)}
-              <a href={`tel:${contact.phoneTel}`} dir="ltr">
-                {contact.phoneDisplay}
-              </a>
-              <a href={whatsappUrl()} onClick={() => trackWhatsAppClick("footer")}>
-                {labels.whatsapp}
-              </a>
-              <a
-                href={`mailto:${contact.email}`}
-                dir="ltr"
-                onClick={() => trackEmailClick("footer")}
-              >
-                {contact.email}
-              </a>
-              <a href={contact.instagramUrl} target="_blank" rel="noreferrer">
-                {labels.instagram}
-              </a>
+              <ContactLines address={localize(contact.address)} source="footer" />
             </address>
           </div>
           <div className="footer-bottom">

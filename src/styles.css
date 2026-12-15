@@ -2625,6 +2625,8 @@ summary {
 .hx-why,
 .hx-cta {
   --hx-d: clamp(36px, 5vw, 72px);
+  /* The same visible gap between the content and each diagonal edge, on both sides of it. */
+  --hx-g: clamp(36px, 4.5vw, 64px);
   position: relative;
 }
 .hx-wrap {
@@ -2682,7 +2684,7 @@ summary {
 .hx-hero-copy {
   width: min(780px, calc(100% - 40px));
   margin-inline-start: max(20px, calc((100vw - 1280px) / 2));
-  padding-block: clamp(40px, 8vw, 96px);
+  padding-block: clamp(40px, 8vw, 96px) var(--hx-g);
 }
 .hx-hero-copy h1 {
   font-size: clamp(2.4rem, 5.2vw + 0.5rem, 5.4rem);
@@ -2711,7 +2713,7 @@ summary {
   grid-template-columns: 1fr 1fr;
   min-height: min(86vh, 760px);
   margin-block-start: calc(-1 * var(--hx-d));
-  padding-block: var(--hx-d);
+  padding-block: calc(var(--hx-d) + var(--hx-g)) calc(var(--hx-g) + var(--hx-d) * 0.6);
   background: var(--deep-navy);
   color: #fff;
   overflow: hidden;
@@ -2767,7 +2769,7 @@ summary {
 
 /* Services: panels that open on hover, focus or tap */
 .hx-services {
-  padding-block: clamp(56px, 7vw, 96px) clamp(40px, 6vw, 80px);
+  padding-block: var(--hx-g) calc(var(--hx-g) + var(--hx-d));
 }
 .hx-services h2,
 .hx-works h2,
@@ -2834,6 +2836,8 @@ summary {
   text-align: start;
   color: inherit;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 .hx-panel-num {
   font-size: 0.9rem;
@@ -2890,9 +2894,11 @@ summary {
   .hx-panel {
     flex: none;
     height: 88px;
-    transition: height 0.9s var(--ease-out);
+    transition: height 0.6s var(--ease-out);
+    scroll-margin-block: 96px 24px;
   }
   .hx-panel.open {
+    flex: none;
     height: 380px;
   }
   .hx-panel:not(.open) .hx-panel-hit strong {
@@ -2913,7 +2919,7 @@ summary {
 .hx-works {
   z-index: 1;
   margin-block-start: calc(-1 * var(--hx-d));
-  padding-block: calc(var(--hx-d) + clamp(40px, 6vw, 80px)) clamp(64px, 8vw, 120px);
+  padding-block: calc(var(--hx-d) + var(--hx-g)) clamp(64px, 8vw, 120px);
   background: var(--deep-navy);
   color: #fff;
   clip-path: polygon(0 var(--hx-d), 100% 0, 100% 100%, 0 100%);
@@ -3154,5 +3160,89 @@ main:has(.hx-cta) + .footer {
   .hx-about-copy {
     padding-block: 32px 48px;
     padding-inline-end: clamp(20px, 5vw, 72px);
+  }
+}
+
+/* Contact details: one icon per line, WhatsApp as an icon beside the phone number */
+.contact-lines {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contact-lines li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-block-size: 44px;
+}
+.contact-lines .cl-address {
+  align-items: flex-start;
+  padding-block: 8px;
+  line-height: 1.8;
+}
+.contact-lines .cl-icon {
+  flex: none;
+  color: var(--ocean);
+}
+.contact-lines .cl-address .cl-icon {
+  margin-block-start: 5px;
+}
+.contact-lines a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+.contact-lines a:not(.cl-chip) {
+  text-underline-offset: 5px;
+}
+.contact-lines a:not(.cl-chip):hover {
+  text-decoration: underline;
+}
+.contact-lines a.cl-chip {
+  justify-content: center;
+  inline-size: 44px;
+  margin-inline-start: 4px;
+  border: 1px solid rgb(219 228 239 / 35%);
+  border-radius: 50%;
+  color: var(--ice);
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+}
+.contact-lines a.cl-chip:hover {
+  background: rgb(255 255 255 / 12%);
+  border-color: currentColor;
+}
+.contact-lines a.cl-chip .cl-icon {
+  color: inherit;
+}
+.contact-grid .contact-lines .cl-icon {
+  color: var(--royal);
+}
+.contact-grid .contact-lines a.cl-chip {
+  color: var(--royal);
+  border-color: rgb(5 83 159 / 35%);
+}
+.contact-grid .contact-lines a.cl-chip:hover {
+  background: rgb(5 83 159 / 8%);
+}
+
+/* Footer: logo, links and details on one row; link labels never break across lines */
+.footer-nav {
+  flex-wrap: wrap;
+  column-gap: clamp(16px, 2vw, 32px);
+}
+.footer-nav a {
+  white-space: nowrap;
+}
+@media (min-width: 901px) {
+  .footer-main {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 400px);
+    gap: clamp(24px, 4vw, 64px);
+  }
+  .footer-nav {
+    justify-content: center;
   }
 }

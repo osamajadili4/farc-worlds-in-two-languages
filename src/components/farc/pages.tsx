@@ -2,6 +2,7 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { ResponsiveImage, getImageSources } from "./responsive-image";
 import { ContactCTA } from "./shell";
+import { ContactLines } from "./contact-lines";
 import { Slideshow } from "./slideshow";
 import { OfficeMap, mapLinks } from "./office-map";
 import {
@@ -213,6 +214,23 @@ function ProjectLightbox({
 
 function HomeServices() {
   const [open, setOpen] = useState(1);
+  const panels = useRef<(HTMLElement | null)[]>([]);
+  const scrollTimer = useRef<number>(0);
+  const choose = (index: number) => {
+    setOpen(index);
+    // On phones the open panel above collapses while this one grows, so bring it back into view.
+    if (!window.matchMedia("(max-width: 860px)").matches) return;
+    window.clearTimeout(scrollTimer.current);
+    scrollTimer.current = window.setTimeout(() => {
+      const el = panels.current[index];
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < 80 || rect.bottom > window.innerHeight) {
+        el.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+      }
+    }, 700);
+  };
+  useEffect(() => () => window.clearTimeout(scrollTimer.current), []);
   return (
     <section className="hx-services">
       <div className="hx-wrap">
@@ -221,6 +239,9 @@ function HomeServices() {
           {services.items.map((service, index) => (
             <article
               key={service.id}
+              ref={(node) => {
+                panels.current[index] = node;
+              }}
               className={`hx-panel${open === index ? " open" : ""}`}
               onMouseEnter={() => {
                 if (window.matchMedia("(hover: hover)").matches) setOpen(index);
@@ -235,7 +256,7 @@ function HomeServices() {
                 type="button"
                 className="hx-panel-hit"
                 aria-expanded={open === index}
-                onClick={() => setOpen(index)}
+                onClick={() => choose(index)}
                 onFocus={() => setOpen(index)}
               >
                 <span className="hx-panel-num">{formatNumber(index + 1)}</span>
@@ -999,26 +1020,13 @@ export function ContactPage() {
       <section className="contact-grid content-section">
         <div className="contact-layout">
           <address>
-            {imageAlt(contact.address)}
-            <a href={`tel:${contact.phoneTel}`} dir="ltr">
-              {contact.phoneDisplay}
-            </a>
+            <ContactLines address={imageAlt(contact.address)} source="contact_page" />
             <a
               className="button button-primary"
               href={whatsappUrl()}
               onClick={() => trackWhatsAppClick("contact_page")}
             >
               {imageAlt(hero.primaryCta)}
-            </a>
-            <a
-              href={`mailto:${contact.email}`}
-              dir="ltr"
-              onClick={() => trackEmailClick("contact_page")}
-            >
-              {contact.email}
-            </a>
-            <a href={contact.instagramUrl} target="_blank" rel="noreferrer">
-              {ui.instagram}
             </a>
             {contact.hours && <p>{imageAlt(contact.hours)}</p>}
             <a href={mapLinks().open} target="_blank" rel="noreferrer">
