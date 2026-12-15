@@ -188,9 +188,20 @@ export function Shell({ children }: { children: ReactNode }) {
     const footer = footerRef.current;
     if (!footer) return;
     if (typeof IntersectionObserver === "undefined") {
-      footer.classList.add("ft-in");
+      footer.classList.add("ft-in", "ft-play");
       return;
     }
+    // The logo's light replays every time the footer scrolls back into view.
+    const replay = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.15)
+          footer.classList.add("ft-play");
+        else if (!entry.isIntersecting) footer.classList.remove("ft-play");
+      },
+      { threshold: [0, 0.15] },
+    );
+    replay.observe(footer);
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
@@ -201,7 +212,10 @@ export function Shell({ children }: { children: ReactNode }) {
       { threshold: 0.15 },
     );
     observer.observe(footer);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      replay.disconnect();
+    };
   }, []);
   return (
     <>

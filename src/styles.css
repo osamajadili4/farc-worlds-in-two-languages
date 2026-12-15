@@ -3735,7 +3735,7 @@ main > :has(+ .accreditations) {
   }
 }
 /* Logo: a light runs along each letter's outline, then the letter fills in */
-html.motion-enabled.js .footer:not(.ft-in) .farc-letter {
+html.motion-enabled.js .footer:not(.ft-play) .farc-letter {
   fill-opacity: 0;
   stroke: #bfe0ff;
   stroke-width: 1.6;
@@ -3744,10 +3744,10 @@ html.motion-enabled.js .footer:not(.ft-in) .farc-letter {
   stroke-dashoffset: 0.16;
   filter: drop-shadow(0 0 3px #7cc0ff);
 }
-html.motion-enabled.js .footer:not(.ft-in) .farc-tagline {
+html.motion-enabled.js .footer:not(.ft-play) .farc-tagline {
   opacity: 0;
 }
-html.motion-enabled.js .footer.ft-in .farc-letter {
+html.motion-enabled.js .footer.ft-play .farc-letter {
   fill-opacity: 0;
   filter: drop-shadow(0 0 3px #7cc0ff);
   stroke: #bfe0ff;
@@ -3764,7 +3764,7 @@ html.motion-enabled.js .footer.ft-in .farc-letter {
     calc(var(--n, 0) * 0.45s), calc(2.4s + var(--n, 0) * 0.45s), calc(2.8s + var(--n, 0) * 0.45s),
     calc(2.8s + var(--n, 0) * 0.45s);
 }
-html.motion-enabled.js .footer.ft-in .farc-tagline {
+html.motion-enabled.js .footer.ft-play .farc-tagline {
   animation: ft-tagline 1.6s ease 4.9s both;
 }
 .farc-letter-0 {
