@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
+import { mapLinks } from "./office-map";
 import { contact, whatsappUrl } from "@/lib/farc/site-content";
 import { trackEmailClick, trackWhatsAppClick } from "@/lib/farc/tracking";
 
 type Source = Parameters<typeof trackWhatsAppClick>[0];
 
 const whatsappLabel = "واتساب";
+const mapLabel = "الخريطة";
 const instagramLabel = "إنستغرام";
 
 export function Icon({ children, fill = false }: { children: ReactNode; fill?: boolean }) {
@@ -116,6 +118,7 @@ export function ContactLines({
     <ul className="contact-lines">
       <Row
         wide
+        link={{ href: mapLinks().open, label: mapLabel, external: true }}
         icon={
           <Icon>
             <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />

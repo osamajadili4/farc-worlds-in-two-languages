@@ -422,14 +422,17 @@ export const contact = {
   instagramHandle: "farc_sa",
   instagramUrl: "https://www.instagram.com/farc_sa/",
   hours: null as Localized | null,
-  mapUrl: null as string | null,
+  /** FARC's own Google Maps listing, supplied by the client. */
+  mapUrl:
+    "https://www.google.com/maps/place/FARC+%7C+%D9%81%D8%A7%D8%B1%D9%83/@26.4527186,50.0706132,17z/data=!3m1!4b1!4m6!3m5!1s0x3e49fc3aa5130b9d:0xc297d41c9abade3d!8m2!3d26.4527186!4d50.0706132!16s%2Fg%2F11g9q912_k" as
+      string | null,
   /**
    * Map pin. Until FARC confirms exact coordinates (`lat`/`lng`) or a Google Maps share link
    * (`mapUrl`), the map searches by the street address below, which may be approximate.
    */
   map: {
-    lat: null as number | null,
-    lng: null as number | null,
+    lat: 26.4527186 as number | null,
+    lng: 50.0706132 as number | null,
     query: "Mahna Business Tower, King Abdulaziz Street, Dammam, Saudi Arabia",
   },
 } as const;

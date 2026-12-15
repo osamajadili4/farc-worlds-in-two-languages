@@ -2992,6 +2992,7 @@ summary {
   pointer-events: none;
 }
 .hx-wheel-ctl {
+  direction: ltr;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -2999,6 +3000,7 @@ summary {
   margin-block-start: clamp(8px, 2vw, 24px);
 }
 .hx-wheel-arrow {
+  flex: none;
   width: 50px;
   height: 50px;
   border-radius: 50%;
@@ -3033,6 +3035,25 @@ summary {
 @media (max-width: 860px) {
   .hx-wheel {
     --w: 74vw;
+  }
+  .hx-wheel-ctl {
+    gap: 12px;
+  }
+  .hx-wheel-arrow {
+    width: 44px;
+    height: 44px;
+  }
+  .hx-wheel-dots {
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: 5px;
+  }
+  .hx-wheel-dots span {
+    flex: none;
+    width: 12px;
+  }
+  .hx-wheel-dots span.on {
+    width: 24px;
   }
 }
 
