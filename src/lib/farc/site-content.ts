@@ -412,6 +412,8 @@ export const contact = {
   phoneTel: "+966138082521",
   /** Digits only, for wa.me. */
   whatsappNumber: "966138082521",
+  /** Shown beside the WhatsApp icon; the same landline until FARC supplies a mobile number. */
+  whatsappDisplay: "+966 13 808 2521",
   whatsappMessage: {
     ar: "مرحباً فارك، أرغب في الاستفسار عن خدماتكم.", // proposed
     en: "Hello FARC, I would like to enquire about your services.",

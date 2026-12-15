@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { formatNumber } from "@/lib/farc/format";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { ContactLines } from "./contact-lines";
+import { ContactLines, InstagramIcon, ShieldIcon } from "./contact-lines";
 import { FarcLogo } from "./farc-logo";
 import { useLanguage } from "./language";
 import { MotionEffects } from "./motion-effects";
@@ -123,6 +123,26 @@ export function Shell({ children }: { children: ReactNode }) {
       trackPageView(pathname);
     } else if (previous === "accepted") window.location.reload();
   }
+  const footerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const footer = footerRef.current;
+    if (!footer) return;
+    if (typeof IntersectionObserver === "undefined") {
+      footer.classList.add("ft-in");
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          footer.classList.add("ft-in");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
   return (
     <>
       <a className="skip-link" href="#main-content">
@@ -217,29 +237,92 @@ export function Shell({ children }: { children: ReactNode }) {
       <main id="main-content" tabIndex={-1}>
         {children}
       </main>
-      <footer className="footer">
-        <div className="container-studio footer-wrap">
-          <div className="footer-main">
-            <Logo />
-            <nav className="footer-nav" aria-label={labels.footerNav}>
+      <footer className="footer" ref={footerRef}>
+        <svg
+          className="ft-wave ft-wave-a"
+          viewBox="0 0 600 360"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <defs>
+            <linearGradient id="ft-grad-a" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#6aa8ff" stopOpacity="0.55" />
+              <stop offset="1" stopColor="#1b3fb8" stopOpacity="0.1" />
+            </linearGradient>
+          </defs>
+          <path d="M600 0v250C520 330 420 260 340 190S150 60 60 0Z" fill="url(#ft-grad-a)" />
+          <path
+            d="M600 0v140C540 190 450 150 380 90 350 64 330 30 310 0Z"
+            fill="#ffffff"
+            opacity="0.07"
+          />
+        </svg>
+        <svg
+          className="ft-wave ft-wave-b"
+          viewBox="0 0 600 360"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <defs>
+            <linearGradient id="ft-grad-b" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stopColor="#2f6cff" stopOpacity="0.6" />
+              <stop offset="1" stopColor="#0b1d6b" stopOpacity="0.05" />
+            </linearGradient>
+          </defs>
+          <path d="M0 360V170C80 90 190 150 280 230S470 330 600 360Z" fill="url(#ft-grad-b)" />
+          <path
+            d="M0 360V250C70 210 150 250 230 310 250 326 270 344 290 360Z"
+            fill="#ffffff"
+            opacity="0.06"
+          />
+        </svg>
+        <div className="container-studio ft-wrap">
+          <div className="ft-top">
+            <div className="ft-reveal" style={{ "--i": 0 } as CSSProperties}>
+              <Logo />
+            </div>
+            <nav
+              className="footer-nav ft-reveal"
+              style={{ "--i": 1 } as CSSProperties}
+              aria-label={labels.footerNav}
+            >
               {nav.map((item) => (
                 <Link key={item.id} to={item.to}>
                   {localize(item.label)}
                 </Link>
               ))}
             </nav>
-            <address>
-              <ContactLines address={localize(contact.address)} source="footer" />
-            </address>
           </div>
-          <div className="footer-bottom">
-            <Link to="/privacy">{labels.privacy}</Link>
-            {trackingConfigured && (
-              <button type="button" onClick={() => setConsentState(null)}>
-                {labels.cookie}
-              </button>
-            )}
-            <span>© {new Date().getFullYear()} FARC</span>
+          <hr className="ft-line" />
+          <address className="ft-contact ft-reveal" style={{ "--i": 2 } as CSSProperties}>
+            <ContactLines address={localize(contact.address)} source="footer" instagram={false} />
+          </address>
+          <hr className="ft-line" />
+          <div className="ft-bottom">
+            <div className="ft-legal ft-reveal" style={{ "--i": 3 } as CSSProperties}>
+              <Link to="/privacy" className="ft-privacy">
+                <ShieldIcon />
+                {labels.privacy}
+              </Link>
+              {trackingConfigured && (
+                <button type="button" onClick={() => setConsentState(null)}>
+                  {labels.cookie}
+                </button>
+              )}
+            </div>
+            <p className="ft-copy ft-reveal" style={{ "--i": 4 } as CSSProperties}>
+              <span>© {new Date().getFullYear()} FARC</span>
+            </p>
+            <div className="ft-social ft-reveal" style={{ "--i": 5 } as CSSProperties}>
+              <a
+                href={contact.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={labels.instagram}
+              >
+                <InstagramIcon />
+              </a>
+            </div>
           </div>
         </div>
       </footer>
