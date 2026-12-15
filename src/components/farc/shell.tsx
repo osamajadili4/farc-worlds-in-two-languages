@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { formatNumber } from "@/lib/farc/format";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { ContactLines, ShieldIcon } from "./contact-lines";
+import { ContactLines, ShieldIcon, WhatsAppIcon } from "./contact-lines";
 import { FarcLogo } from "./farc-logo";
 import { useLanguage } from "./language";
 import { MotionEffects } from "./motion-effects";
@@ -176,13 +176,14 @@ export function Shell({ children }: { children: ReactNode }) {
             </button>
           )}
           <a
-            className="button button-primary header-contact"
+            className="button button-primary button-icon header-contact"
             href={whatsappUrl()}
+            aria-label={localize({ ar: labels.whatsapp, en: "WhatsApp" })}
             target="_blank"
             rel="noreferrer"
             onClick={() => trackWhatsAppClick("header")}
           >
-            {localize({ ar: labels.whatsapp, en: "WhatsApp" })}
+            <WhatsAppIcon />
           </a>
           <button
             type="button"
