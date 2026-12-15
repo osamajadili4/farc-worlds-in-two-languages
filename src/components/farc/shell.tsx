@@ -74,6 +74,58 @@ export function ContactCTA({ placement = "home_final" }: { placement?: string })
   );
 }
 
+/** Header backdrop: the footer's two waves, scaled down, with a faded C mark that drifts with them. */
+function HeaderDeco() {
+  return (
+    <div className="hd-deco" aria-hidden="true">
+      <svg className="hd-wave hd-wave-a" viewBox="0 0 600 360" focusable="false">
+        <defs>
+          <linearGradient id="hd-grad-a" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#6aa8ff" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#1b3fb8" stopOpacity="0.1" />
+          </linearGradient>
+        </defs>
+        <path d="M600 0v250C520 330 420 260 340 190S150 60 60 0Z" fill="url(#hd-grad-a)" />
+        <path
+          d="M600 0v140C540 190 450 150 380 90 350 64 330 30 310 0Z"
+          fill="#ffffff"
+          opacity="0.07"
+        />
+      </svg>
+      <svg className="hd-wave hd-wave-b" viewBox="0 0 600 360" focusable="false">
+        <defs>
+          <linearGradient id="hd-grad-b" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stopColor="#2f6cff" stopOpacity="0.6" />
+            <stop offset="1" stopColor="#0b1d6b" stopOpacity="0.05" />
+          </linearGradient>
+        </defs>
+        <path d="M0 360V170C80 90 190 150 280 230S470 330 600 360Z" fill="url(#hd-grad-b)" />
+        <path
+          d="M0 360V250C70 210 150 250 230 310 250 326 270 344 290 360Z"
+          fill="#ffffff"
+          opacity="0.06"
+        />
+      </svg>
+      <svg className="hd-c" viewBox="0 0 32.15 64.37" focusable="false">
+        <defs>
+          <linearGradient id="hd-grad-c" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#ffffff" stopOpacity="0.22" />
+            <stop offset="1" stopColor="#8cc4ee" stopOpacity="0.04" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M32.15 64.3C16.29 64.37 2.43 52.76 0 36.82L11.63 36.77C13.78 46.31 22 52.96 32.05 53.1L32.15 64.3"
+          fill="url(#hd-grad-c)"
+        />
+        <path
+          d="M32.15 0L32.1 11.15C22.92 11.21 14.88 17.14 11.93 25.87L0.22 25.89C3.45 10.78 16.74 0.01 32.15 0"
+          fill="url(#hd-grad-c)"
+        />
+      </svg>
+    </div>
+  );
+}
+
 export function Shell({ children }: { children: ReactNode }) {
   const { lang, setLang } = useLanguage();
   const navigate = useNavigate();
@@ -158,6 +210,7 @@ export function Shell({ children }: { children: ReactNode }) {
       </a>
       <MotionEffects />
       <header className="site-header">
+        <HeaderDeco />
         <div className="container-studio nav-inner">
           <Logo />
           <nav

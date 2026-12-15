@@ -3698,7 +3698,7 @@ main > :has(+ .accreditations) {
   }
 }
 
-/* ===== v23: footer logo is traced by a light, faded C mark drifts like the waves ===== */
+/* ===== v23: footer logo is traced by a light; footer and header get a faded C mark ===== */
 .ft-cmark {
   position: absolute;
   z-index: -1;
@@ -3727,6 +3727,11 @@ main > :has(+ .accreditations) {
     inset-block-start: 6%;
     inset-inline-end: -14%;
     block-size: 220px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ft-cmark {
+    animation: none;
   }
 }
 /* Logo: a light runs along each letter's outline, then the letter fills in */
@@ -3804,8 +3809,66 @@ html.motion-enabled.js .footer.ft-in .farc-tagline {
     transform: none;
   }
 }
+
+/* Header backdrop: same waves as the footer, smaller, plus a faded C mark */
+.site-header {
+  isolation: isolate;
+}
+.hd-deco {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hd-wave {
+  position: absolute;
+  inline-size: min(34vw, 420px);
+  height: auto;
+}
+.hd-wave-a {
+  top: -2px;
+  right: -2px;
+  transform-origin: 100% 0;
+  animation: ft-drift-a 22s ease-in-out infinite alternate;
+}
+.hd-wave-b {
+  bottom: -2px;
+  left: -2px;
+  transform-origin: 0 100%;
+  animation: ft-drift-b 26s ease-in-out infinite alternate;
+}
+.hd-c {
+  position: absolute;
+  inset-block-start: -28px;
+  left: 17%;
+  block-size: 140px;
+  inline-size: auto;
+  overflow: visible;
+  transform-origin: 30% 50%;
+  animation: hd-drift-c 24s ease-in-out infinite alternate;
+}
+@keyframes hd-drift-c {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(-24px, 8px) scale(1.06) rotate(-3deg);
+  }
+}
+@media (max-width: 860px) {
+  .hd-c {
+    left: 28%;
+    inset-block-start: -24px;
+    block-size: 130px;
+  }
+  .hd-wave {
+    inline-size: 52vw;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .ft-cmark {
+  .hd-wave,
+  .hd-c {
     animation: none;
   }
 }
