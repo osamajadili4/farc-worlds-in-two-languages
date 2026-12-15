@@ -258,6 +258,11 @@ export function Shell({ children }: { children: ReactNode }) {
               <stop offset="0" stopColor="#6aa8ff" stopOpacity="0.55" />
               <stop offset="1" stopColor="#1b3fb8" stopOpacity="0.1" />
             </linearGradient>
+            {/* also used by the faded C mark (.ft-cmark) */}
+            <linearGradient id="ft-grad-c" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#ffffff" stopOpacity="0.22" />
+              <stop offset="1" stopColor="#8cc4ee" stopOpacity="0.04" />
+            </linearGradient>
           </defs>
           <path d="M600 0v250C520 330 420 260 340 190S150 60 60 0Z" fill="url(#ft-grad-a)" />
           <path
@@ -285,6 +290,7 @@ export function Shell({ children }: { children: ReactNode }) {
             opacity="0.06"
           />
         </svg>
+        <FarcLogo variant="mark" className="ft-cmark" aria-hidden="true" />
         <div className="container-studio ft-wrap">
           <div className="ft-top">
             <div className="ft-reveal" style={{ "--i": 0 } as CSSProperties}>

@@ -3697,3 +3697,115 @@ main > :has(+ .accreditations) {
     block-size: 100px;
   }
 }
+
+/* ===== v23: footer logo is traced by a light, faded C mark drifts like the waves ===== */
+.ft-cmark {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 4%;
+  inset-inline-end: 3%;
+  block-size: clamp(240px, 34vw, 460px);
+  inline-size: auto;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: 30% 50%;
+  animation: ft-drift-c 24s ease-in-out infinite alternate;
+}
+.ft-cmark path {
+  fill: url(#ft-grad-c);
+}
+@keyframes ft-drift-c {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(-30px, -14px) scale(1.06) rotate(-3deg);
+  }
+}
+@media (max-width: 640px) {
+  .ft-cmark {
+    inset-block-start: 6%;
+    inset-inline-end: -14%;
+    block-size: 220px;
+  }
+}
+/* Logo: a light runs along each letter's outline, then the letter fills in */
+html.motion-enabled.js .footer:not(.ft-in) .farc-letter {
+  fill-opacity: 0;
+  stroke: #bfe0ff;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-dasharray: 0.16 1.2;
+  stroke-dashoffset: 0.16;
+  filter: drop-shadow(0 0 3px #7cc0ff);
+}
+html.motion-enabled.js .footer:not(.ft-in) .farc-tagline {
+  opacity: 0;
+}
+html.motion-enabled.js .footer.ft-in .farc-letter {
+  fill-opacity: 0;
+  filter: drop-shadow(0 0 3px #7cc0ff);
+  stroke: #bfe0ff;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-dasharray: 0.16 1.2;
+  stroke-dashoffset: 0.16;
+  animation:
+    ft-trace 3s cubic-bezier(0.65, 0, 0.35, 1) forwards,
+    ft-fill 1.8s ease forwards,
+    ft-stroke-out 1.6s ease forwards,
+    ft-glow-out 1.8s ease forwards;
+  animation-delay:
+    calc(var(--n, 0) * 0.45s), calc(2.4s + var(--n, 0) * 0.45s), calc(2.8s + var(--n, 0) * 0.45s),
+    calc(2.8s + var(--n, 0) * 0.45s);
+}
+html.motion-enabled.js .footer.ft-in .farc-tagline {
+  animation: ft-tagline 1.6s ease 4.9s both;
+}
+.farc-letter-0 {
+  --n: 0;
+}
+.farc-letter-1 {
+  --n: 1;
+}
+.farc-letter-2 {
+  --n: 2;
+}
+.farc-letter-3 {
+  --n: 3;
+}
+@keyframes ft-trace {
+  to {
+    stroke-dashoffset: -1.04;
+  }
+}
+@keyframes ft-fill {
+  to {
+    fill-opacity: 1;
+  }
+}
+@keyframes ft-stroke-out {
+  to {
+    stroke-opacity: 0;
+  }
+}
+@keyframes ft-glow-out {
+  to {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+}
+@keyframes ft-tagline {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ft-cmark {
+    animation: none;
+  }
+}

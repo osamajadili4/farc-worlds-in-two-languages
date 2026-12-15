@@ -47,6 +47,9 @@ const MARK_PATHS: readonly string[] = [
   "M32.15 0L32.1 11.15C22.92 11.21 14.88 17.14 11.93 25.87L0.22 25.89C3.45 10.78 16.74 0.01 32.15 0",
 ];
 
+/** Which letter each wordmark path belongs to (F, A, R, C), for staggered footer motion. */
+const LETTER_GROUP: readonly number[] = [1, 0, 0, 2, 3, 3];
+
 type FarcLogoProps = Omit<SVGProps<SVGSVGElement>, "viewBox" | "children"> & {
   variant?: FarcLogoVariant;
   title?: string;
@@ -64,6 +67,10 @@ export function FarcLogo({
         <path
           key={`${variant}-letter-${index}`}
           d={path}
+          pathLength={1}
+          className={
+            variant === "mark" ? undefined : `farc-letter farc-letter-${LETTER_GROUP[index]}`
+          }
           fill="var(--farc-logo, currentColor)"
           fillRule="evenodd"
         />
@@ -73,6 +80,7 @@ export function FarcLogo({
             <path
               key={`tagline-${index}`}
               d={path}
+              className="farc-tagline"
               fill="var(--farc-logo-tag, #559AC4)"
               fillRule="evenodd"
             />
