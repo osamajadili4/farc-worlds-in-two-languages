@@ -2,7 +2,7 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { ResponsiveImage, getImageSources } from "./responsive-image";
 import { ContactCTA } from "./shell";
-import { ContactLines } from "./contact-lines";
+import { ContactLines, WhatsAppIcon } from "./contact-lines";
 import { Slideshow } from "./slideshow";
 import { OfficeMap, mapLinks } from "./office-map";
 import {
@@ -506,13 +506,14 @@ export function HomePage() {
           <p>{imageAlt(hero.subline)}</p>
           <div className="hero-actions">
             <a
-              className="button button-primary"
+              className="button button-primary button-icon"
               href={whatsappUrl()}
               target="_blank"
               rel="noreferrer"
+              aria-label={imageAlt(hero.primaryCta)}
               onClick={() => trackWhatsAppClick("hero")}
             >
-              {imageAlt(hero.primaryCta)}
+              <WhatsAppIcon />
             </a>
             <Link className="button button-secondary" to="/services">
               {imageAlt(hero.secondaryCta)}

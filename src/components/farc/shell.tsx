@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { formatNumber } from "@/lib/farc/format";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { ContactLines, InstagramIcon, ShieldIcon } from "./contact-lines";
+import { ContactLines, ShieldIcon } from "./contact-lines";
 import { FarcLogo } from "./farc-logo";
 import { useLanguage } from "./language";
 import { MotionEffects } from "./motion-effects";
@@ -295,7 +295,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
           <hr className="ft-line" />
           <address className="ft-contact ft-reveal" style={{ "--i": 2 } as CSSProperties}>
-            <ContactLines address={localize(contact.address)} source="footer" instagram={false} />
+            <ContactLines address={localize(contact.address)} source="footer" />
           </address>
           <hr className="ft-line" />
           <div className="ft-bottom">
@@ -311,18 +311,8 @@ export function Shell({ children }: { children: ReactNode }) {
               )}
             </div>
             <p className="ft-copy ft-reveal" style={{ "--i": 4 } as CSSProperties}>
-              <span>© {new Date().getFullYear()} FARC</span>
+              <span dir="ltr">© {new Date().getFullYear()} FARC</span>
             </p>
-            <div className="ft-social ft-reveal" style={{ "--i": 5 } as CSSProperties}>
-              <a
-                href={contact.instagramUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={labels.instagram}
-              >
-                <InstagramIcon />
-              </a>
-            </div>
           </div>
         </div>
       </footer>
