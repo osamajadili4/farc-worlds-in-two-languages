@@ -3977,3 +3977,17 @@ html.motion-enabled.js .footer.ft-play .farc-tagline {
 .hx-panel:not(.open)::before {
   background: linear-gradient(0deg, rgb(16 19 74 / 62%), rgb(16 19 74 / 40%));
 }
+
+/* v25: sharp hero edges, thin light line and a soft shadow from the section below */
+.hx-hero > .responsive-image,
+.hx-why > .responsive-image,
+.hx-cta > .responsive-image {
+  border-radius: 0;
+}
+.hx-hero {
+  border-block-end: 1px solid rgb(219 228 239 / 55%);
+}
+.hx-about {
+  z-index: 2;
+  box-shadow: 0 -22px 40px -10px rgb(5 6 25 / 65%);
+}
