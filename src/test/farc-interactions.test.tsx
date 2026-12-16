@@ -184,12 +184,12 @@ describe("launch readiness", () => {
 });
 
 describe("launch fixes", () => {
-  it("shows numbers, not raw service ids, in the home service panels", async () => {
+  it("shows no raw service ids and no numbering in the home service panels", async () => {
     await renderAt("/");
     const panels = document.querySelector(".hx-panels")!;
     expect(panels.querySelectorAll(".hx-panel").length).toBe(services.items.length);
     for (const service of services.items) expect(panels.textContent).not.toContain(service.id);
-    expect(panels.textContent).toMatch(/[\u0660-\u0669]/);
+    expect(panels.textContent).not.toMatch(/[\u0660-\u06690-9]/);
   });
   it("opens a home service panel on click and links it to the services page", async () => {
     await renderAt("/");

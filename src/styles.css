@@ -2839,10 +2839,6 @@ summary {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-.hx-panel-num {
-  font-size: 0.9rem;
-  color: #cfe3f2;
-}
 .hx-panel-hit strong {
   font-size: 1.25rem;
   font-weight: 600;
@@ -3871,4 +3867,113 @@ html.motion-enabled.js .footer.ft-play .farc-tagline {
   .hd-c {
     animation: none;
   }
+}
+
+/* v24 calm: solid header, flat sections, blurred hero, roomier spacing, compact footer */
+.site-header .hd-deco {
+  display: none;
+}
+.hx-hero,
+.hx-about,
+.hx-works,
+.hx-cta {
+  clip-path: none;
+}
+.hx-hero {
+  padding-block-end: 0;
+  min-height: min(72svh, 720px);
+}
+.hx-hero > .responsive-image img {
+  filter: blur(4px);
+  transform: scale(1.1);
+}
+.hx-hero::before {
+  background: linear-gradient(
+    0deg,
+    rgb(16 19 74 / 72%),
+    rgb(16 19 74 / 28%) 55%,
+    rgb(16 19 74 / 42%)
+  );
+}
+.hx-hero-copy {
+  padding-block: clamp(56px, 8vw, 110px);
+}
+.hx-hero-copy h1 {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: #fff;
+  animation: none;
+  text-shadow: none;
+}
+.hx-about,
+.hx-works,
+.hx-cta {
+  margin-block-start: 0;
+}
+.hx-about {
+  padding-block: 0;
+  min-height: min(78vh, 700px);
+}
+.hx-about-copy {
+  padding-block: clamp(64px, 8vw, 112px);
+}
+.hx-about-photo {
+  margin-inline-start: 0;
+  clip-path: none;
+}
+.hx-about-photo .responsive-image,
+.hx-about-photo .responsive-image img {
+  border-radius: 0;
+}
+.hx-about-photo .responsive-image img {
+  animation: none;
+  transform: none;
+}
+.hx-works {
+  padding-block: clamp(72px, 9vw, 128px);
+}
+.hx-why {
+  padding-block: clamp(96px, 12vw, 176px);
+}
+.hx-why h2 {
+  text-shadow: none;
+}
+.hx-cta {
+  padding-block: clamp(64px, 8vw, 104px);
+}
+.footer .ft-wave,
+.footer .ft-cmark {
+  display: none;
+}
+.ft-wrap {
+  padding-block: 26px 14px;
+}
+.ft-top {
+  gap: 16px;
+}
+.footer .brand-logo {
+  height: 32px;
+}
+
+/* services: the same navy shade as the hero, a little lighter, over the whole photo */
+.hx-panel {
+  box-shadow: 0 18px 40px rgb(27 29 81 / 28%);
+}
+.hx-panel > .responsive-image img {
+  filter: blur(4px);
+}
+.hx-panel > .responsive-image img,
+.hx-panel.open > .responsive-image img {
+  transform: scale(1.1);
+}
+.hx-panel::before {
+  background: linear-gradient(
+    0deg,
+    rgb(16 19 74 / 58%),
+    rgb(16 19 74 / 24%) 55%,
+    rgb(16 19 74 / 34%)
+  );
+}
+.hx-panel:not(.open)::before {
+  background: linear-gradient(0deg, rgb(16 19 74 / 62%), rgb(16 19 74 / 40%));
 }

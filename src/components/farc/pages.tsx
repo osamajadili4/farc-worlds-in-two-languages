@@ -259,7 +259,6 @@ function HomeServices() {
                 onClick={() => choose(index)}
                 onFocus={() => setOpen(index)}
               >
-                <span className="hx-panel-num">{formatNumber(index + 1)}</span>
                 <strong>{imageAlt(service.title)}</strong>
               </button>
               <div className="hx-panel-body">
