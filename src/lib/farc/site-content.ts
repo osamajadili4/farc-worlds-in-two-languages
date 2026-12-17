@@ -52,7 +52,12 @@ export const imagePlan = {
   ] as ImageName[],
   homeWhy: "r0266-23" as ImageName,
   homeCta: "r0266-13" as ImageName,
-  about: { hero: "r0266-10" as ImageName, body: ["r0266-32", "r0266-33"] as ImageName[] },
+  about: {
+    hero: "r0587-18" as ImageName,
+    intro: "r0567-16" as ImageName,
+    why: "r0478-06" as ImageName,
+    accreditations: "r0415-01" as ImageName,
+  },
   services: {
     hero: "r0266-22" as ImageName,
     consultancy: ["r0266-29"] as ImageName[],

@@ -590,53 +590,89 @@ export function HomePage() {
 }
 
 export function AboutPage() {
+  const sizes = "(min-width: 1024px) 40vw, 100vw";
   return (
     <>
-      <PageHero title={imageAlt(about.title)} image={pageImages.about} />
-      <section className="content-section about-copy">
-        {about.paragraphs.map((paragraph, index) => (
-          <article data-reveal={index % 2 ? "end" : "start"} key={index} suppressHydrationWarning>
-            <p>{imageAlt(paragraph)}</p>
-            {imagePlan.about.body[index] && (
-              <Image name={imagePlan.about.body[index]!} alt={imageAlt(about.title)} />
-            )}
-          </article>
-        ))}
+      <section className="page-hero ab-hero">
+        <Image name={imagePlan.about.hero} alt="" sizes="100vw" priority />
+        <div className="page-hero-copy">
+          <h1>{imageAlt(about.title)}</h1>
+        </div>
       </section>
-      <section className="values-grid" data-curtain suppressHydrationWarning>
-        {[about.vision, about.mission, about.goal].map((item) => (
-          <article key={item.title.ar}>
-            <h2>{imageAlt(item.title)}</h2>
-            <p>{imageAlt(item.text)}</p>
-          </article>
-        ))}
+      <div className="ab-paper">
+        <section className="ab-intro">
+          <div className="ab-wrap ab-intro-grid">
+            <div className="ab-intro-photo" data-reveal suppressHydrationWarning>
+              <Image name={imagePlan.about.intro} alt="" sizes={sizes} />
+            </div>
+            <div className="ab-intro-card" data-reveal suppressHydrationWarning>
+              <p className="ab-lead">{imageAlt(about.paragraphs[0]!)}</p>
+              <p>{imageAlt(about.paragraphs[1]!)}</p>
+              <p>{imageAlt(about.paragraphs[2]!)}</p>
+            </div>
+          </div>
+        </section>
+        <section className="ab-timeline">
+          <div className="ab-wrap">
+            <div className="ab-timeline-line" aria-hidden="true" />
+            <div className="ab-timeline-grid">
+              {[about.vision, about.mission, about.goal].map((item) => (
+                <article
+                  className="ab-node"
+                  data-reveal
+                  key={item.title.ar}
+                  suppressHydrationWarning
+                >
+                  <i aria-hidden="true" />
+                  <h2>{imageAlt(item.title)}</h2>
+                  <p>{imageAlt(item.text)}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+      <section className="ab-why">
+        <div className="ab-why-photo" aria-hidden="true">
+          <Image name={imagePlan.about.why} alt="" sizes="(min-width: 1024px) 66vw, 100vw" />
+        </div>
+        <div className="ab-wrap">
+          <div className="ab-why-text" data-reveal suppressHydrationWarning>
+            <h2>{imageAlt(whyFarc.title)}</h2>
+            {whyFarc.paragraphs.map((paragraph, i) => (
+              <p key={i}>{imageAlt(paragraph)}</p>
+            ))}
+          </div>
+        </div>
       </section>
-      <section className="content-section">
-        <h2>{imageAlt(whyFarc.title)}</h2>
-        {whyFarc.paragraphs.map((paragraph, i) => (
-          <p key={i}>{imageAlt(paragraph)}</p>
-        ))}
-      </section>
-      <section className="content-section accreditations">
-        <h2>{imageAlt(accreditations.title)}</h2>
-        <p>{imageAlt(accreditations.intro)}</p>
-        <ul className="accreditation-list" data-reveal="start" suppressHydrationWarning>
-          {accreditations.items.map((item, index) => (
-            <li key={item.ar}>
-              <span className="accreditation-number">{formatNumber(index + 1, 2)}</span>
-              <svg aria-hidden="true" viewBox="0 0 48 48">
-                <path
-                  d="M24 3 41 10v12c0 11-7 18-17 23C14 40 7 33 7 22V10l17-7Z"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                />
-                <path d="m16 24 5 5 11-12" fill="none" stroke="currentColor" strokeWidth="2" />
-              </svg>
-              <span>{imageAlt(item).replace(/\.$/, "")}</span>
-            </li>
-          ))}
-        </ul>
+      <section className="ab-ac accreditations">
+        <div className="ab-ac-photo" aria-hidden="true">
+          <Image name={imagePlan.about.accreditations} alt="" sizes="100vw" />
+        </div>
+        <div className="ab-wrap ab-ac-grid">
+          <div className="ab-ac-head" data-reveal suppressHydrationWarning>
+            <h2>{imageAlt(accreditations.title)}</h2>
+            <p>{imageAlt(accreditations.intro)}</p>
+          </div>
+          <ul className="ab-ac-list">
+            {accreditations.items.map((item, index) => (
+              <li key={item.ar} data-reveal suppressHydrationWarning>
+                <b aria-hidden="true">
+                  <svg viewBox="0 0 48 48">
+                    <path
+                      d="M24 3 41 10v12c0 11-7 18-17 23C14 40 7 33 7 22V10l17-7Z"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    />
+                    <path d="m16 24 5 5 11-12" fill="none" stroke="currentColor" strokeWidth="2" />
+                  </svg>
+                </b>
+                <span>{imageAlt(item).replace(/\.$/, "")}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
       <ContactCTA />
     </>
