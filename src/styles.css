@@ -3794,13 +3794,6 @@ html.motion-enabled.js .footer.ft-play .farc-tagline {
 .hx-hero-copy {
   padding-block: clamp(56px, 8vw, 110px);
 }
-.hx-hero-copy h1 {
-  background: none;
-  -webkit-text-fill-color: currentColor;
-  color: #fff;
-  animation: none;
-  text-shadow: none;
-}
 .hx-about,
 .hx-works,
 .hx-cta {
