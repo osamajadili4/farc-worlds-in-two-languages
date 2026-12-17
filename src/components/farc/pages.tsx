@@ -674,7 +674,7 @@ export function AboutPage() {
           </ul>
         </div>
       </section>
-      <ContactCTA />
+      <ContactCTA image={imagePlan.about.cta} />
     </>
   );
 }

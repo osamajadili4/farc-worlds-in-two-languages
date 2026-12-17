@@ -57,6 +57,7 @@ export const imagePlan = {
     intro: "r0567-16" as ImageName,
     why: "r0478-06" as ImageName,
     accreditations: "r0415-01" as ImageName,
+    cta: "r0567-04" as ImageName,
   },
   services: {
     hero: "r0266-22" as ImageName,

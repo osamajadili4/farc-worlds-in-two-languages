@@ -15,7 +15,16 @@ import {
   trackWhatsAppClick,
   marketingConfig,
 } from "@/lib/farc/tracking";
-import { contact, finalCta, flags, hero, nav, whatsappUrl } from "@/lib/farc/site-content";
+import {
+  contact,
+  finalCta,
+  flags,
+  hero,
+  nav,
+  whatsappUrl,
+  type ImageName,
+} from "@/lib/farc/site-content";
+import { ResponsiveImage } from "./responsive-image";
 
 const localize = (value: { ar: string; en: string }) =>
   flags.englishEnabled &&
@@ -47,9 +56,16 @@ export function Logo() {
   );
 }
 
-export function ContactCTA({ placement = "home_final" }: { placement?: string }) {
+export function ContactCTA({
+  placement = "home_final",
+  image,
+}: {
+  placement?: string;
+  image?: ImageName;
+}) {
   return (
-    <section className="hx-cta hx-cta-plain">
+    <section className={image ? "hx-cta" : "hx-cta hx-cta-plain"}>
+      {image && <ResponsiveImage name={image} alt="" sizes="100vw" />}
       <div className="hx-wrap hx-cta-grid">
         <div>
           <h2>{localize(finalCta.title)}</h2>
