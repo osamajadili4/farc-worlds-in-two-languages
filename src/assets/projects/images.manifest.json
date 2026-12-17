@@ -1027,5 +1027,3755 @@
         "bytes": 443446
       }
     ]
+  },
+  "r0333-05": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#74727c",
+    "variants": [
+      {
+        "file": "r0333-05-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 16578
+      },
+      {
+        "file": "r0333-05-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 54494
+      },
+      {
+        "file": "r0333-05-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 106294
+      }
+    ]
+  },
+  "r0333-06": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#4c3f37",
+    "variants": [
+      {
+        "file": "r0333-06-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 17088
+      },
+      {
+        "file": "r0333-06-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 57570
+      },
+      {
+        "file": "r0333-06-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 112628
+      }
+    ]
+  },
+  "r0333-08": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#676775",
+    "variants": [
+      {
+        "file": "r0333-08-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 15072
+      },
+      {
+        "file": "r0333-08-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 48928
+      },
+      {
+        "file": "r0333-08-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 97414
+      }
+    ]
+  },
+  "r0333-11": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#757d98",
+    "variants": [
+      {
+        "file": "r0333-11-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 15046
+      },
+      {
+        "file": "r0333-11-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 50288
+      },
+      {
+        "file": "r0333-11-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 102348
+      }
+    ]
+  },
+  "r0333-12": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#2b2327",
+    "variants": [
+      {
+        "file": "r0333-12-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 17210
+      },
+      {
+        "file": "r0333-12-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 59708
+      },
+      {
+        "file": "r0333-12-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 115996
+      }
+    ]
+  },
+  "r0339-02": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#8f878d",
+    "variants": [
+      {
+        "file": "r0339-02-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 31390
+      },
+      {
+        "file": "r0339-02-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 108366
+      },
+      {
+        "file": "r0339-02-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 206698
+      }
+    ]
+  },
+  "r0339-03": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#9ea6ad",
+    "variants": [
+      {
+        "file": "r0339-03-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 36270
+      },
+      {
+        "file": "r0339-03-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 125458
+      },
+      {
+        "file": "r0339-03-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 246154
+      }
+    ]
+  },
+  "r0339-06": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#8b8c87",
+    "variants": [
+      {
+        "file": "r0339-06-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 61878
+      },
+      {
+        "file": "r0339-06-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 223826
+      },
+      {
+        "file": "r0339-06-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 438508
+      }
+    ]
+  },
+  "r0339-08": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#716864",
+    "variants": [
+      {
+        "file": "r0339-08-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 51850
+      },
+      {
+        "file": "r0339-08-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 184360
+      },
+      {
+        "file": "r0339-08-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 352924
+      }
+    ]
+  },
+  "r0339-09": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#8b8d86",
+    "variants": [
+      {
+        "file": "r0339-09-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 56008
+      },
+      {
+        "file": "r0339-09-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 177484
+      },
+      {
+        "file": "r0339-09-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 299326
+      }
+    ]
+  },
+  "r0339-12": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#97938d",
+    "variants": [
+      {
+        "file": "r0339-12-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 33978
+      },
+      {
+        "file": "r0339-12-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 130890
+      },
+      {
+        "file": "r0339-12-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 271324
+      }
+    ]
+  },
+  "r0359-03": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#41342e",
+    "variants": [
+      {
+        "file": "r0359-03-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 36434
+      },
+      {
+        "file": "r0359-03-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 114852
+      },
+      {
+        "file": "r0359-03-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 209378
+      }
+    ]
+  },
+  "r0359-05": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#7b757a",
+    "variants": [
+      {
+        "file": "r0359-05-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 20398
+      },
+      {
+        "file": "r0359-05-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 64906
+      },
+      {
+        "file": "r0359-05-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 129106
+      }
+    ]
+  },
+  "r0359-06": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#4f4139",
+    "variants": [
+      {
+        "file": "r0359-06-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 20672
+      },
+      {
+        "file": "r0359-06-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 61732
+      },
+      {
+        "file": "r0359-06-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 114530
+      }
+    ]
+  },
+  "r0359-09": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#7e797e",
+    "variants": [
+      {
+        "file": "r0359-09-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 38156
+      },
+      {
+        "file": "r0359-09-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 132978
+      },
+      {
+        "file": "r0359-09-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 252750
+      }
+    ]
+  },
+  "r0359-10": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#665040",
+    "variants": [
+      {
+        "file": "r0359-10-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 39036
+      },
+      {
+        "file": "r0359-10-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 135974
+      },
+      {
+        "file": "r0359-10-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 258640
+      }
+    ]
+  },
+  "r0359-14": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#5d4e43",
+    "variants": [
+      {
+        "file": "r0359-14-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 37432
+      },
+      {
+        "file": "r0359-14-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 128918
+      },
+      {
+        "file": "r0359-14-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 254254
+      }
+    ]
+  },
+  "r0375-06": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#231f1e",
+    "variants": [
+      {
+        "file": "r0375-06-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 15206
+      },
+      {
+        "file": "r0375-06-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 52282
+      },
+      {
+        "file": "r0375-06-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 99850
+      }
+    ]
+  },
+  "r0375-10": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#a7afb8",
+    "variants": [
+      {
+        "file": "r0375-10-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 26096
+      },
+      {
+        "file": "r0375-10-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 91900
+      },
+      {
+        "file": "r0375-10-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 180456
+      }
+    ]
+  },
+  "r0375-24": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#4a3f39",
+    "variants": [
+      {
+        "file": "r0375-24-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 14148
+      },
+      {
+        "file": "r0375-24-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 48288
+      },
+      {
+        "file": "r0375-24-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 94336
+      }
+    ]
+  },
+  "r0375-27": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#38362c",
+    "variants": [
+      {
+        "file": "r0375-27-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 34930
+      },
+      {
+        "file": "r0375-27-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 129816
+      },
+      {
+        "file": "r0375-27-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 254914
+      }
+    ]
+  },
+  "r0375-30": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#3e3631",
+    "variants": [
+      {
+        "file": "r0375-30-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 20802
+      },
+      {
+        "file": "r0375-30-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 73014
+      },
+      {
+        "file": "r0375-30-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 139092
+      }
+    ]
+  },
+  "r0375-32": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#89888f",
+    "variants": [
+      {
+        "file": "r0375-32-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 36742
+      },
+      {
+        "file": "r0375-32-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 131544
+      },
+      {
+        "file": "r0375-32-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 245828
+      }
+    ]
+  },
+  "r0375-34": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#9eacbd",
+    "variants": [
+      {
+        "file": "r0375-34-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 29864
+      },
+      {
+        "file": "r0375-34-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 109850
+      },
+      {
+        "file": "r0375-34-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 215954
+      }
+    ]
+  },
+  "r0381-01": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#91908a",
+    "variants": [
+      {
+        "file": "r0381-01-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 41390
+      },
+      {
+        "file": "r0381-01-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 156990
+      },
+      {
+        "file": "r0381-01-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 311414
+      }
+    ]
+  },
+  "r0381-02": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#656771",
+    "variants": [
+      {
+        "file": "r0381-02-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 34848
+      },
+      {
+        "file": "r0381-02-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 131982
+      },
+      {
+        "file": "r0381-02-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 257392
+      }
+    ]
+  },
+  "r0381-03": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#37291e",
+    "variants": [
+      {
+        "file": "r0381-03-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 25462
+      },
+      {
+        "file": "r0381-03-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 102470
+      },
+      {
+        "file": "r0381-03-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 202374
+      }
+    ]
+  },
+  "r0381-05": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#62616d",
+    "variants": [
+      {
+        "file": "r0381-05-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 32010
+      },
+      {
+        "file": "r0381-05-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 120940
+      },
+      {
+        "file": "r0381-05-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 238610
+      }
+    ]
+  },
+  "r0381-08": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#766d71",
+    "variants": [
+      {
+        "file": "r0381-08-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 27446
+      },
+      {
+        "file": "r0381-08-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 102298
+      },
+      {
+        "file": "r0381-08-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 205952
+      }
+    ]
+  },
+  "r0381-10": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#9a8675",
+    "variants": [
+      {
+        "file": "r0381-10-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 34560
+      },
+      {
+        "file": "r0381-10-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 138948
+      },
+      {
+        "file": "r0381-10-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 295150
+      }
+    ]
+  },
+  "r0381-12": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#5d3b26",
+    "variants": [
+      {
+        "file": "r0381-12-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 21728
+      },
+      {
+        "file": "r0381-12-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 89008
+      },
+      {
+        "file": "r0381-12-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 182214
+      }
+    ]
+  },
+  "r0394-01": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#9fa4a7",
+    "variants": [
+      {
+        "file": "r0394-01-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 28988
+      },
+      {
+        "file": "r0394-01-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 110166
+      },
+      {
+        "file": "r0394-01-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 229756
+      }
+    ]
+  },
+  "r0394-03": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#433b35",
+    "variants": [
+      {
+        "file": "r0394-03-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 22632
+      },
+      {
+        "file": "r0394-03-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 81286
+      },
+      {
+        "file": "r0394-03-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 158514
+      }
+    ]
+  },
+  "r0394-05": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#8d878d",
+    "variants": [
+      {
+        "file": "r0394-05-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 28322
+      },
+      {
+        "file": "r0394-05-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 108198
+      },
+      {
+        "file": "r0394-05-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 220034
+      }
+    ]
+  },
+  "r0394-06": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#614d3f",
+    "variants": [
+      {
+        "file": "r0394-06-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 29040
+      },
+      {
+        "file": "r0394-06-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 112494
+      },
+      {
+        "file": "r0394-06-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 227392
+      }
+    ]
+  },
+  "r0394-07": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#9e9ea2",
+    "variants": [
+      {
+        "file": "r0394-07-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 29544
+      },
+      {
+        "file": "r0394-07-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 120790
+      },
+      {
+        "file": "r0394-07-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 249800
+      }
+    ]
+  },
+  "r0394-10": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#b0aeb5",
+    "variants": [
+      {
+        "file": "r0394-10-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 19058
+      },
+      {
+        "file": "r0394-10-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 64928
+      },
+      {
+        "file": "r0394-10-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 123844
+      }
+    ]
+  },
+  "r0394-11": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#a08f93",
+    "variants": [
+      {
+        "file": "r0394-11-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 19724
+      },
+      {
+        "file": "r0394-11-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 69048
+      },
+      {
+        "file": "r0394-11-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 132392
+      }
+    ]
+  },
+  "r0397-03": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#533d2a",
+    "variants": [
+      {
+        "file": "r0397-03-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 24476
+      },
+      {
+        "file": "r0397-03-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 85506
+      },
+      {
+        "file": "r0397-03-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 162420
+      }
+    ]
+  },
+  "r0397-04": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#988d7d",
+    "variants": [
+      {
+        "file": "r0397-04-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 44634
+      },
+      {
+        "file": "r0397-04-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 156364
+      },
+      {
+        "file": "r0397-04-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 297332
+      }
+    ]
+  },
+  "r0397-08": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#6e728b",
+    "variants": [
+      {
+        "file": "r0397-08-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 31454
+      },
+      {
+        "file": "r0397-08-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 116278
+      },
+      {
+        "file": "r0397-08-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 226048
+      }
+    ]
+  },
+  "r0397-10": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#a89f94",
+    "variants": [
+      {
+        "file": "r0397-10-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 42360
+      },
+      {
+        "file": "r0397-10-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 149156
+      },
+      {
+        "file": "r0397-10-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 284514
+      }
+    ]
+  },
+  "r0397-12": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#4c4039",
+    "variants": [
+      {
+        "file": "r0397-12-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 23726
+      },
+      {
+        "file": "r0397-12-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 84076
+      },
+      {
+        "file": "r0397-12-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 160138
+      }
+    ]
+  },
+  "r0397-13": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#9b9690",
+    "variants": [
+      {
+        "file": "r0397-13-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 40020
+      },
+      {
+        "file": "r0397-13-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 149126
+      },
+      {
+        "file": "r0397-13-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 294580
+      }
+    ]
+  },
+  "r0397-14": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#707280",
+    "variants": [
+      {
+        "file": "r0397-14-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 32306
+      },
+      {
+        "file": "r0397-14-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 114010
+      },
+      {
+        "file": "r0397-14-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 221718
+      }
+    ]
+  },
+  "r0400-01": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#a29e95",
+    "variants": [
+      {
+        "file": "r0400-01-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 41824
+      },
+      {
+        "file": "r0400-01-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 146714
+      },
+      {
+        "file": "r0400-01-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 284072
+      }
+    ]
+  },
+  "r0400-02": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#6c6d73",
+    "variants": [
+      {
+        "file": "r0400-02-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 34810
+      },
+      {
+        "file": "r0400-02-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 127538
+      },
+      {
+        "file": "r0400-02-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 246886
+      }
+    ]
+  },
+  "r0400-03": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#4a3a29",
+    "variants": [
+      {
+        "file": "r0400-03-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 26314
+      },
+      {
+        "file": "r0400-03-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 97008
+      },
+      {
+        "file": "r0400-03-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 193058
+      }
+    ]
+  },
+  "r0400-05": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#676871",
+    "variants": [
+      {
+        "file": "r0400-05-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 26812
+      },
+      {
+        "file": "r0400-05-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 99434
+      },
+      {
+        "file": "r0400-05-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 196622
+      }
+    ]
+  },
+  "r0400-07": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#949189",
+    "variants": [
+      {
+        "file": "r0400-07-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 41686
+      },
+      {
+        "file": "r0400-07-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 153216
+      },
+      {
+        "file": "r0400-07-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 303150
+      }
+    ]
+  },
+  "r0400-08": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#716e76",
+    "variants": [
+      {
+        "file": "r0400-08-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 35894
+      },
+      {
+        "file": "r0400-08-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 139072
+      },
+      {
+        "file": "r0400-08-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 271192
+      }
+    ]
+  },
+  "r0400-09": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#46372f",
+    "variants": [
+      {
+        "file": "r0400-09-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 30018
+      },
+      {
+        "file": "r0400-09-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 116548
+      },
+      {
+        "file": "r0400-09-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 235658
+      }
+    ]
+  },
+  "r0400-10": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#a3a1a2",
+    "variants": [
+      {
+        "file": "r0400-10-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 30166
+      },
+      {
+        "file": "r0400-10-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 117062
+      },
+      {
+        "file": "r0400-10-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 239474
+      }
+    ]
+  },
+  "r0400-13": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#9f9e9d",
+    "variants": [
+      {
+        "file": "r0400-13-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 37358
+      },
+      {
+        "file": "r0400-13-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 138354
+      },
+      {
+        "file": "r0400-13-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 271812
+      }
+    ]
+  },
+  "r0400-16": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#9ea0a5",
+    "variants": [
+      {
+        "file": "r0400-16-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 24084
+      },
+      {
+        "file": "r0400-16-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 80002
+      },
+      {
+        "file": "r0400-16-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 153178
+      }
+    ]
+  },
+  "r0400-19": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#9197a0",
+    "variants": [
+      {
+        "file": "r0400-19-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 26552
+      },
+      {
+        "file": "r0400-19-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 93848
+      },
+      {
+        "file": "r0400-19-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 184296
+      }
+    ]
+  },
+  "r0400-23": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#727483",
+    "variants": [
+      {
+        "file": "r0400-23-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 23944
+      },
+      {
+        "file": "r0400-23-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 84408
+      },
+      {
+        "file": "r0400-23-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 165222
+      }
+    ]
+  },
+  "r0409-04": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#958f8e",
+    "variants": [
+      {
+        "file": "r0409-04-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 32128
+      },
+      {
+        "file": "r0409-04-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 116308
+      },
+      {
+        "file": "r0409-04-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 233902
+      }
+    ]
+  },
+  "r0409-06": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#523c30",
+    "variants": [
+      {
+        "file": "r0409-06-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 19926
+      },
+      {
+        "file": "r0409-06-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 76834
+      },
+      {
+        "file": "r0409-06-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 159008
+      }
+    ]
+  },
+  "r0409-08": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#595052",
+    "variants": [
+      {
+        "file": "r0409-08-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 17998
+      },
+      {
+        "file": "r0409-08-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 66706
+      },
+      {
+        "file": "r0409-08-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 133014
+      }
+    ]
+  },
+  "r0409-09": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#4c3828",
+    "variants": [
+      {
+        "file": "r0409-09-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 15344
+      },
+      {
+        "file": "r0409-09-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 52284
+      },
+      {
+        "file": "r0409-09-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 105614
+      }
+    ]
+  },
+  "r0409-10": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#a0948f",
+    "variants": [
+      {
+        "file": "r0409-10-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 27344
+      },
+      {
+        "file": "r0409-10-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 111000
+      },
+      {
+        "file": "r0409-10-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 238530
+      }
+    ]
+  },
+  "r0409-13": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#9c8c83",
+    "variants": [
+      {
+        "file": "r0409-13-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 24962
+      },
+      {
+        "file": "r0409-13-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 102808
+      },
+      {
+        "file": "r0409-13-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 224024
+      }
+    ]
+  },
+  "r0409-14": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#5f5b66",
+    "variants": [
+      {
+        "file": "r0409-14-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 16118
+      },
+      {
+        "file": "r0409-14-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 58456
+      },
+      {
+        "file": "r0409-14-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 122250
+      }
+    ]
+  },
+  "r0409-16": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#a09189",
+    "variants": [
+      {
+        "file": "r0409-16-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 26860
+      },
+      {
+        "file": "r0409-16-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 95622
+      },
+      {
+        "file": "r0409-16-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 197070
+      }
+    ]
+  },
+  "r0411-02": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#74798e",
+    "variants": [
+      {
+        "file": "r0411-02-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 21576
+      },
+      {
+        "file": "r0411-02-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 83132
+      },
+      {
+        "file": "r0411-02-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 170640
+      }
+    ]
+  },
+  "r0411-03": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#393331",
+    "variants": [
+      {
+        "file": "r0411-03-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 20286
+      },
+      {
+        "file": "r0411-03-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 76698
+      },
+      {
+        "file": "r0411-03-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 152660
+      }
+    ]
+  },
+  "r0411-04": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#90949a",
+    "variants": [
+      {
+        "file": "r0411-04-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 30860
+      },
+      {
+        "file": "r0411-04-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 113808
+      },
+      {
+        "file": "r0411-04-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 233486
+      }
+    ]
+  },
+  "r0411-08": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#787883",
+    "variants": [
+      {
+        "file": "r0411-08-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 28150
+      },
+      {
+        "file": "r0411-08-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 101296
+      },
+      {
+        "file": "r0411-08-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 194656
+      }
+    ]
+  },
+  "r0411-09": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#453b37",
+    "variants": [
+      {
+        "file": "r0411-09-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 30182
+      },
+      {
+        "file": "r0411-09-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 113634
+      },
+      {
+        "file": "r0411-09-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 225308
+      }
+    ]
+  },
+  "r0411-11": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#676569",
+    "variants": [
+      {
+        "file": "r0411-11-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 42144
+      },
+      {
+        "file": "r0411-11-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 156856
+      },
+      {
+        "file": "r0411-11-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 301956
+      }
+    ]
+  },
+  "r0412-01": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#9f8f81",
+    "variants": [
+      {
+        "file": "r0412-01-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 45502
+      },
+      {
+        "file": "r0412-01-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 186120
+      },
+      {
+        "file": "r0412-01-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 386342
+      }
+    ]
+  },
+  "r0412-02": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#765f55",
+    "variants": [
+      {
+        "file": "r0412-02-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 32866
+      },
+      {
+        "file": "r0412-02-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 133288
+      },
+      {
+        "file": "r0412-02-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 287370
+      }
+    ]
+  },
+  "r0412-04": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#a29a96",
+    "variants": [
+      {
+        "file": "r0412-04-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 24450
+      },
+      {
+        "file": "r0412-04-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 109654
+      },
+      {
+        "file": "r0412-04-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 237526
+      }
+    ]
+  },
+  "r0412-06": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#604e43",
+    "variants": [
+      {
+        "file": "r0412-06-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 15368
+      },
+      {
+        "file": "r0412-06-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 71574
+      },
+      {
+        "file": "r0412-06-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 160876
+      }
+    ]
+  },
+  "r0412-08": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#867667",
+    "variants": [
+      {
+        "file": "r0412-08-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 49458
+      },
+      {
+        "file": "r0412-08-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 187868
+      },
+      {
+        "file": "r0412-08-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 372610
+      }
+    ]
+  },
+  "r0412-10": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#a69c94",
+    "variants": [
+      {
+        "file": "r0412-10-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 35860
+      },
+      {
+        "file": "r0412-10-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 130582
+      },
+      {
+        "file": "r0412-10-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 254776
+      }
+    ]
+  },
+  "r0412-11": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#8e7b75",
+    "variants": [
+      {
+        "file": "r0412-11-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 25960
+      },
+      {
+        "file": "r0412-11-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 109458
+      },
+      {
+        "file": "r0412-11-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 229016
+      }
+    ]
+  },
+  "r0415-01": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#877e71",
+    "variants": [
+      {
+        "file": "r0415-01-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 51364
+      },
+      {
+        "file": "r0415-01-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 195868
+      },
+      {
+        "file": "r0415-01-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 382490
+      }
+    ]
+  },
+  "r0415-03": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#433327",
+    "variants": [
+      {
+        "file": "r0415-03-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 26576
+      },
+      {
+        "file": "r0415-03-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 100824
+      },
+      {
+        "file": "r0415-03-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 196868
+      }
+    ]
+  },
+  "r0415-04": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#929596",
+    "variants": [
+      {
+        "file": "r0415-04-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 28764
+      },
+      {
+        "file": "r0415-04-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 97606
+      },
+      {
+        "file": "r0415-04-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 170172
+      }
+    ]
+  },
+  "r0415-05": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#766f73",
+    "variants": [
+      {
+        "file": "r0415-05-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 24496
+      },
+      {
+        "file": "r0415-05-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 100928
+      },
+      {
+        "file": "r0415-05-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 207528
+      }
+    ]
+  },
+  "r0415-09": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#4a3222",
+    "variants": [
+      {
+        "file": "r0415-09-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 34044
+      },
+      {
+        "file": "r0415-09-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 134216
+      },
+      {
+        "file": "r0415-09-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 266790
+      }
+    ]
+  },
+  "r0415-10": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#a0a2a9",
+    "variants": [
+      {
+        "file": "r0415-10-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 29036
+      },
+      {
+        "file": "r0415-10-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 95020
+      },
+      {
+        "file": "r0415-10-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 182794
+      }
+    ]
+  },
+  "r0415-11": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#858594",
+    "variants": [
+      {
+        "file": "r0415-11-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 29274
+      },
+      {
+        "file": "r0415-11-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 98846
+      },
+      {
+        "file": "r0415-11-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 192194
+      }
+    ]
+  },
+  "r0415-12": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#4b3d36",
+    "variants": [
+      {
+        "file": "r0415-12-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 20050
+      },
+      {
+        "file": "r0415-12-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 64566
+      },
+      {
+        "file": "r0415-12-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 124014
+      }
+    ]
+  },
+  "r0415-13": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#a4a1a4",
+    "variants": [
+      {
+        "file": "r0415-13-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 28568
+      },
+      {
+        "file": "r0415-13-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 100988
+      },
+      {
+        "file": "r0415-13-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 198750
+      }
+    ]
+  },
+  "r0415-14": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#8b8489",
+    "variants": [
+      {
+        "file": "r0415-14-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 25046
+      },
+      {
+        "file": "r0415-14-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 90064
+      },
+      {
+        "file": "r0415-14-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 178194
+      }
+    ]
+  },
+  "r0415-17": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#727788",
+    "variants": [
+      {
+        "file": "r0415-17-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 33504
+      },
+      {
+        "file": "r0415-17-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 117780
+      },
+      {
+        "file": "r0415-17-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 226904
+      }
+    ]
+  },
+  "r0415-18": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#46372d",
+    "variants": [
+      {
+        "file": "r0415-18-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 31580
+      },
+      {
+        "file": "r0415-18-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 115856
+      },
+      {
+        "file": "r0415-18-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 224728
+      }
+    ]
+  },
+  "r0475-02b": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#6b748d",
+    "variants": [
+      {
+        "file": "r0475-02b-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 17560
+      },
+      {
+        "file": "r0475-02b-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 65924
+      },
+      {
+        "file": "r0475-02b-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 132872
+      }
+    ]
+  },
+  "r0475-03": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#41393a",
+    "variants": [
+      {
+        "file": "r0475-03-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 13650
+      },
+      {
+        "file": "r0475-03-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 55384
+      },
+      {
+        "file": "r0475-03-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 112496
+      }
+    ]
+  },
+  "r0475-05": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#817f8e",
+    "variants": [
+      {
+        "file": "r0475-05-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 20052
+      },
+      {
+        "file": "r0475-05-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 72424
+      },
+      {
+        "file": "r0475-05-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 144284
+      }
+    ]
+  },
+  "r0475-07": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#a99d91",
+    "variants": [
+      {
+        "file": "r0475-07-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 24816
+      },
+      {
+        "file": "r0475-07-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 89510
+      },
+      {
+        "file": "r0475-07-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 176326
+      }
+    ]
+  },
+  "r0475-08b": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#847b7c",
+    "variants": [
+      {
+        "file": "r0475-08b-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 17642
+      },
+      {
+        "file": "r0475-08b-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 69168
+      },
+      {
+        "file": "r0475-08b-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 142108
+      }
+    ]
+  },
+  "r0475-09": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#6c5444",
+    "variants": [
+      {
+        "file": "r0475-09-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 16160
+      },
+      {
+        "file": "r0475-09-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 59066
+      },
+      {
+        "file": "r0475-09-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 119158
+      }
+    ]
+  },
+  "r0475-10": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#afafb4",
+    "variants": [
+      {
+        "file": "r0475-10-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 22788
+      },
+      {
+        "file": "r0475-10-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 83694
+      },
+      {
+        "file": "r0475-10-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 166262
+      }
+    ]
+  },
+  "r0475-14": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#8a8894",
+    "variants": [
+      {
+        "file": "r0475-14-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 21598
+      },
+      {
+        "file": "r0475-14-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 82934
+      },
+      {
+        "file": "r0475-14-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 170620
+      }
+    ]
+  },
+  "r0475-16": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#adaeb3",
+    "variants": [
+      {
+        "file": "r0475-16-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 25672
+      },
+      {
+        "file": "r0475-16-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 102532
+      },
+      {
+        "file": "r0475-16-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 206798
+      }
+    ]
+  },
+  "r0475-17": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#7c7d8c",
+    "variants": [
+      {
+        "file": "r0475-17-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 17374
+      },
+      {
+        "file": "r0475-17-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 66496
+      },
+      {
+        "file": "r0475-17-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 135496
+      }
+    ]
+  },
+  "r0477-01": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#9fa09c",
+    "variants": [
+      {
+        "file": "r0477-01-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 43854
+      },
+      {
+        "file": "r0477-01-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 156632
+      },
+      {
+        "file": "r0477-01-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 301008
+      }
+    ]
+  },
+  "r0477-02": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#5d5d65",
+    "variants": [
+      {
+        "file": "r0477-02-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 34718
+      },
+      {
+        "file": "r0477-02-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 120512
+      },
+      {
+        "file": "r0477-02-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 229140
+      }
+    ]
+  },
+  "r0477-03": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#47372a",
+    "variants": [
+      {
+        "file": "r0477-03-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 32516
+      },
+      {
+        "file": "r0477-03-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 114834
+      },
+      {
+        "file": "r0477-03-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 219022
+      }
+    ]
+  },
+  "r0477-04": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#9b9791",
+    "variants": [
+      {
+        "file": "r0477-04-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 48826
+      },
+      {
+        "file": "r0477-04-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 172786
+      },
+      {
+        "file": "r0477-04-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 334810
+      }
+    ]
+  },
+  "r0477-06": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#4e3f31",
+    "variants": [
+      {
+        "file": "r0477-06-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 34932
+      },
+      {
+        "file": "r0477-06-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 119390
+      },
+      {
+        "file": "r0477-06-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 225128
+      }
+    ]
+  },
+  "r0477-07": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#929897",
+    "variants": [
+      {
+        "file": "r0477-07-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 45826
+      },
+      {
+        "file": "r0477-07-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 160624
+      },
+      {
+        "file": "r0477-07-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 308814
+      }
+    ]
+  },
+  "r0477-09": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#564a3f",
+    "variants": [
+      {
+        "file": "r0477-09-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 35946
+      },
+      {
+        "file": "r0477-09-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 130658
+      },
+      {
+        "file": "r0477-09-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 258162
+      }
+    ]
+  },
+  "r0477-14": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#7e7776",
+    "variants": [
+      {
+        "file": "r0477-14-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 40430
+      },
+      {
+        "file": "r0477-14-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 142350
+      },
+      {
+        "file": "r0477-14-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 270892
+      }
+    ]
+  },
+  "r0478-01": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#949ba6",
+    "variants": [
+      {
+        "file": "r0478-01-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 30000
+      },
+      {
+        "file": "r0478-01-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 110928
+      },
+      {
+        "file": "r0478-01-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 220584
+      }
+    ]
+  },
+  "r0478-03": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#342e2c",
+    "variants": [
+      {
+        "file": "r0478-03-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 18386
+      },
+      {
+        "file": "r0478-03-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 69678
+      },
+      {
+        "file": "r0478-03-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 140076
+      }
+    ]
+  },
+  "r0478-06": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#483d36",
+    "variants": [
+      {
+        "file": "r0478-06-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 28888
+      },
+      {
+        "file": "r0478-06-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 110420
+      },
+      {
+        "file": "r0478-06-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 223332
+      }
+    ]
+  },
+  "r0478-08": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#656878",
+    "variants": [
+      {
+        "file": "r0478-08-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 38504
+      },
+      {
+        "file": "r0478-08-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 147020
+      },
+      {
+        "file": "r0478-08-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 291536
+      }
+    ]
+  },
+  "r0506-03": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#4f4038",
+    "variants": [
+      {
+        "file": "r0506-03-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 23460
+      },
+      {
+        "file": "r0506-03-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 75156
+      },
+      {
+        "file": "r0506-03-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 140192
+      }
+    ]
+  },
+  "r0506-06": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#3e2d24",
+    "variants": [
+      {
+        "file": "r0506-06-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 23492
+      },
+      {
+        "file": "r0506-06-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 86934
+      },
+      {
+        "file": "r0506-06-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 177098
+      }
+    ]
+  },
+  "r0506-07": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#8d8e8d",
+    "variants": [
+      {
+        "file": "r0506-07-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 48308
+      },
+      {
+        "file": "r0506-07-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 177550
+      },
+      {
+        "file": "r0506-07-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 352138
+      }
+    ]
+  },
+  "r0506-09": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#48382d",
+    "variants": [
+      {
+        "file": "r0506-09-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 35176
+      },
+      {
+        "file": "r0506-09-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 130766
+      },
+      {
+        "file": "r0506-09-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 259356
+      }
+    ]
+  },
+  "r0506-11": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#70686b",
+    "variants": [
+      {
+        "file": "r0506-11-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 63156
+      },
+      {
+        "file": "r0506-11-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 229286
+      },
+      {
+        "file": "r0506-11-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 446688
+      }
+    ]
+  },
+  "r0506-15": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#4d3c35",
+    "variants": [
+      {
+        "file": "r0506-15-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 22996
+      },
+      {
+        "file": "r0506-15-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 81034
+      },
+      {
+        "file": "r0506-15-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 155232
+      }
+    ]
+  },
+  "r0506-16": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#8f94a1",
+    "variants": [
+      {
+        "file": "r0506-16-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 26056
+      },
+      {
+        "file": "r0506-16-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 81838
+      },
+      {
+        "file": "r0506-16-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 153016
+      }
+    ]
+  },
+  "r0506-17": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#7b7d95",
+    "variants": [
+      {
+        "file": "r0506-17-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 23728
+      },
+      {
+        "file": "r0506-17-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 65744
+      },
+      {
+        "file": "r0506-17-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 105192
+      }
+    ]
+  },
+  "r0506-18": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#51413c",
+    "variants": [
+      {
+        "file": "r0506-18-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 21534
+      },
+      {
+        "file": "r0506-18-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 72048
+      },
+      {
+        "file": "r0506-18-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 138214
+      }
+    ]
+  },
+  "r0567-02": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#666776",
+    "variants": [
+      {
+        "file": "r0567-02-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 23954
+      },
+      {
+        "file": "r0567-02-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 89242
+      },
+      {
+        "file": "r0567-02-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 179394
+      }
+    ]
+  },
+  "r0567-03": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#33261e",
+    "variants": [
+      {
+        "file": "r0567-03-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 19968
+      },
+      {
+        "file": "r0567-03-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 78526
+      },
+      {
+        "file": "r0567-03-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 160454
+      }
+    ]
+  },
+  "r0567-04": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#7c7561",
+    "variants": [
+      {
+        "file": "r0567-04-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 60020
+      },
+      {
+        "file": "r0567-04-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 217010
+      },
+      {
+        "file": "r0567-04-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 405022
+      }
+    ]
+  },
+  "r0567-07": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#a0a2a5",
+    "variants": [
+      {
+        "file": "r0567-07-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 32562
+      },
+      {
+        "file": "r0567-07-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 123280
+      },
+      {
+        "file": "r0567-07-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 249186
+      }
+    ]
+  },
+  "r0567-09": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#342720",
+    "variants": [
+      {
+        "file": "r0567-09-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 19390
+      },
+      {
+        "file": "r0567-09-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 74390
+      },
+      {
+        "file": "r0567-09-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 150980
+      }
+    ]
+  },
+  "r0567-10": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#9f9fa1",
+    "variants": [
+      {
+        "file": "r0567-10-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 31534
+      },
+      {
+        "file": "r0567-10-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 122458
+      },
+      {
+        "file": "r0567-10-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 245408
+      }
+    ]
+  },
+  "r0567-11": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#70686e",
+    "variants": [
+      {
+        "file": "r0567-11-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 20548
+      },
+      {
+        "file": "r0567-11-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 80402
+      },
+      {
+        "file": "r0567-11-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 162330
+      }
+    ]
+  },
+  "r0567-12": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#3a2d25",
+    "variants": [
+      {
+        "file": "r0567-12-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 18680
+      },
+      {
+        "file": "r0567-12-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 73400
+      },
+      {
+        "file": "r0567-12-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 151282
+      }
+    ]
+  },
+  "r0567-16": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#8c8079",
+    "variants": [
+      {
+        "file": "r0567-16-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 42776
+      },
+      {
+        "file": "r0567-16-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 172080
+      },
+      {
+        "file": "r0567-16-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 344738
+      }
+    ]
+  },
+  "r0567-17": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#605557",
+    "variants": [
+      {
+        "file": "r0567-17-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 30140
+      },
+      {
+        "file": "r0567-17-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 120764
+      },
+      {
+        "file": "r0567-17-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 240610
+      }
+    ]
+  },
+  "r0567-18": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#433024",
+    "variants": [
+      {
+        "file": "r0567-18-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 27418
+      },
+      {
+        "file": "r0567-18-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 115080
+      },
+      {
+        "file": "r0567-18-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 236584
+      }
+    ]
+  },
+  "r0587-01": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#8d96a0",
+    "variants": [
+      {
+        "file": "r0587-01-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 34958
+      },
+      {
+        "file": "r0587-01-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 123296
+      },
+      {
+        "file": "r0587-01-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 231398
+      }
+    ]
+  },
+  "r0587-02": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#5b6072",
+    "variants": [
+      {
+        "file": "r0587-02-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 29052
+      },
+      {
+        "file": "r0587-02-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 103138
+      },
+      {
+        "file": "r0587-02-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 199982
+      }
+    ]
+  },
+  "r0587-03": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#35281e",
+    "variants": [
+      {
+        "file": "r0587-03-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 22910
+      },
+      {
+        "file": "r0587-03-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 82206
+      },
+      {
+        "file": "r0587-03-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 158662
+      }
+    ]
+  },
+  "r0587-04": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#9da2a1",
+    "variants": [
+      {
+        "file": "r0587-04-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 43466
+      },
+      {
+        "file": "r0587-04-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 156074
+      },
+      {
+        "file": "r0587-04-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 301286
+      }
+    ]
+  },
+  "r0587-05": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#63697c",
+    "variants": [
+      {
+        "file": "r0587-05-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 33798
+      },
+      {
+        "file": "r0587-05-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 126348
+      },
+      {
+        "file": "r0587-05-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 242490
+      }
+    ]
+  },
+  "r0587-06": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#8f8f8f",
+    "variants": [
+      {
+        "file": "r0587-06-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 25712
+      },
+      {
+        "file": "r0587-06-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 76636
+      },
+      {
+        "file": "r0587-06-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 137166
+      }
+    ]
+  },
+  "r0587-07": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#949c9f",
+    "variants": [
+      {
+        "file": "r0587-07-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 43494
+      },
+      {
+        "file": "r0587-07-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 169344
+      },
+      {
+        "file": "r0587-07-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 348966
+      }
+    ]
+  },
+  "r0587-08": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#72747c",
+    "variants": [
+      {
+        "file": "r0587-08-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 36016
+      },
+      {
+        "file": "r0587-08-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 132984
+      },
+      {
+        "file": "r0587-08-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 252712
+      }
+    ]
+  },
+  "r0587-09": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#3f3224",
+    "variants": [
+      {
+        "file": "r0587-09-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 25282
+      },
+      {
+        "file": "r0587-09-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 91272
+      },
+      {
+        "file": "r0587-09-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 177202
+      }
+    ]
+  },
+  "r0587-10": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#a0a4a8",
+    "variants": [
+      {
+        "file": "r0587-10-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 36554
+      },
+      {
+        "file": "r0587-10-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 132058
+      },
+      {
+        "file": "r0587-10-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 252338
+      }
+    ]
+  },
+  "r0587-11": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#777a86",
+    "variants": [
+      {
+        "file": "r0587-11-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 27548
+      },
+      {
+        "file": "r0587-11-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 97538
+      },
+      {
+        "file": "r0587-11-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 185552
+      }
+    ]
+  },
+  "r0587-12": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#3f3024",
+    "variants": [
+      {
+        "file": "r0587-12-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 26550
+      },
+      {
+        "file": "r0587-12-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 96954
+      },
+      {
+        "file": "r0587-12-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 188922
+      }
+    ]
+  },
+  "r0587-13": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#979998",
+    "variants": [
+      {
+        "file": "r0587-13-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 42440
+      },
+      {
+        "file": "r0587-13-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 155730
+      },
+      {
+        "file": "r0587-13-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 305812
+      }
+    ]
+  },
+  "r0587-14": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#746f74",
+    "variants": [
+      {
+        "file": "r0587-14-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 37792
+      },
+      {
+        "file": "r0587-14-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 141004
+      },
+      {
+        "file": "r0587-14-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 276184
+      }
+    ]
+  },
+  "r0587-15": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#49392c",
+    "variants": [
+      {
+        "file": "r0587-15-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 28658
+      },
+      {
+        "file": "r0587-15-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 111164
+      },
+      {
+        "file": "r0587-15-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 221204
+      }
+    ]
+  },
+  "r0587-16": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#999da0",
+    "variants": [
+      {
+        "file": "r0587-16-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 38598
+      },
+      {
+        "file": "r0587-16-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 128122
+      },
+      {
+        "file": "r0587-16-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 240916
+      }
+    ]
+  },
+  "r0587-17": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#72717f",
+    "variants": [
+      {
+        "file": "r0587-17-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 25932
+      },
+      {
+        "file": "r0587-17-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 89316
+      },
+      {
+        "file": "r0587-17-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 168854
+      }
+    ]
+  },
+  "r0587-18": {
+    "aspect": "6250/3519",
+    "maxWidth": 1920,
+    "dominantColor": "#3f352f",
+    "variants": [
+      {
+        "file": "r0587-18-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 20506
+      },
+      {
+        "file": "r0587-18-1280.webp",
+        "width": 1280,
+        "height": 721,
+        "bytes": 74692
+      },
+      {
+        "file": "r0587-18-1920.webp",
+        "width": 1920,
+        "height": 1081,
+        "bytes": 146036
+      }
+    ]
   }
 }
