@@ -75,6 +75,39 @@ function PageHero({ title, image = pageImages.projects }: { title: string; image
     </section>
   );
 }
+/**
+ * Lets the phone's back button (or the browser's) close a window instead of leaving the page.
+ * Each open window pushes one history entry that carries its depth, so with a lightbox on top of
+ * the project window one press of back closes only the lightbox.
+ */
+function useBackToClose(onClose: () => void) {
+  const latest = useRef(onClose);
+  latest.current = onClose;
+  useEffect(() => {
+    let depth = 0;
+    let onPop: (() => void) | null = null;
+    // Deferred so React's development double-run of effects (mount, unmount, mount) pushes only once.
+    const timer = window.setTimeout(() => {
+      const state = (window.history.state ?? {}) as { pjDepth?: number };
+      depth = (state.pjDepth ?? 0) + 1;
+      // The prototype method skips the router's own pushState wrapper, which would re-render the route.
+      History.prototype.pushState.call(window.history, { ...state, pjDepth: depth }, "");
+      onPop = () => {
+        const now = (window.history.state as { pjDepth?: number } | null)?.pjDepth ?? 0;
+        if (now < depth) latest.current();
+      };
+      window.addEventListener("popstate", onPop);
+    }, 0);
+    return () => {
+      window.clearTimeout(timer);
+      if (!onPop) return;
+      window.removeEventListener("popstate", onPop);
+      const now = (window.history.state as { pjDepth?: number } | null)?.pjDepth ?? 0;
+      if (now === depth) window.history.back();
+    };
+  }, []);
+}
+
 function ProjectLightbox({
   items,
   index,
@@ -87,7 +120,8 @@ function ProjectLightbox({
   move: (n: number) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const touchStart = useRef<number | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  useBackToClose(close);
   useEffect(() => {
     const el = dialog.current;
     if (!el) return;
@@ -159,18 +193,26 @@ function ProjectLightbox({
       <div
         className="lightbox-image"
         onTouchStart={(event) => {
-          touchStart.current = event.touches[0]?.clientX ?? null;
+          const touch = event.touches[0];
+          touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
         }}
         onTouchEnd={(event) => {
           const start = touchStart.current;
-          const end = event.changedTouches[0]?.clientX;
-          if (start !== null && end !== undefined && Math.abs(end - start) > 45)
-            (end < start ? forward : backward)();
+          const end = event.changedTouches[0];
           touchStart.current = null;
+          if (!start || !end) return;
+          const dx = end.clientX - start.x;
+          const dy = end.clientY - start.y;
+          // Swipe down closes; a mostly horizontal swipe moves to the next photo.
+          if (dy > 90 && dy > Math.abs(dx) * 1.5) close();
+          else if (Math.abs(dx) > 45) (dx < 0 ? forward : backward)();
         }}
       >
         <Image name={project.image} alt={imageAlt(project.title)} sizes="90vw" />
       </div>
+      <button type="button" className="lightbox-close-bottom" onClick={close}>
+        {ui.close}
+      </button>
       <button className="lightbox-prev" aria-label={ui.previous} onClick={backward}>
         {"\u2039"}
       </button>
@@ -883,6 +925,7 @@ function ProjectDialog({
   openImage: (n: number) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  useBackToClose(close);
   useEffect(() => {
     const el = dialog.current;
     if (!el) return;

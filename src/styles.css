@@ -4780,6 +4780,12 @@ main > section.ab-ac.ab-ac {
   backdrop-filter: blur(6px);
 }
 .pj-dh {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding-bottom: 14px !important;
+  background: rgb(242 248 253 / 92%);
+  backdrop-filter: blur(10px);
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -4880,4 +4886,34 @@ main > section.ab-ac.ab-ac {
 .page-hero h1 {
   padding-block: 0.1em 0.32em;
   margin-block: -0.1em -0.32em;
+}
+
+/* Close button also at the bottom of the photo viewer on phones (thumb reach) */
+.lightbox-close-bottom {
+  display: none;
+}
+@media (max-width: 767px) {
+  .project-dialog {
+    padding-block-end: 84px;
+  }
+  .lightbox-close-bottom {
+    position: fixed;
+    z-index: 10;
+    display: block;
+    inset-inline: 0;
+    margin-inline: auto;
+    width: max-content;
+    inset-block-end: max(16px, env(safe-area-inset-bottom));
+    min-width: 140px;
+    min-height: 48px;
+    padding: 0 28px;
+    border: 1px solid rgb(255 255 255 / 60%);
+    border-radius: 999px;
+    background: rgb(13 16 31 / 80%);
+    color: #fff;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
 }
