@@ -69,7 +69,7 @@ export const imagePlan = {
     works: "r0567-04" as ImageName,
     cta: "r0409-09" as ImageName,
   },
-  projectsHero: "r0266-34" as ImageName,
+  projectsHero: "r0381-05" as ImageName,
   contactHero: "r0266-07" as ImageName,
   /** Cover of each project card (it is the first image of that project's gallery). */
   covers: { r0266: "r0266-08" as ImageName, interior: null as ImageName | null },
@@ -343,6 +343,104 @@ export function formatArea(m2: number, lang: "ar" | "en" = "ar"): string {
   return `${n} ${portfolio.specLabels.areaUnit[lang]}`;
 }
 
+const villaType: Localized = { ar: "فيلا سكنية", en: "Residential villa" };
+/** Type, location and building area come from FARC's project_info.xlsx. */
+const otherProjectData: {
+  id: string;
+  location: Localized;
+  area: number;
+  images: ImageName[];
+}[] = [
+  {
+    id: "r0333",
+    location: { ar: "الخبر", en: "Khobar" },
+    area: 2287,
+    images: ["r0333-05", "r0333-06", "r0333-08", "r0333-11", "r0333-12"],
+  },
+  {
+    id: "r0394",
+    location: { ar: "الظهران", en: "Dhahran" },
+    area: 600,
+    images: ["r0394-01", "r0394-03", "r0394-05", "r0394-06", "r0394-07", "r0394-10", "r0394-11"],
+  },
+  {
+    id: "r0412",
+    location: { ar: "الظهران", en: "Dhahran" },
+    area: 960,
+    images: ["r0412-01", "r0412-02", "r0412-04", "r0412-06", "r0412-08", "r0412-10", "r0412-11"],
+  },
+  {
+    id: "r0415",
+    location: { ar: "القطيف", en: "Qatif" },
+    area: 930,
+    images: [
+      "r0415-01",
+      "r0415-03",
+      "r0415-04",
+      "r0415-09",
+      "r0415-10",
+      "r0415-11",
+      "r0415-13",
+      "r0415-14",
+      "r0415-17",
+    ],
+  },
+  {
+    id: "r0475",
+    location: { ar: "الظهران", en: "Dhahran" },
+    area: 830,
+    images: [
+      "r0475-03",
+      "r0475-05",
+      "r0475-07",
+      "r0475-09",
+      "r0475-10",
+      "r0475-14",
+      "r0475-16",
+      "r0475-17",
+    ],
+  },
+  {
+    id: "r0567",
+    location: { ar: "صفوى", en: "Safwa" },
+    area: 1830,
+    images: [
+      "r0567-02",
+      "r0567-03",
+      "r0567-04",
+      "r0567-07",
+      "r0567-09",
+      "r0567-11",
+      "r0567-12",
+      "r0567-16",
+      "r0567-17",
+    ],
+  },
+  {
+    id: "r0587",
+    location: { ar: "الظهران", en: "Dhahran" },
+    area: 880,
+    images: [
+      "r0587-01",
+      "r0587-03",
+      "r0587-05",
+      "r0587-07",
+      "r0587-09",
+      "r0587-11",
+      "r0587-13",
+      "r0587-15",
+      "r0587-17",
+    ],
+  },
+];
+/** Images already placed elsewhere on the site (about, services...) are dropped from these galleries. */
+const otherProjects = otherProjectData.map((project) => ({
+  ...project,
+  images: project.images.filter((name) => !plannedImages.includes(name)),
+}));
+/** Gallery images of the projects after the first one; none of them is used anywhere else. */
+export const extraProjectImages: ImageName[] = otherProjects.flatMap((project) => project.images);
+
 /** First project = FARC's largest project, the one they lead with. */
 export const projects: Project[] = (
   [
@@ -359,6 +457,21 @@ export const projects: Project[] = (
       scope: null,
       stage: null,
     },
+    ...otherProjects.map(({ id, location, area, images }): Project => ({
+      id,
+      image: images[0]!,
+      gallery: images,
+      title: {
+        ar: `${villaType.ar} – ${location.ar}`,
+        en: `${villaType.en} – ${location.en}`,
+      },
+      type: villaType,
+      status: null,
+      location,
+      buildingAreaM2: area,
+      scope: null,
+      stage: null,
+    })),
     {
       id: "interior",
       image: imagePlan.covers.interior as ImageName,

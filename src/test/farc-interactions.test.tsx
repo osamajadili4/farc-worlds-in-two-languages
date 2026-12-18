@@ -121,18 +121,30 @@ describe("Arabic-first site interactions", () => {
       ).toBe(true),
     );
   });
-  it("opens and closes a project lightbox", async () => {
+  it("opens a project window with every image and a lightbox on top of it", async () => {
     await renderAt("/projects");
-    fireEvent.click(document.querySelector(".gallery-cover button")!);
-    const dialog = await screen.findByRole("dialog");
-    expect(dialog).toBeInTheDocument();
+    fireEvent.click(document.querySelector(".pj-card")!);
+    const win = await waitFor(() => {
+      const el = document.querySelector<HTMLElement>(".pj-dialog");
+      expect(el).not.toBeNull();
+      return el!;
+    });
+    expect(win.querySelectorAll(".pj-mg button").length).toBeGreaterThan(3);
+    fireEvent.click(win.querySelector(".pj-mg button")!);
+    const dialog = await waitFor(() => {
+      const el = document.querySelector<HTMLElement>(".project-dialog");
+      expect(el).not.toBeNull();
+      return el!;
+    });
     const initialImage = dialog.querySelector("img")?.getAttribute("src");
     fireEvent.keyDown(window, { key: "ArrowRight" });
     await waitFor(() =>
       expect(dialog.querySelector("img")?.getAttribute("src")).not.toBe(initialImage),
     );
     fireEvent.click(document.querySelector(".project-dialog .dialog-close")!);
-    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    await waitFor(() => expect(document.querySelector(".project-dialog")).toBeNull());
+    fireEvent.click(document.querySelector(".pj-x")!);
+    await waitFor(() => expect(document.querySelector(".pj-dialog")).toBeNull());
   });
   it("keeps a switch-off path that disables all motion", () => {
     expect(typeof MOTION_ENABLED).toBe("boolean");
@@ -243,18 +255,28 @@ describe("launch fixes", () => {
     expect(document.querySelector(".cookie-notice")).toBeNull();
   });
   it("publishes every high-resolution render except the one with a drawn-in info card", async () => {
-    const { plannedImages, projectGalleryImages, interiorGalleryImages } =
+    const { plannedImages, projectGalleryImages, interiorGalleryImages, extraProjectImages } =
       await import("@/lib/farc/site-content");
-    const all = [...plannedImages, ...projectGalleryImages, ...interiorGalleryImages];
+    const all = [
+      ...plannedImages,
+      ...projectGalleryImages,
+      ...interiorGalleryImages,
+      ...extraProjectImages,
+    ];
     expect(all).not.toContain("r0266-01");
     expect(all.filter((n) => n.startsWith("r0266-")).length).toBe(33);
     // The lower-resolution interior photos are kept off the site.
     expect(all.filter((n) => n.startsWith("interior-"))).toEqual([]);
   });
   it("assigns every image to exactly one place on the whole site", async () => {
-    const { plannedImages, projectGalleryImages, interiorGalleryImages } =
+    const { plannedImages, projectGalleryImages, interiorGalleryImages, extraProjectImages } =
       await import("@/lib/farc/site-content");
-    const all = [...plannedImages, ...projectGalleryImages, ...interiorGalleryImages];
+    const all = [
+      ...plannedImages,
+      ...projectGalleryImages,
+      ...interiorGalleryImages,
+      ...extraProjectImages,
+    ];
     expect(all.filter((n, i) => all.indexOf(n) !== i)).toEqual([]);
   });
   it("renders no image twice on any page", async () => {
@@ -279,22 +301,19 @@ describe("launch fixes", () => {
     expect(document.querySelector(".featured-project-title")).toBeNull();
     expect(document.querySelector(".home-slideshow")).toBeNull();
   });
-  it("shows the commercial project with its details before the gallery", async () => {
+  it("lists every project as a card with a number, type and filter counts", async () => {
     await renderAt("/projects");
-    expect(document.querySelectorAll('[role="tab"]').length).toBe(1);
-    expect(document.querySelector<HTMLElement>(".project-tabs")!.hidden).toBe(true);
-    const panel = document.querySelector(".project-panel")!;
-    expect(
-      panel
-        .querySelector(".project-detail")!
-        .compareDocumentPosition(panel.querySelector(".gallery-section")!) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    const kinds = [...panel.querySelectorAll(".gallery-section > *")].map((el) =>
-      el.classList.contains("slideshow") ? "slideshow" : [...el.classList].join(" "),
+    const cards = [...document.querySelectorAll(".pj-card")];
+    expect(cards.length).toBe(projects.length);
+    expect(cards[0]!.querySelector(".pj-tp")!.textContent).toContain("\u0660\u0661");
+    expect(cards[0]!.querySelector(".pj-tp")!.textContent).toContain(":");
+    expect(cards[0]!.textContent).not.toMatch(/\u0635\u0648\u0631/);
+    const chips = [...document.querySelectorAll(".pj-bar button")];
+    expect(chips[0]!.textContent).toContain(":");
+    fireEvent.click(chips[2]!);
+    await waitFor(() =>
+      expect(document.querySelectorAll(".pj-card").length).toBeLessThan(cards.length),
     );
-    expect(new Set(kinds).size).toBe(kinds.length);
-    expect(kinds).toContain("slideshow");
   });
   it("shows interior design as a service with its own plan drawing", async () => {
     await renderAt("/services");

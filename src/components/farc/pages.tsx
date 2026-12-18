@@ -3,7 +3,6 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { ResponsiveImage, getImageSources } from "./responsive-image";
 import { ContactCTA } from "./shell";
 import { ContactLines } from "./contact-lines";
-import { Slideshow } from "./slideshow";
 import { OfficeMap, mapLinks } from "./office-map";
 import {
   flags,
@@ -874,144 +873,187 @@ export function ServicesPage() {
   );
 }
 
-type GalleryLayout = "slideshow" | "rail" | "mosaic" | "duo";
-/** Every group of the portfolio is presented differently: [layout, number of images]. */
-const galleryPlans: Record<string, [GalleryLayout, number][]> = {
-  r0266: [
-    ["slideshow", 4],
-    ["rail", 5],
-    ["mosaic", 4],
-  ],
-  interior: [["duo", 2]],
-};
-
-export function ProjectsPage() {
-  const [active, setActive] = useState<number | null>(null);
-  const [tab, setTab] = useState(0);
-  const shown = projects;
-  const gallery = shown.flatMap((project) =>
-    project.gallery.map((image) => ({ ...project, image })),
-  );
-  const projectStarts = shown.map((project) => gallery.findIndex((item) => item.id === project.id));
-  const project = shown[tab] ?? shown[0]!;
-  const start = projectStarts[tab] ?? 0;
-  const rest = project.gallery.slice(1);
-  const blocks: { layout: GalleryLayout; items: ImageName[]; offset: number }[] = [];
-  let cursor = 0;
-  (galleryPlans[project.id] ?? [["mosaic", rest.length]]).forEach(([layout, size], n, all) => {
-    const take = n === all.length - 1 ? rest.length - cursor : size;
-    if (take > 0) blocks.push({ layout, items: rest.slice(cursor, cursor + take), offset: cursor });
-    cursor += take;
-  });
-  const specs = [
-    project.location && [portfolio.specLabels.location, imageAlt(project.location)],
-    project.buildingAreaM2 != null && [
-      portfolio.specLabels.area,
-      formatArea(project.buildingAreaM2),
-    ],
-    project.scope && [portfolio.specLabels.scope, imageAlt(project.scope)],
-    project.stage && [portfolio.specLabels.stage, imageAlt(project.stage)],
-  ].filter(Boolean) as [{ ar: string; en: string }, string][];
+function ProjectDialog({
+  project,
+  close,
+  openImage,
+}: {
+  project: Project;
+  close: () => void;
+  openImage: (n: number) => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const el = dialog.current;
+    if (!el) return;
+    const previousFocus = document.activeElement;
+    if (!el.open) el.showModal();
+    const old = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = old;
+      if (previousFocus instanceof HTMLElement) previousFocus.focus();
+    };
+  }, []);
+  const title = imageAlt(project.title);
   return (
-    <>
-      <PageHero title={imageAlt(portfolio.title)} image={pageImages.projects} />
-      <section className="content-section projects-intro">
-        {portfolio.intro.map((paragraph, i) => (
-          <p key={i}>{imageAlt(paragraph)}</p>
-        ))}
-      </section>
-      <div className="project-tabs" role="tablist" hidden={shown.length < 2}>
-        {shown.map((item, index) => (
+    <dialog
+      ref={dialog}
+      className="pj-dialog"
+      aria-label={title}
+      onClose={close}
+      onCancel={close}
+      onClick={(event) => {
+        if (event.target === dialog.current) close();
+      }}
+    >
+      <header className="pj-dh">
+        <div>
+          <h2>{title}</h2>
+          <div className="pj-specs">
+            {project.location && (
+              <span>
+                {imageAlt(portfolio.specLabels.location)}: {imageAlt(project.location)}
+              </span>
+            )}
+            {project.buildingAreaM2 != null && (
+              <span>
+                {imageAlt(portfolio.specLabels.area)}: {formatArea(project.buildingAreaM2)}
+              </span>
+            )}
+          </div>
+        </div>
+        <button type="button" className="pj-x" aria-label={ui.close} onClick={close}>
+          {"\u00d7"}
+        </button>
+      </header>
+      <div className="pj-mg">
+        {project.gallery.map((image, position) => (
           <button
             type="button"
-            role="tab"
-            id={`tab-${item.id}`}
-            aria-selected={tab === index}
-            aria-controls="project-panel"
-            key={item.id}
-            className={tab === index ? "is-active" : ""}
-            onClick={() => setTab(index)}
+            key={image}
+            aria-label={`${title} ${formatNumber(position + 1)}`}
+            onClick={() => openImage(position)}
           >
-            {item.type ? imageAlt(item.type) : imageAlt(item.title)}
+            <Image
+              name={image}
+              alt={title}
+              sizes={
+                position === 0 ? "(min-width: 1024px) 60vw, 94vw" : "(min-width: 1024px) 30vw, 47vw"
+              }
+            />
           </button>
         ))}
       </div>
-      <section
-        className="project-panel"
-        id="project-panel"
-        role="tabpanel"
-        aria-labelledby={`tab-${project.id}`}
-        key={project.id}
-      >
-        <header className="project-detail">
-          <h2>{imageAlt(project.title)}</h2>
-          {project.status && (
-            <span className="status-chip">{imageAlt(portfolio.statusLabels[project.status])}</span>
-          )}
-          {specs.length > 0 && (
-            <dl>
-              {specs.map(([label, value]) => (
-                <div key={label.ar}>
-                  <dt>{imageAlt(label)}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-        </header>
-        <div className="gallery-section">
-          <div className="gallery-block gallery-cover">
-            <button
-              type="button"
-              data-cursor={"\u0639\u0631\u0636"}
-              aria-label={imageAlt(project.title)}
-              onClick={() => setActive(start)}
-            >
-              <Image name={project.gallery[0]!} alt={imageAlt(project.title)} sizes="100vw" />
-            </button>
-          </div>
-          {blocks.map((block) => {
-            const open = (position: number) => setActive(start + 1 + block.offset + position);
-            if (block.layout === "slideshow")
-              return (
-                <Slideshow
-                  key={block.layout}
-                  className="gallery-slideshow"
-                  effect="slide"
-                  images={block.items}
-                  alt={imageAlt(project.title)}
-                  sizes="(min-width: 1024px) 1100px, 100vw"
-                  interval={3400}
-                  onOpen={open}
-                  labels={{ previous: ui.previous, next: ui.next }}
-                />
-              );
-            return (
-              <div className={`gallery-block gallery-${block.layout}`} key={block.layout}>
-                {block.items.map((image, position) => (
-                  <button
-                    type="button"
-                    key={image}
-                    data-cursor={"\u0639\u0631\u0636"}
-                    aria-label={`${imageAlt(project.title)} ${formatNumber(block.offset + position + 2)}`}
-                    onClick={() => open(position)}
-                  >
-                    <Image
-                      name={image}
-                      alt={imageAlt(project.title)}
-                      sizes={
-                        block.layout === "rail"
-                          ? "(min-width: 1024px) 40vw, 82vw"
-                          : "(min-width: 1024px) 33vw, 50vw"
-                      }
-                    />
-                  </button>
-                ))}
-              </div>
-            );
-          })}
+    </dialog>
+  );
+}
+
+export function ProjectsPage() {
+  const [filter, setFilter] = useState("all");
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [active, setActive] = useState<number | null>(null);
+  const typeName = (project: Project) => (project.type ? imageAlt(project.type) : "");
+  const types = [...new Set(projects.map(typeName).filter(Boolean))];
+  const shown = projects.filter((project) => filter === "all" || typeName(project) === filter);
+  const current = projects.find((project) => project.id === openId) ?? null;
+  const items = current ? current.gallery.map((image) => ({ ...current, image })) : [];
+  return (
+    <>
+      <section className="page-hero ab-hero">
+        <Image name={pageImages.projects} alt="" sizes="100vw" priority />
+        <div className="page-hero-copy">
+          <h1>{imageAlt(portfolio.title)}</h1>
         </div>
       </section>
+      <div className="pj-page">
+        <div className="pj-bg" aria-hidden="true">
+          <div className="pj-bgf">
+            <div className="pj-gd" />
+            <i className="pj-o1" />
+            <i className="pj-o2" />
+            <i className="pj-o3" />
+          </div>
+        </div>
+        <section className="content-section projects-intro">
+          {portfolio.intro.map((paragraph, i) => (
+            <p key={i}>{imageAlt(paragraph)}</p>
+          ))}
+        </section>
+        <div className="pj-bar" role="group" aria-label={imageAlt(portfolio.title)}>
+          {[
+            { key: "all", label: "\u0627\u0644\u0643\u0644", count: projects.length },
+            ...types.map((type) => ({
+              key: type,
+              label: type,
+              count: projects.filter((project) => typeName(project) === type).length,
+            })),
+          ].map((chip) => (
+            <button
+              type="button"
+              key={chip.key}
+              aria-pressed={filter === chip.key}
+              className={filter === chip.key ? "is-active" : ""}
+              onClick={() => setFilter(chip.key)}
+            >
+              {chip.label}
+              <u>:</u>
+              <small>{formatNumber(chip.count)}</small>
+            </button>
+          ))}
+        </div>
+        <section className="pj-grid">
+          {shown.map((project, index) => {
+            const [front, second, third] = project.gallery;
+            const title = imageAlt(project.title);
+            return (
+              <button
+                type="button"
+                key={project.id}
+                className="pj-card"
+                style={{ animationDelay: `${index * 80}ms` }}
+                aria-label={title}
+                data-cursor={"\u0639\u0631\u0636"}
+                onClick={() => setOpenId(project.id)}
+              >
+                <div className="pj-tp">
+                  <span>{typeName(project)}</span>
+                  <u>:</u>
+                  <b>{formatNumber(projects.indexOf(project) + 1, 2)}</b>
+                  <i />
+                </div>
+                <div className="pj-stk">
+                  {third && (
+                    <div className="pj-ly pj-l3">
+                      <div className="pj-in">
+                        <Image name={third} alt="" sizes="(min-width: 1024px) 30vw, 80vw" />
+                      </div>
+                    </div>
+                  )}
+                  {second && (
+                    <div className="pj-ly pj-l2">
+                      <div className="pj-in">
+                        <Image name={second} alt="" sizes="(min-width: 1024px) 30vw, 80vw" />
+                      </div>
+                    </div>
+                  )}
+                  <div className="pj-ly pj-l1">
+                    <div className="pj-in">
+                      <Image name={front!} alt={title} sizes="(min-width: 1024px) 30vw, 80vw" />
+                    </div>
+                    <div className="pj-cp">
+                      <b>{project.location ? imageAlt(project.location) : title}</b>
+                      {project.buildingAreaM2 != null && (
+                        <span>{formatArea(project.buildingAreaM2)}</span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </section>
+      </div>
       {(planning.image || planning.intro) && (
         <section className="content-section planning-section">
           <h2>{imageAlt(planning.title)}</h2>
@@ -1020,9 +1062,19 @@ export function ProjectsPage() {
         </section>
       )}
       <ContactCTA placement="projects_cta" />
-      {active !== null && (
+      {current && (
+        <ProjectDialog
+          project={current}
+          close={() => {
+            setActive(null);
+            setOpenId(null);
+          }}
+          openImage={setActive}
+        />
+      )}
+      {current && active !== null && (
         <ProjectLightbox
-          items={gallery}
+          items={items}
           index={active}
           close={() => setActive(null)}
           move={setActive}

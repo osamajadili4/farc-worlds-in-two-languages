@@ -41,7 +41,14 @@ describe("FARC content integrity", () => {
     expect(projects[0]?.buildingAreaM2).toBe(21300);
     expect(projects[0]?.scope).toBeNull();
     expect(projects[0]?.stage).toBeNull();
-    // Only the project with enough good photos is published.
-    expect(projects).toHaveLength(1);
+    // The eight projects of FARC's project_info.xlsx; the interior photos stay off the site.
+    expect(projects).toHaveLength(8);
+    projects.forEach((project) => {
+      expect(project.scope).toBeNull();
+      expect(project.stage).toBeNull();
+    });
+    expect(projects.slice(1).map((project) => project.buildingAreaM2)).toEqual([
+      2287, 600, 960, 930, 830, 1830, 880,
+    ]);
   });
 });
