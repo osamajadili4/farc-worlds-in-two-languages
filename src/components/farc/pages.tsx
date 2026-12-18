@@ -1061,7 +1061,7 @@ export function ProjectsPage() {
           {planning.image && <Image name={planning.image} alt={imageAlt(planning.title)} />}
         </section>
       )}
-      <ContactCTA placement="projects_cta" />
+      <ContactCTA placement="projects_cta" image={imagePlan.projectsCta} />
       {current && (
         <ProjectDialog
           project={current}
