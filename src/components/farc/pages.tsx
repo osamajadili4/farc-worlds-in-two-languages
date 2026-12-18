@@ -50,6 +50,7 @@ const imageAlt = (value: { ar: string; en: string }) =>
     ? value.en
     : value.ar;
 const ctLabels = {
+  address: "\u0627\u0644\u0639\u0646\u0648\u0627\u0646",
   phone: "\u0627\u0644\u0647\u0627\u062a\u0641",
   email:
     "\u0627\u0644\u0628\u0631\u064a\u062f \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a",
@@ -1159,17 +1160,72 @@ export function ContactPage() {
   const address = imageAlt(contact.address);
   return (
     <>
-      <section className="ct-hero">
-        <ResponsiveImage
-          name={pageImages.contact}
-          alt=""
-          sizes="100vw"
-          priority
-          className="ct-bg"
-        />
-        <div className="ct-hero-in">
+      <section className="ct-a">
+        <div className="ct-photo">
+          <ResponsiveImage
+            name={pageImages.contact}
+            alt=""
+            sizes="(max-width: 860px) 100vw, 62vw"
+            priority
+          />
+        </div>
+        <div className="ct-card">
           <h1>{imageAlt(finalCta.title)}</h1>
           <p>{imageAlt(finalCta.text)}</p>
+          <ul>
+            <li>
+              <a href={mapLinks().open} target="_blank" rel="noreferrer">
+                <span className="cl-badge">
+                  <Icon>
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </Icon>
+                </span>
+                <span>
+                  <small>{ctLabels.address}</small>
+                  {address}
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href={`tel:${contact.phoneTel}`}>
+                <span className="cl-badge">
+                  <Icon>
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </Icon>
+                </span>
+                <span>
+                  <small>{ctLabels.phone}</small>
+                  <bdi dir="ltr">{contact.phoneDisplay}</bdi>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${contact.email}`} onClick={() => trackEmailClick("contact_page")}>
+                <span className="cl-badge">
+                  <Icon>
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </Icon>
+                </span>
+                <span>
+                  <small>{ctLabels.email}</small>
+                  <bdi dir="ltr">{contact.email}</bdi>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href={contact.instagramUrl} target="_blank" rel="noreferrer">
+                <span className="cl-badge">
+                  <InstagramIcon />
+                </span>
+                <span>
+                  <small>{ui.instagram}</small>
+                  <bdi dir="ltr">@{contact.instagramHandle}</bdi>
+                </span>
+              </a>
+            </li>
+          </ul>
           <a
             className="ct-wa"
             href={whatsappUrl()}
@@ -1183,58 +1239,9 @@ export function ContactPage() {
         </div>
       </section>
       <section className="ct-body">
-        <ul className="ct-strip">
-          <li>
-            <a href={`tel:${contact.phoneTel}`}>
-              <span className="cl-badge">
-                <Icon>
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </Icon>
-              </span>
-              <span>
-                <small>{ctLabels.phone}</small>
-                <bdi dir="ltr">{contact.phoneDisplay}</bdi>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href={`mailto:${contact.email}`} onClick={() => trackEmailClick("contact_page")}>
-              <span className="cl-badge">
-                <Icon>
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </Icon>
-              </span>
-              <span>
-                <small>{ctLabels.email}</small>
-                <bdi dir="ltr">{contact.email}</bdi>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href={contact.instagramUrl} target="_blank" rel="noreferrer">
-              <span className="cl-badge">
-                <InstagramIcon />
-              </span>
-              <span>
-                <small>{ui.instagram}</small>
-                <bdi dir="ltr">@{contact.instagramHandle}</bdi>
-              </span>
-            </a>
-          </li>
-        </ul>
         <div className="ct-map">
           <OfficeMap address={address} />
         </div>
-        <a className="ct-addr" href={mapLinks().open} target="_blank" rel="noreferrer">
-          <span className="cl-badge">
-            <Icon>
-              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-              <circle cx="12" cy="10" r="3" />
-            </Icon>
-          </span>
-          <span>{address}</span>
-        </a>
         {contact.hours && <p className="ct-hours">{imageAlt(contact.hours)}</p>}
       </section>
     </>

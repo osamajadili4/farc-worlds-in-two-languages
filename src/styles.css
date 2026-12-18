@@ -5057,56 +5057,105 @@ html[dir="rtl"] .project-dialog .lightbox-next svg {
   }
 }
 
-/* Contact page */
-.ct-hero {
+/* Contact page: photo with a blue-to-navy information card on top of it */
+.ct-a {
   position: relative;
-  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: min(760px, 100dvh);
+  padding: clamp(100px, 10vw, 130px) clamp(16px, 4vw, 56px) clamp(40px, 5vw, 64px);
+  background: linear-gradient(120deg, var(--paper), #cfdff0);
+}
+.ct-photo {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 62%;
   overflow: hidden;
-  padding: clamp(110px, 14vw, 170px) 24px clamp(120px, 12vw, 150px);
-  color: #fff;
-  text-align: center;
   background: var(--deep-navy);
 }
-.ct-hero .ct-bg,
-.ct-hero picture {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
+.ct-photo .responsive-image {
+  display: block;
   width: 100%;
   height: 100%;
+  aspect-ratio: auto !important;
 }
-.ct-hero img {
+.ct-photo img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.ct-hero::after {
+.ct-card {
+  position: relative;
+  z-index: 2;
+  width: min(450px, 100%);
+  justify-self: end;
+  padding: 32px;
+  overflow: hidden;
+  border-radius: 22px;
+  color: #fff;
+  background: linear-gradient(155deg, #05539f 0%, #1b1d51 62%, #10134a 100%);
+  box-shadow: 0 24px 60px rgb(16 19 74 / 35%);
+}
+.ct-card::before {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(rgb(16 19 74 / 72%), rgb(16 19 74 / 82%));
+  inset-inline-end: -90px;
+  top: -90px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(140 196 238 / 35%), transparent 70%);
+  pointer-events: none;
 }
-.ct-hero-in {
-  max-width: 720px;
-  margin-inline: auto;
+.ct-card > * {
+  position: relative;
 }
-.ct-hero h1 {
-  margin: 0 0 12px;
-  font-size: clamp(2rem, 5vw, 3.2rem);
+.ct-card h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
 }
-.ct-hero p {
-  margin: 0 auto 26px;
-  max-width: 56ch;
+.ct-card > p {
+  margin: 0 0 16px;
   line-height: 1.9;
-  color: var(--ice);
+  color: #cfdcee;
+}
+.ct-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ct-card li + li {
+  border-top: 1px solid rgb(255 255 255 / 16%);
+}
+.ct-card li a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 14px;
+  line-height: 1.7;
+}
+.ct-card small {
+  display: block;
+  font-size: 0.8125rem;
+  color: #a9c1e0;
+}
+.ct-card .cl-badge {
+  background: rgb(255 255 255 / 12%);
+  color: var(--sky);
+}
+.ct-card li a:hover .cl-badge {
+  background: #fff;
+  color: var(--royal);
 }
 .ct-wa {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   min-height: 52px;
-  padding: 0 28px;
+  margin-top: 18px;
   border-radius: 12px;
   background: #fff;
   color: var(--deep-navy);
@@ -5119,60 +5168,32 @@ html[dir="rtl"] .project-dialog .lightbox-next svg {
 .ct-body {
   max-width: 1180px;
   margin-inline: auto;
-  padding: 0 24px clamp(48px, 7vw, 90px);
-}
-.ct-strip {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: -72px 0 28px;
-  padding: 0;
-  list-style: none;
-  background: #fff;
-  border-radius: 18px;
-  box-shadow: 0 20px 50px rgb(16 19 74 / 18%);
-}
-.ct-strip li + li {
-  border-inline-start: 1px solid var(--ice);
-}
-.ct-strip a {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 24px;
-  color: var(--navy);
-}
-.ct-strip small {
-  display: block;
-  font-size: 0.8125rem;
-  color: #5b6290;
-}
-.ct-strip a:hover .cl-badge {
-  background: var(--royal);
-  color: #fff;
+  padding: clamp(28px, 4vw, 48px) 24px clamp(48px, 7vw, 90px);
 }
 .ct-map .office-map {
   min-height: 360px;
-  border-radius: 18px;
+  border-radius: 22px;
 }
-.ct-addr {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 22px;
-  color: var(--navy);
-  line-height: 1.8;
-}
-@media (max-width: 760px) {
+@media (max-width: 860px) {
+  .ct-a {
+    min-height: 0;
+    padding: 0 14px 24px;
+  }
+  .ct-photo {
+    position: relative;
+    inset: auto;
+    width: calc(100% + 28px);
+    height: 300px;
+    margin: 0 -14px;
+    padding-top: 0;
+  }
+  .ct-card {
+    justify-self: stretch;
+    width: auto;
+    margin-top: -56px;
+    padding: 24px 20px;
+  }
   .ct-body {
     padding-inline: 14px;
-  }
-  .ct-strip {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .ct-strip li + li {
-    border-inline-start: 0;
-    border-top: 1px solid var(--ice);
   }
 }
