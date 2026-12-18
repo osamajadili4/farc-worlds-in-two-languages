@@ -1911,14 +1911,37 @@ summary {
   z-index: 10;
   inset-block-start: max(12px, env(safe-area-inset-top));
   inset-inline-end: max(12px, env(safe-area-inset-right));
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 1px solid rgb(255 255 255 / 60%);
-  background: rgb(13 16 31 / 80%);
-  color: #fff;
-  font-size: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 35%);
+  color: var(--deep-navy);
+  font-size: 0.9375rem;
+  font-weight: 600;
   line-height: 1;
+  cursor: pointer;
+}
+.project-dialog .dialog-close svg,
+.pj-x svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  transition: rotate 0.3s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .project-dialog .dialog-close:hover svg,
+  .pj-x:hover svg {
+    rotate: 90deg;
+  }
 }
 .project-dialog .lightbox-image {
   height: min(calc(100dvh - 200px), 800px);
@@ -1930,13 +1953,60 @@ summary {
 .project-dialog .lightbox-info {
   margin-block: 14px 0;
 }
+.project-dialog .lightbox-image {
+  position: relative;
+}
+/* Arrows are full-height strips along the photo's sides that fade into the picture */
 .project-dialog .lightbox-prev,
 .project-dialog .lightbox-next {
-  z-index: 10;
-  border-radius: 50%;
-  border-color: rgb(255 255 255 / 60%);
-  background: rgb(13 16 31 / 80%);
-  transform: translateY(-50%);
+  position: absolute;
+  inset-block: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: clamp(56px, 12%, 96px);
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  transform: none;
+  transition: filter 0.25s;
+}
+.project-dialog .lightbox-prev {
+  inset-inline: 0 auto;
+}
+.project-dialog .lightbox-next {
+  inset-inline: auto 0;
+}
+html[dir="rtl"] .project-dialog .lightbox-prev {
+  background: linear-gradient(270deg, rgb(13 16 31 / 65%), transparent);
+}
+html[dir="rtl"] .project-dialog .lightbox-next {
+  background: linear-gradient(90deg, rgb(13 16 31 / 65%), transparent);
+}
+html[dir="ltr"] .project-dialog .lightbox-prev {
+  background: linear-gradient(90deg, rgb(13 16 31 / 65%), transparent);
+}
+html[dir="ltr"] .project-dialog .lightbox-next {
+  background: linear-gradient(270deg, rgb(13 16 31 / 65%), transparent);
+}
+.project-dialog .lightbox-prev:hover,
+.project-dialog .lightbox-next:hover {
+  filter: brightness(1.5);
+}
+.project-dialog .lightbox-prev svg,
+.project-dialog .lightbox-next svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 50%));
 }
 @media (max-height: 560px) {
   .project-dialog .lightbox-image {
@@ -1961,14 +2031,6 @@ summary {
   .project-dialog .lightbox-info p,
   .project-dialog .lightbox-info .spec-row {
     display: none;
-  }
-}
-@media (max-width: 767px) {
-  .project-dialog .lightbox-prev,
-  .project-dialog .lightbox-next {
-    inset-block-start: 40%;
-    width: 44px;
-    height: 44px;
   }
 }
 
@@ -4812,14 +4874,19 @@ main > section.ab-ac.ab-ac {
 }
 .pj-x {
   flex: none;
-  width: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   height: 44px;
+  padding: 0 18px;
   border: 1px solid #c4d9ee;
-  border-radius: 50%;
+  border-radius: 999px;
   background: #fff;
+  box-shadow: 0 6px 16px rgb(5 83 159 / 14%);
   color: var(--deep-navy);
-  font-size: 26px;
-  line-height: 1;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
   cursor: pointer;
 }
 .pj-mg {
@@ -4916,4 +4983,10 @@ main > section.ab-ac.ab-ac {
     font-weight: 600;
     cursor: pointer;
   }
+}
+
+/* Previous sits at the start of the row, next after it: the arrows point the way each one moves */
+html[dir="rtl"] .project-dialog .lightbox-prev svg,
+html[dir="rtl"] .project-dialog .lightbox-next svg {
+  transform: scaleX(-1);
 }

@@ -75,35 +75,64 @@ function PageHero({ title, image = pageImages.projects }: { title: string; image
     </section>
   );
 }
+const CloseIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M6 6l12 12M18 6L6 18" />
+  </svg>
+);
+const ChevronIcon = ({ dir }: { dir: "left" | "right" }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d={dir === "left" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />
+  </svg>
+);
+
 /**
  * Lets the phone's back button (or the browser's) close a window instead of leaving the page.
  * Each open window pushes one history entry that carries its depth, so with a lightbox on top of
  * the project window one press of back closes only the lightbox.
+ * These entries are ours alone: a capturing listener keeps the router from seeing them, otherwise
+ * it treats every push or pop as a page change and replays the page transition.
  */
+type HistoryLayer = { depth: number; close: () => void };
+const historyLayers = new Set<HistoryLayer>();
+let historyDepth = 0;
+const depthOf = () => (window.history.state as { pjDepth?: number } | null)?.pjDepth ?? 0;
+function guardPop(event: PopStateEvent) {
+  const now = depthOf();
+  const touchesOurs = historyDepth > 0 || now > 0;
+  historyDepth = now;
+  if (touchesOurs) event.stopImmediatePropagation();
+  [...historyLayers].filter((layer) => now < layer.depth).forEach((layer) => layer.close());
+}
 function useBackToClose(onClose: () => void) {
   const latest = useRef(onClose);
   latest.current = onClose;
   useEffect(() => {
-    let depth = 0;
-    let onPop: (() => void) | null = null;
+    const layer: HistoryLayer = { depth: 0, close: () => latest.current() };
+    let active = false;
     // Deferred so React's development double-run of effects (mount, unmount, mount) pushes only once.
     const timer = window.setTimeout(() => {
       const state = (window.history.state ?? {}) as { pjDepth?: number };
-      depth = (state.pjDepth ?? 0) + 1;
+      layer.depth = (state.pjDepth ?? 0) + 1;
       // The prototype method skips the router's own pushState wrapper, which would re-render the route.
-      History.prototype.pushState.call(window.history, { ...state, pjDepth: depth }, "");
-      onPop = () => {
-        const now = (window.history.state as { pjDepth?: number } | null)?.pjDepth ?? 0;
-        if (now < depth) latest.current();
-      };
-      window.addEventListener("popstate", onPop);
+      History.prototype.pushState.call(window.history, { ...state, pjDepth: layer.depth }, "");
+      if (historyLayers.size === 0) window.addEventListener("popstate", guardPop, true);
+      historyLayers.add(layer);
+      historyDepth = layer.depth;
+      active = true;
     }, 0);
     return () => {
       window.clearTimeout(timer);
-      if (!onPop) return;
-      window.removeEventListener("popstate", onPop);
-      const now = (window.history.state as { pjDepth?: number } | null)?.pjDepth ?? 0;
-      if (now === depth) window.history.back();
+      if (!active) return;
+      historyLayers.delete(layer);
+      // Closed from the screen (not by back): take our entry off the history again.
+      if (depthOf() === layer.depth) window.history.back();
+      if (historyLayers.size === 0) {
+        // Keep the guard until the pop caused by back() has been swallowed.
+        window.setTimeout(() => {
+          if (historyLayers.size === 0) window.removeEventListener("popstate", guardPop, true);
+        }, 400);
+      }
     };
   }, []);
 }
@@ -188,7 +217,8 @@ function ProjectLightbox({
       }}
     >
       <button className="dialog-close" aria-label={ui.close} onClick={close}>
-        {"\u00d7"}
+        <span>{ui.close}</span>
+        <CloseIcon />
       </button>
       <div
         className="lightbox-image"
@@ -209,15 +239,23 @@ function ProjectLightbox({
         }}
       >
         <Image name={project.image} alt={imageAlt(project.title)} sizes="90vw" />
+        <button
+          className="lightbox-prev"
+          aria-label={ui.previous}
+          onClick={() => move((index - 1 + items.length) % items.length)}
+        >
+          <ChevronIcon dir="left" />
+        </button>
+        <button
+          className="lightbox-next"
+          aria-label={ui.next}
+          onClick={() => move((index + 1) % items.length)}
+        >
+          <ChevronIcon dir="right" />
+        </button>
       </div>
       <button type="button" className="lightbox-close-bottom" onClick={close}>
         {ui.close}
-      </button>
-      <button className="lightbox-prev" aria-label={ui.previous} onClick={backward}>
-        {"\u2039"}
-      </button>
-      <button className="lightbox-next" aria-label={ui.next} onClick={forward}>
-        {"\u203a"}
       </button>
       <div className="lightbox-info">
         <span>
@@ -967,7 +1005,8 @@ function ProjectDialog({
           </div>
         </div>
         <button type="button" className="pj-x" aria-label={ui.close} onClick={close}>
-          {"\u00d7"}
+          <span>{ui.close}</span>
+          <CloseIcon />
         </button>
       </header>
       <div className="pj-mg">
