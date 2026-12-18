@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useRef, useState } from "react";
+﻿import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { ResponsiveImage, getImageSources } from "./responsive-image";
 import { ContactCTA } from "./shell";
@@ -679,214 +679,197 @@ export function AboutPage() {
   );
 }
 
-/** Stack of images that replace each other with a soft wipe; the previous one stays underneath. */
-function WipeStack({
-  items,
-  active,
-  alt,
-  sizes,
-}: {
-  items: { key: string; name: ImageName }[];
-  active: string;
-  alt: string;
-  sizes: string;
-}) {
-  const [pair, setPair] = useState<{ cur: string; prev: string | null }>({
-    cur: active,
-    prev: null,
-  });
-  if (pair.cur !== active) setPair({ cur: active, prev: pair.cur });
+const serviceIcons: Record<string, ReactNode> = {
+  consultancy: (
+    <>
+      <path d="M8 10h32v20H23l-9 8v-8H8z" />
+      <path d="M15 17h18M15 23h11" />
+    </>
+  ),
+  "engineering-design": (
+    <>
+      <path d="M10 40V8l30 32z" />
+      <path d="M17 33V23l10 10z" />
+      <path d="M10 16h6M10 24h4" />
+    </>
+  ),
+  "interior-design": (
+    <>
+      <path d="M13 24v-6a5 5 0 0 1 5-5h12a5 5 0 0 1 5 5v6" />
+      <path d="M7 28a4 4 0 0 1 8 0v4h18v-4a4 4 0 0 1 8 0v11H7z" />
+      <path d="M13 39v4M35 39v4" />
+    </>
+  ),
+  supervision: (
+    <>
+      <path d="M8 31a16 16 0 0 1 32 0z" />
+      <path d="M5 35h38" />
+      <path d="M24 15v16M17 19v12M31 19v12" />
+    </>
+  ),
+  "project-management": (
+    <>
+      <path d="M8 8v32" />
+      <rect x="13" y="11" width="14" height="6" rx="2" />
+      <rect x="20" y="21" width="20" height="6" rx="2" />
+      <rect x="15" y="31" width="16" height="6" rx="2" />
+    </>
+  ),
+};
+function ServiceIcon({ id }: { id: string }) {
   return (
-    <div className="wipe-stack">
-      {items.map((item) => (
-        <div
-          key={item.key}
-          className={`wipe-item${item.key === active ? " on" : item.key === pair.prev ? " prev" : ""}`}
-          aria-hidden={item.key !== active}
-        >
-          <ResponsiveImage
-            name={item.name}
-            alt={item.key === active ? alt : ""}
-            sizes={sizes}
-            eager
-          />
-        </div>
-      ))}
-    </div>
+    <svg
+      viewBox="0 0 48 48"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {serviceIcons[id]}
+    </svg>
   );
 }
 
 export function ServicesPage() {
   const hash = useRouterState({ select: (state) => state.location.hash });
-  const [active, setActive] = useState<string>(services.items[0]?.id ?? "");
-  const [shot, setShot] = useState(0);
-  const [gallery, setGallery] = useState<Project[] | null>(null);
-  const [galleryIndex, setGalleryIndex] = useState(0);
-  const tabs = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<string | null>(null);
+  // While a click scrolls to a service, the scroll-spy stays quiet so the highlight lands once.
+  const locked = useRef(false);
+  const lockTimer = useRef<number | undefined>(undefined);
+  const strip = useRef<HTMLDivElement>(null);
+
+  const go = useCallback((id: string) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    setActive(id);
+    locked.current = true;
+    window.clearTimeout(lockTimer.current);
+    const release = () => {
+      window.clearTimeout(lockTimer.current);
+      lockTimer.current = window.setTimeout(() => {
+        locked.current = false;
+      }, 80);
+    };
+    lockTimer.current = window.setTimeout(() => {
+      locked.current = false;
+    }, 1400);
+    window.addEventListener("scrollend", release, { once: true });
+    const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView?.({ behavior: calm ? "auto" : "smooth", block: "start" });
+  }, []);
+
   useEffect(() => {
     if (services.items.some((item) => item.id === hash)) {
       setActive(hash);
-      setShot(0);
+      const frame = requestAnimationFrame(() => go(hash));
+      return () => cancelAnimationFrame(frame);
     }
-  }, [hash]);
-  function select(id: string) {
-    setActive(id);
-    setShot(0);
-  }
-  // Keep the active tab visible inside the horizontal strip (phones) without moving the page.
+    return undefined;
+  }, [hash, go]);
+
   useEffect(() => {
-    const strip = tabs.current;
-    const tab = strip?.querySelector<HTMLElement>('[aria-selected="true"]');
-    if (!strip || !tab || strip.scrollWidth <= strip.clientWidth + 1) return;
-    const target = tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
-    strip.scrollTo({ left: target, behavior: "smooth" });
+    if (typeof IntersectionObserver === "undefined") return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (locked.current) return;
+        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
+      },
+      { rootMargin: "-38% 0px -58% 0px" },
+    );
+    document.querySelectorAll(".sv-sec").forEach((node) => observer.observe(node));
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(lockTimer.current);
+    };
+  }, []);
+
+  // Keep the active icon inside the horizontal strip on phones, without moving the page.
+  useEffect(() => {
+    const box = strip.current;
+    const tab = box?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!box || !tab || box.scrollWidth <= box.clientWidth + 1) return;
+    box.scrollTo({
+      left: tab.offsetLeft - (box.clientWidth - tab.offsetWidth) / 2,
+      behavior: "smooth",
+    });
   }, [active]);
-  const activeIndex = Math.max(
-    0,
-    services.items.findIndex((item) => item.id === active),
-  );
-  const service = services.items[activeIndex]!;
-  const serviceImages: ImageName[] = [...service.images];
-  const galleryItems: Project[] = serviceImages.map((image) => ({
-    id: image,
-    image,
-    gallery: serviceImages,
-    title: service.title,
-    type: null,
-    status: null,
-    location: null,
-    buildingAreaM2: null,
-    scope: null,
-    stage: null,
-  }));
-  const associatedProject =
-    "projectId" in service
-      ? projects.find((project) => project.id === service.projectId)
-      : undefined;
-  const stageItems = services.items.flatMap((item) =>
-    item.images.map((name, position) => ({ key: `${item.id}:${position}`, name })),
-  );
-  const total = services.items.length;
-  const step = (delta: number) => select(services.items[(activeIndex + delta + total) % total]!.id);
-  function onKeyDown(event: React.KeyboardEvent) {
-    const move =
-      event.key === "ArrowDown" || event.key === "ArrowLeft"
-        ? 1
-        : event.key === "ArrowUp" || event.key === "ArrowRight"
-          ? -1
-          : 0;
-    if (!move) return;
-    event.preventDefault();
-    const next = services.items[(activeIndex + move + total) % total]!;
-    select(next.id);
-    tabs.current?.querySelector<HTMLElement>(`#tab-${next.id}`)?.focus();
-  }
+
+  const works = nav.find((item) => item.id === "projects");
   return (
     <>
-      <PageHero title={imageAlt(services.title)} image={pageImages.services} />
-      <section className="services-showcase">
-        <div
-          className="services-tabs"
-          role="tablist"
-          aria-orientation="vertical"
-          ref={tabs}
-          onKeyDown={onKeyDown}
-        >
-          {services.items.map((item, index) => (
+      <section className="page-hero ab-hero">
+        <Image name={imagePlan.services.hero} alt="" sizes="100vw" priority />
+        <div className="page-hero-copy">
+          <h1>{imageAlt(services.title)}</h1>
+        </div>
+      </section>
+      <nav className="sv-nav" aria-label={imageAlt(services.title)}>
+        <div className="sv-nav-row" ref={strip}>
+          {services.items.map((item) => (
             <button
               type="button"
-              role="tab"
               key={item.id}
-              id={`tab-${item.id}`}
-              aria-selected={active === item.id}
-              aria-controls="services-stage"
-              tabIndex={active === item.id ? 0 : -1}
-              onClick={() => select(item.id)}
+              aria-current={active === item.id ? "true" : undefined}
+              onClick={() => go(item.id)}
             >
-              <span>{formatNumber(index + 1)}</span>
-              <strong>{imageAlt(item.title)}</strong>
+              <ServiceIcon id={item.id} />
+              <span>{imageAlt(item.title)}</span>
             </button>
           ))}
         </div>
-        <div
-          className={serviceImages.length ? "services-stage" : "services-stage no-media"}
-          id="services-stage"
-          role="tabpanel"
-          aria-labelledby={`tab-${service.id}`}
-        >
-          {serviceImages.length > 0 && (
-            <div className="services-media">
-              <WipeStack
-                items={stageItems}
-                active={`${service.id}:${Math.min(shot, serviceImages.length - 1)}`}
-                alt={imageAlt(service.title)}
-                sizes="(min-width:1024px) 55vw, 100vw"
-              />
-              <button
-                type="button"
-                className="services-open"
-                aria-label={imageAlt(service.title)}
-                data-cursor={"عرض"}
-                onClick={() => {
-                  setGallery(galleryItems);
-                  setGalleryIndex(Math.min(shot, serviceImages.length - 1));
-                }}
-              />
-              <div className="services-arrows">
-                <button type="button" aria-label={ui.previous} onClick={() => step(-1)}>
-                  {"›"}
-                </button>
-                <button type="button" aria-label={ui.next} onClick={() => step(1)}>
-                  {"‹"}
-                </button>
+      </nav>
+      <div className="ab-paper sv-list">
+        {services.items.map((item, index) => {
+          const image = item.images[0];
+          return (
+            <section
+              className={`sv-sec${index % 2 ? " sv-flip" : ""}${item.id === "interior-design" ? " sv-plan" : ""}`}
+              id={item.id}
+              key={item.id}
+            >
+              <div className="ab-wrap sv-grid">
+                {image && (
+                  <div className="sv-photo" data-reveal suppressHydrationWarning>
+                    <Image
+                      name={image}
+                      alt={imageAlt(item.title)}
+                      sizes="(min-width: 1024px) 60vw, 100vw"
+                    />
+                  </div>
+                )}
+                <div className="sv-card" data-reveal suppressHydrationWarning>
+                  <div className="sv-head">
+                    <span className="sv-icon">
+                      <ServiceIcon id={item.id} />
+                    </span>
+                    <h2>{imageAlt(item.title)}</h2>
+                  </div>
+                  <p>{imageAlt(item.description)}</p>
+                </div>
               </div>
-            </div>
-          )}
-          <div className="services-copy" key={service.id}>
-            <p className="services-count">
-              {formatNumber(activeIndex + 1)} / {formatNumber(total)}
-            </p>
-            <h2>{imageAlt(service.title)}</h2>
-            <p>{imageAlt(service.description)}</p>
-            {associatedProject && (
-              <p className="service-spec">
-                {[
-                  associatedProject.type && imageAlt(associatedProject.type),
-                  associatedProject.location && imageAlt(associatedProject.location),
-                  associatedProject.buildingAreaM2 != null &&
-                    formatArea(associatedProject.buildingAreaM2),
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </p>
-            )}
-            {serviceImages.length > 1 && (
-              <div className="services-thumbs">
-                {serviceImages.map((image, imageIndex) => (
-                  <button
-                    type="button"
-                    key={image}
-                    aria-pressed={imageIndex === shot}
-                    aria-label={`${imageAlt(service.title)} ${formatNumber(imageIndex + 1)}`}
-                    onClick={() => setShot(imageIndex)}
-                  >
-                    <Image name={image} alt="" sizes="160px" />
-                  </button>
-                ))}
-              </div>
-            )}
+            </section>
+          );
+        })}
+      </div>
+      {works && (
+        <section className="sv-works">
+          <div className="sv-works-photo" aria-hidden="true">
+            <Image name={imagePlan.services.works} alt="" sizes="(min-width: 1024px) 55vw, 100vw" />
           </div>
-        </div>
-      </section>
-      <ContactCTA placement="services_cta" />
-      {gallery && (
-        <ProjectLightbox
-          items={gallery}
-          index={galleryIndex}
-          close={() => setGallery(null)}
-          move={setGalleryIndex}
-        />
+          <div className="ab-wrap">
+            <div className="sv-works-text" data-reveal suppressHydrationWarning>
+              <h2>{imageAlt(works.label)}</h2>
+              <p>{imageAlt(portfolio.intro[0]!)}</p>
+              <Link className="button button-light" to="/projects">
+                {imageAlt(works.label)}
+              </Link>
+            </div>
+          </div>
+        </section>
       )}
+      <ContactCTA placement="services_cta" image={imagePlan.services.cta} />
     </>
   );
 }

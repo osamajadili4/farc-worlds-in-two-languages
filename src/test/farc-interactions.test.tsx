@@ -42,23 +42,25 @@ describe("Arabic-first site interactions", () => {
       screen.queryByText("Thoughtful engineering solutions, and spaces that reflect your vision."),
     ).not.toBeInTheDocument();
   });
-  it("shows one service at a time and switches between services with tabs", async () => {
+  it("lists every service in the icon bar and marks the one that was clicked", async () => {
     await renderAt("/services");
-    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-    expect(tabs).toHaveLength(services.items.length);
-    expect(tabs[0]).toHaveAttribute("aria-selected", "true");
-    const first = document.querySelector(".services-copy h2")!.textContent;
-    fireEvent.click(tabs[1]!);
-    expect(tabs[1]).toHaveAttribute("aria-selected", "true");
-    expect(tabs.filter((tab) => tab.getAttribute("aria-selected") === "true")).toHaveLength(1);
-    expect(document.querySelector(".services-copy h2")!.textContent).not.toBe(first);
-    expect(document.querySelectorAll(".wipe-item.on")).toHaveLength(1);
-    fireEvent.keyDown(tabs[1]!, { key: "ArrowDown" });
-    expect(tabs[2]).toHaveAttribute("aria-selected", "true");
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(".sv-nav button"));
+    expect(buttons).toHaveLength(services.items.length);
+    expect(document.querySelectorAll(".sv-sec")).toHaveLength(services.items.length);
+    fireEvent.click(buttons[3]!);
+    expect(buttons[3]).toHaveAttribute("aria-current", "true");
+    expect(buttons.filter((button) => button.getAttribute("aria-current") === "true")).toHaveLength(
+      1,
+    );
+    fireEvent.click(buttons[1]!);
+    expect(buttons[1]).toHaveAttribute("aria-current", "true");
+    expect(buttons[3]).not.toHaveAttribute("aria-current");
   });
-  it("opens the service selected by a plain hash deep link", async () => {
+  it("marks the service selected by a plain hash deep link", async () => {
     await renderAt("/services#supervision");
-    expect(document.querySelector("#tab-supervision")!).toHaveAttribute("aria-selected", "true");
+    await waitFor(() => expect(document.querySelector("#supervision")).not.toBeNull());
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(".sv-nav button"));
+    await waitFor(() => expect(buttons[3]).toHaveAttribute("aria-current", "true"));
   });
   it("renders first project specifications and hides urban planning when empty", async () => {
     await renderAt("/projects");
@@ -294,14 +296,11 @@ describe("launch fixes", () => {
     expect(new Set(kinds).size).toBe(kinds.length);
     expect(kinds).toContain("slideshow");
   });
-  it("shows interior design as a service without a photo", async () => {
+  it("shows interior design as a service with its own plan drawing", async () => {
     await renderAt("/services");
-    fireEvent.click(screen.getByRole("tab", { name: /التصميم الداخلي/ }));
-    await waitFor(() =>
-      expect(document.querySelector(".services-copy h2")!.textContent).toContain("التصميم الداخلي"),
-    );
-    expect(document.querySelector(".services-stage")!.classList.contains("no-media")).toBe(true);
-    expect(document.querySelector(".services-media")).toBeNull();
+    const section = document.querySelector("#interior-design")!;
+    expect(section.querySelector("h2")!.textContent).toContain("التصميم الداخلي");
+    expect(section.querySelector("img")).not.toBeNull();
   });
   it("places the About intro under the hero with a proper heading and button", async () => {
     await renderAt("/");
