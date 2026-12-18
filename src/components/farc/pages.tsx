@@ -2,7 +2,7 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { ResponsiveImage, getImageSources } from "./responsive-image";
 import { ContactCTA } from "./shell";
-import { ContactLines } from "./contact-lines";
+import { ContactLines, Icon, InstagramIcon, WhatsAppIcon } from "./contact-lines";
 import { OfficeMap, mapLinks } from "./office-map";
 import {
   flags,
@@ -49,6 +49,11 @@ const imageAlt = (value: { ar: string; en: string }) =>
   (typeof document === "undefined" || document.documentElement.lang === "en")
     ? value.en
     : value.ar;
+const ctLabels = {
+  phone: "\u0627\u0644\u0647\u0627\u062a\u0641",
+  email:
+    "\u0627\u0644\u0628\u0631\u064a\u062f \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a",
+} as const;
 const ui = {
   close: "\u0625\u063a\u0644\u0627\u0642",
   previous: "\u0627\u0644\u0633\u0627\u0628\u0642",
@@ -524,10 +529,10 @@ function HomeWorks({ onOpen }: { onOpen: (index: number) => void }) {
         <button
           type="button"
           className="hx-wheel-arrow"
-          aria-label="‹"
+          aria-label={ui.previous}
           onClick={() => goTo(Math.round(state.current.target) - 1)}
         >
-          ‹
+          <ChevronIcon dir="left" />
         </button>
         <div className="hx-wheel-dots" aria-hidden="true">
           {homeWorkImages.map((image, index) => (
@@ -545,10 +550,10 @@ function HomeWorks({ onOpen }: { onOpen: (index: number) => void }) {
         <button
           type="button"
           className="hx-wheel-arrow"
-          aria-label="›"
+          aria-label={ui.next}
           onClick={() => goTo(Math.round(state.current.target) + 1)}
         >
-          ›
+          <ChevronIcon dir="right" />
         </button>
       </div>
     </section>
@@ -1151,27 +1156,86 @@ export function ProjectsPage() {
 
 export function ContactPage() {
   // WhatsApp currently points to the supplied office landline; its WhatsApp registration needs confirmation.
+  const address = imageAlt(contact.address);
   return (
     <>
-      <PageHero title={imageAlt(nav[4].label)} image={pageImages.contact} />
-      <section className="contact-grid content-section">
-        <div className="contact-layout">
-          <address>
-            <ContactLines address={imageAlt(contact.address)} source="contact_page" />
-            <a
-              className="button button-primary"
-              href={whatsappUrl()}
-              onClick={() => trackWhatsAppClick("contact_page")}
-            >
-              {imageAlt(hero.primaryCta)}
-            </a>
-            {contact.hours && <p>{imageAlt(contact.hours)}</p>}
-            <a href={mapLinks().open} target="_blank" rel="noreferrer">
-              {ui.map}
-            </a>
-          </address>
-          <OfficeMap address={imageAlt(contact.address)} />
+      <section className="ct-hero">
+        <ResponsiveImage
+          name={pageImages.contact}
+          alt=""
+          sizes="100vw"
+          priority
+          className="ct-bg"
+        />
+        <div className="ct-hero-in">
+          <h1>{imageAlt(finalCta.title)}</h1>
+          <p>{imageAlt(finalCta.text)}</p>
+          <a
+            className="ct-wa"
+            href={whatsappUrl()}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => trackWhatsAppClick("contact_page")}
+          >
+            <WhatsAppIcon />
+            {imageAlt(hero.primaryCta)}
+          </a>
         </div>
+      </section>
+      <section className="ct-body">
+        <ul className="ct-strip">
+          <li>
+            <a href={`tel:${contact.phoneTel}`}>
+              <span className="cl-badge">
+                <Icon>
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </Icon>
+              </span>
+              <span>
+                <small>{ctLabels.phone}</small>
+                <bdi dir="ltr">{contact.phoneDisplay}</bdi>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${contact.email}`} onClick={() => trackEmailClick("contact_page")}>
+              <span className="cl-badge">
+                <Icon>
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </Icon>
+              </span>
+              <span>
+                <small>{ctLabels.email}</small>
+                <bdi dir="ltr">{contact.email}</bdi>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href={contact.instagramUrl} target="_blank" rel="noreferrer">
+              <span className="cl-badge">
+                <InstagramIcon />
+              </span>
+              <span>
+                <small>{ui.instagram}</small>
+                <bdi dir="ltr">@{contact.instagramHandle}</bdi>
+              </span>
+            </a>
+          </li>
+        </ul>
+        <div className="ct-map">
+          <OfficeMap address={address} />
+        </div>
+        <a className="ct-addr" href={mapLinks().open} target="_blank" rel="noreferrer">
+          <span className="cl-badge">
+            <Icon>
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </Icon>
+          </span>
+          <span>{address}</span>
+        </a>
+        {contact.hours && <p className="ct-hours">{imageAlt(contact.hours)}</p>}
       </section>
     </>
   );
