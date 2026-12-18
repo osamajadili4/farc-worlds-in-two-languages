@@ -2,7 +2,7 @@ import { useState } from "react";
 import { FarcLogo } from "./farc-logo";
 import { contact, flags } from "@/lib/farc/site-content";
 
-const label = { map: "الخريطة", close: "إغلاق" };
+const label = { map: "الخريطة" };
 
 /** Google Maps address used for both the embedded map and the "open in maps" link. */
 export function mapLinks() {
@@ -19,9 +19,8 @@ export function mapLinks() {
  * The Google map loads with the page. Set the initial state to false to load it only after a click:
  * until then a drawn map panel with the office card is shown.
  */
-export function OfficeMap({ address }: { address: string }) {
+export function OfficeMap() {
   const [live, setLive] = useState(true);
-  const [card, setCard] = useState(true);
   const { embed } = mapLinks();
   return (
     <div className={`office-map${live ? " is-live" : ""}`}>
@@ -49,15 +48,9 @@ export function OfficeMap({ address }: { address: string }) {
           </span>
         </button>
       )}
-      {card && (
-        <div className="office-map-card">
-          <button type="button" aria-label={label.close} onClick={() => setCard(false)}>
-            {"×"}
-          </button>
-          <FarcLogo variant="wordmark" className="office-map-mark" />
-          <p>{address}</p>
-        </div>
-      )}
+      <div className="office-map-card" aria-hidden="true">
+        <FarcLogo variant="wordmark" className="office-map-mark" />
+      </div>
     </div>
   );
 }

@@ -1261,7 +1261,7 @@ export function ContactPage() {
             </li>
           </ul>
           <div className="ct-map">
-            <OfficeMap address={address} />
+            <OfficeMap />
           </div>
           {contact.hours && <p className="ct-hours">{imageAlt(contact.hours)}</p>}
         </div>

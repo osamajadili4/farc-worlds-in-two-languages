@@ -2322,7 +2322,12 @@ html[dir="ltr"] .project-dialog .lightbox-next {
 }
 .office-map.is-live .office-map-card {
   inset-block-start: auto;
-  inset-block-end: 18px;
+  inset-block-end: 14px;
+  inset-inline-start: 14px;
+  width: auto;
+  padding: 10px 16px;
+  border-radius: 999px;
+  pointer-events: none;
 }
 
 /* Wipe stack: images replace each other with a soft clip-path wipe and a slow settle */
@@ -5213,7 +5218,10 @@ html[dir="rtl"] .project-dialog .lightbox-next svg {
   display: grid;
   flex: none;
   place-items: center;
-  width: 44px;
+  align-self: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
   border: 0;
   border-radius: 50%;
   background: #1fa855;
@@ -5222,6 +5230,11 @@ html[dir="rtl"] .project-dialog .lightbox-next svg {
   transition:
     transform 0.25s,
     opacity 0.25s;
+}
+.ct-composer button svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
 }
 .ct-composer button:hover:not(:disabled) {
   transform: scale(1.06);
