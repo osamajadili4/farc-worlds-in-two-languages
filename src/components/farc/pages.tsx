@@ -1159,13 +1159,13 @@ export function ContactPage() {
   // WhatsApp currently points to the supplied office landline; its WhatsApp registration needs confirmation.
   const address = imageAlt(contact.address);
   return (
-    <>
+    <div className="ct-page">
       <section className="ct-a">
         <div className="ct-photo">
           <ResponsiveImage
             name={pageImages.contact}
             alt=""
-            sizes="(max-width: 860px) 100vw, 62vw"
+            sizes="(max-width: 860px) 100vw, 66vw"
             priority
           />
         </div>
@@ -1244,7 +1244,7 @@ export function ContactPage() {
         </div>
         {contact.hours && <p className="ct-hours">{imageAlt(contact.hours)}</p>}
       </section>
-    </>
+    </div>
   );
 }
 export function PrivacyPage() {
