@@ -3492,7 +3492,8 @@ html.motion-enabled.js .footer .ft-line {
   }
 }
 .hx-hero-copy h1,
-.page-hero h1 {
+.page-hero h1,
+.ct-info h1 {
   background: linear-gradient(100deg, #fff 0%, #dbe4ef 35%, #559ac4 50%, #dbe4ef 65%, #fff 100%);
   background-size: 250% 100%;
   -webkit-background-clip: text;
@@ -3505,7 +3506,8 @@ html.motion-enabled.js .footer .ft-line {
 }
 @media (prefers-reduced-motion: reduce) {
   .hx-hero-copy h1,
-  .page-hero h1 {
+  .page-hero h1,
+  .ct-info h1 {
     animation: none;
     background-position: 100% 0;
   }
@@ -5183,18 +5185,18 @@ html[dir="rtl"] .project-dialog .lightbox-next svg {
   position: absolute;
   inset-block: 0;
   inset-inline: 16px;
-  display: block;
-  line-height: 44px;
+  display: flex;
+  align-items: center;
   overflow: hidden;
   color: #5b6290;
-  font-size: 0.8125rem;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  white-space: normal;
   pointer-events: none;
 }
 .ct-composer input {
   width: 100%;
-  min-height: 44px;
+  min-height: 54px;
   padding: 0 16px;
   border: 1px solid #c4d0df;
   border-radius: 22px;
