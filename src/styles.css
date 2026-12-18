@@ -5057,79 +5057,122 @@ html[dir="rtl"] .project-dialog .lightbox-next svg {
   }
 }
 
-/* Contact page: a chat window that opens WhatsApp, beside a project photo */
-.ct-page {
-  background: linear-gradient(180deg, #dde9f6 0%, #b4d3ee 45%, #82b0dc 100%);
-  padding: clamp(32px, 5vw, 64px) 16px 0;
+/* Contact page: a WhatsApp chat on a phone, over a project photo */
+.ct-phone {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 48px) 16px;
+  background: var(--deep-navy);
+  color: #fff;
 }
-.ct-chat {
+.ct-phone .ct-phone-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto !important;
+}
+.ct-phone .ct-phone-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ct-phone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(16 19 74 / 88%), rgb(16 19 74 / 55%));
+}
+.ct-phone-in {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
   max-width: 1100px;
   margin-inline: auto;
+}
+.ct-device {
+  width: 320px;
+  height: 540px;
+  padding: 10px;
+  border-radius: 42px;
+  background: #0d101f;
+  box-shadow: 0 30px 70px rgb(16 19 74 / 40%);
+}
+.ct-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   overflow: hidden;
-  border-radius: 24px;
-  background: #e8eef6;
-  box-shadow: 0 24px 60px rgb(16 19 74 / 22%);
+  border-radius: 33px;
+  background: #e9eef5;
 }
-.ct-chat-l {
-  padding: clamp(24px, 4vw, 48px);
-}
-.ct-chat-l h1 {
-  margin: 0 0 8px;
-  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
-  color: var(--navy);
-}
-.ct-chat-l > p {
-  margin: 0 0 20px;
-  line-height: 1.9;
-  color: #4a5075;
-}
-.ct-window {
-  padding: 18px;
-  border-radius: 22px;
-  background: #fff;
-  box-shadow: 0 16px 40px rgb(16 19 74 / 14%);
-}
-.ct-window-hd {
+.ct-bar {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #e3ebf5;
-  color: var(--navy);
+  gap: 10px;
+  padding: 36px 14px 12px;
+  background: linear-gradient(135deg, #05539f, #1b1d51);
+  color: #fff;
 }
-.ct-window-hd small {
+.ct-bar b {
   display: block;
-  color: #5b6290;
+}
+.ct-bar small {
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.8;
 }
 .ct-av {
   display: grid;
+  flex: none;
   place-items: center;
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #05539f, #1b1d51);
+  background: #0b0b0f;
   color: #fff;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+}
+.ct-av svg {
+  width: 32px;
+  height: auto;
+}
+.ct-thread {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px;
+  overflow: auto;
+  background: radial-gradient(circle at 20% 20%, #dde9f6, #e9eef5);
 }
 .ct-bubble {
   max-width: 90%;
+  padding: 10px 14px;
+  border-radius: 14px 14px 14px 4px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(16 19 74 / 10%);
+  color: #1b1d51;
+  font-size: 0.875rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.ct-bubble-out {
   margin-inline-start: auto;
-  padding: 12px 16px;
-  border-radius: 16px 16px 4px 16px;
+  border-radius: 14px 14px 4px 14px;
   background: linear-gradient(135deg, #05539f, #1b1d51);
   color: #fff;
-  line-height: 1.8;
-  overflow-wrap: anywhere;
 }
 .ct-composer {
   display: flex;
-  gap: 10px;
-  margin-top: 14px;
+  gap: 8px;
+  padding: 10px;
+  background: #fff;
 }
 .ct-field {
   position: relative;
@@ -5140,20 +5183,25 @@ html[dir="rtl"] .project-dialog .lightbox-next svg {
   position: absolute;
   inset-block: 0;
   inset-inline: 16px;
-  display: flex;
-  align-items: center;
+  display: block;
+  line-height: 44px;
+  overflow: hidden;
   color: #5b6290;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   pointer-events: none;
 }
 .ct-composer input {
   width: 100%;
-  min-height: 52px;
+  min-height: 44px;
   padding: 0 16px;
   border: 1px solid #c4d0df;
-  border-radius: 14px;
+  border-radius: 22px;
   background: #fff;
-  color: var(--navy);
+  color: #1b1d51;
   font: inherit;
+  font-size: 0.875rem;
 }
 .ct-composer input:focus-visible {
   outline: 2px solid var(--royal);
@@ -5161,23 +5209,40 @@ html[dir="rtl"] .project-dialog .lightbox-next svg {
 }
 .ct-composer button {
   display: grid;
+  flex: none;
   place-items: center;
-  width: 52px;
+  width: 44px;
   border: 0;
-  border-radius: 14px;
+  border-radius: 50%;
   background: #1fa855;
   color: #fff;
   cursor: pointer;
-  transition: transform 0.25s;
+  transition:
+    transform 0.25s,
+    opacity 0.25s;
 }
-.ct-composer button:hover {
+.ct-composer button:hover:not(:disabled) {
   transform: scale(1.06);
+}
+.ct-composer button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+.ct-info h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.8rem, 3.6vw, 2.75rem);
+}
+.ct-info > p {
+  max-width: 46ch;
+  margin: 0 0 20px;
+  line-height: 1.9;
+  color: #dbe6f6;
 }
 .ct-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 18px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -5186,69 +5251,46 @@ html[dir="rtl"] .project-dialog .lightbox-next svg {
   align-items: center;
   gap: 8px;
   padding: 10px 16px;
-  border: 1px solid #c4d0df;
+  border: 1px solid rgb(255 255 255 / 32%);
   border-radius: 999px;
-  background: #fff;
-  color: var(--navy);
+  background: rgb(255 255 255 / 14%);
+  backdrop-filter: blur(8px);
+  color: #fff;
   font-size: 0.9375rem;
   line-height: 1.6;
-  transition:
-    background 0.25s,
-    color 0.25s;
+  transition: background 0.25s;
+}
+.ct-chips a:hover {
+  background: var(--royal);
+}
+.ct-chips a.ct-chip-wa {
+  border-color: #1fa855;
+  background: #1fa855;
 }
 .ct-chips svg {
   flex: none;
   width: 22px;
   height: 22px;
 }
-.ct-chips a:hover {
-  background: var(--royal);
-  border-color: var(--royal);
-  color: #fff;
-}
-.ct-chat-r {
-  position: relative;
-  min-height: 420px;
-  background: var(--deep-navy);
-}
-.ct-chat-r .responsive-image {
-  position: absolute;
-  inset: 0;
-  display: block;
-  aspect-ratio: auto !important;
-}
-.ct-chat-r img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.ct-chat-r::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #e8eef6, transparent 35%);
-}
-html[dir="ltr"] .ct-chat-r::after {
-  background: linear-gradient(270deg, #e8eef6, transparent 35%);
-}
-.ct-body {
-  max-width: 1100px;
-  margin-inline: auto;
-  padding: 24px 0 clamp(48px, 7vw, 90px);
+.ct-map {
+  max-width: 520px;
+  margin-top: 14px;
 }
 .ct-map .office-map {
-  min-height: 360px;
-  border-radius: 22px;
+  min-height: 200px;
+  height: 200px;
+  border-radius: 20px;
 }
 @media (max-width: 860px) {
-  .ct-chat {
+  .ct-phone-in {
     grid-template-columns: minmax(0, 1fr);
   }
-  .ct-chat-r {
-    order: -1;
-    min-height: 240px;
+  .ct-device {
+    justify-self: center;
+    width: min(320px, 100%);
+    height: 520px;
   }
-  .ct-chat-r::after {
-    background: linear-gradient(0deg, #e8eef6, transparent 40%);
+  .ct-map .office-map {
+    height: 240px;
   }
 }

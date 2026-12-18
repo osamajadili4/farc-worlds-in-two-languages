@@ -16,11 +16,11 @@ export function mapLinks() {
 }
 
 /**
- * The map loads only after a click, so no data goes to Google before the visitor asks for it.
- * Until then a drawn map panel with the office card is shown.
+ * The Google map loads with the page. Set the initial state to false to load it only after a click:
+ * until then a drawn map panel with the office card is shown.
  */
 export function OfficeMap({ address }: { address: string }) {
-  const [live, setLive] = useState(false);
+  const [live, setLive] = useState(true);
   const [card, setCard] = useState(true);
   const { embed } = mapLinks();
   return (

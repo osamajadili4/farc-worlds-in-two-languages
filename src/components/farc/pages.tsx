@@ -2,6 +2,7 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { ResponsiveImage, getImageSources } from "./responsive-image";
 import { ContactCTA } from "./shell";
+import { FarcLogo } from "./farc-logo";
 import { ContactLines, Icon, InstagramIcon, WhatsAppIcon } from "./contact-lines";
 import { OfficeMap, mapLinks } from "./office-map";
 import {
@@ -50,7 +51,8 @@ const imageAlt = (value: { ar: string; en: string }) =>
     ? value.en
     : value.ar;
 const ctLabels = {
-  hint: "\u0627\u0643\u062a\u0628 \u0631\u0633\u0627\u0644\u062a\u0643\u2026",
+  hint: "\u0627\u0643\u062a\u0628 \u0631\u0633\u0627\u0644\u062a\u0643\u2026 \u0645\u0631\u062d\u0628\u0627\u064b \u0641\u0627\u0631\u0643\u060c \u0644\u0646\u062a\u062d\u062f\u062b \u0639\u0646 \u0645\u0634\u0631\u0648\u0639\u064a",
+  write: "\u0627\u0643\u062a\u0628 \u0631\u0633\u0627\u0644\u062a\u0643",
 } as const;
 const ui = {
   close: "\u0625\u063a\u0644\u0627\u0642",
@@ -1158,28 +1160,39 @@ export function ContactPage() {
   const lang = imageAlt({ ar: "ar", en: "en" }) as "ar" | "en";
   const [text, setText] = useState("");
   const typed = text.trim();
-  const message = typed || contact.whatsappMessage[lang];
+  const intro = imageAlt(finalCta.text);
   return (
-    <div className="ct-page">
-      <section className="ct-chat">
-        <div className="ct-chat-l">
-          <h1>{imageAlt(finalCta.title)}</h1>
-          <p>{imageAlt(finalCta.text)}</p>
-          <div className="ct-window">
-            <div className="ct-window-hd">
-              <span className="ct-av">FARC</span>
+    <section className="ct-phone">
+      <ResponsiveImage
+        name={pageImages.contact}
+        alt=""
+        sizes="100vw"
+        priority
+        className="ct-phone-bg"
+      />
+      <div className="ct-phone-in">
+        <div className="ct-device">
+          <div className="ct-screen">
+            <div className="ct-bar">
+              <span className="ct-av">
+                <FarcLogo variant="wordmark" title="FARC" />
+              </span>
               <div>
-                <b>{imageAlt(hero.primaryCta)}</b>
+                <b>FARC | فارك</b>
                 <small dir="ltr">{contact.whatsappDisplay}</small>
               </div>
             </div>
-            <div className="ct-bubble">{message}</div>
+            <div className="ct-thread">
+              <div className="ct-bubble ct-bubble-in">{intro}</div>
+              {typed && <div className="ct-bubble ct-bubble-out">{typed}</div>}
+            </div>
             <form
               className="ct-composer"
               onSubmit={(event) => {
                 event.preventDefault();
+                if (!typed) return;
                 trackWhatsAppClick("contact_page");
-                window.open(whatsappUrl(lang, message), "_blank", "noopener");
+                window.open(whatsappUrl(lang, typed), "_blank", "noopener");
               }}
             >
               <label className="ct-field">
@@ -1189,15 +1202,31 @@ export function ContactPage() {
                   value={text}
                   maxLength={300}
                   onChange={(event) => setText(event.target.value)}
-                  aria-label={ctLabels.hint}
+                  aria-label={ctLabels.write}
                 />
               </label>
-              <button type="submit" aria-label={imageAlt(hero.primaryCta)}>
+              <button type="submit" disabled={!typed} aria-label={imageAlt(hero.primaryCta)}>
                 <WhatsAppIcon />
               </button>
             </form>
           </div>
+        </div>
+        <div className="ct-info">
+          <h1>{imageAlt(finalCta.title)}</h1>
+          <p>{intro}</p>
           <ul className="ct-chips">
+            <li>
+              <a
+                className="ct-chip-wa"
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => trackWhatsAppClick("contact_page")}
+              >
+                <WhatsAppIcon />
+                <bdi dir="ltr">{contact.whatsappDisplay}</bdi>
+              </a>
+            </li>
             <li>
               <a href={`mailto:${contact.email}`} onClick={() => trackEmailClick("contact_page")}>
                 <Icon>
@@ -1231,23 +1260,13 @@ export function ContactPage() {
               </a>
             </li>
           </ul>
+          <div className="ct-map">
+            <OfficeMap address={address} />
+          </div>
+          {contact.hours && <p className="ct-hours">{imageAlt(contact.hours)}</p>}
         </div>
-        <div className="ct-chat-r">
-          <ResponsiveImage
-            name={pageImages.contact}
-            alt=""
-            sizes="(max-width: 860px) 100vw, 50vw"
-            priority
-          />
-        </div>
-      </section>
-      <section className="ct-body">
-        <div className="ct-map">
-          <OfficeMap address={address} />
-        </div>
-        {contact.hours && <p className="ct-hours">{imageAlt(contact.hours)}</p>}
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }
 export function PrivacyPage() {

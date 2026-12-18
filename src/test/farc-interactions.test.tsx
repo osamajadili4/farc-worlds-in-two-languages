@@ -329,11 +329,15 @@ describe("launch fixes", () => {
     const hero = document.querySelector(".hx-hero")!;
     expect(hero.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
-  it("loads the map only after the visitor clicks it", async () => {
+  it("shows the live office map on the contact page and keeps send disabled until a message is typed", async () => {
     await renderAt("/contact");
-    expect(document.querySelector(".office-map iframe")).toBeNull();
-    fireEvent.click(document.querySelector(".office-map-start")!);
     const frame = document.querySelector<HTMLIFrameElement>(".office-map iframe")!;
     expect(frame.src).toContain("google.com/maps");
+    expect(frame.src).toContain("26.452853");
+    const send = document.querySelector<HTMLButtonElement>(".ct-composer button")!;
+    expect(send.disabled).toBe(true);
+    fireEvent.change(document.querySelector(".ct-composer input")!, { target: { value: "مرحبا" } });
+    expect(send.disabled).toBe(false);
+    expect(document.querySelector(".ct-bubble-out")?.textContent).toBe("مرحبا");
   });
 });

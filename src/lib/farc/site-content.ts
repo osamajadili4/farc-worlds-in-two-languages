@@ -71,7 +71,7 @@ export const imagePlan = {
   },
   projectsHero: "r0381-05" as ImageName,
   projectsCta: "r0400-07" as ImageName,
-  contactHero: "r0412-02" as ImageName,
+  contactHero: "r0381-02" as ImageName,
   /** Cover of each project card (it is the first image of that project's gallery). */
   covers: { r0266: "r0266-08" as ImageName, interior: null as ImageName | null },
 };
