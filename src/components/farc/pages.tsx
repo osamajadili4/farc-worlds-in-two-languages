@@ -35,6 +35,13 @@ import {
 } from "@/lib/farc/site-content";
 import { formatNumber } from "@/lib/farc/format";
 import { trackEmailClick, trackWhatsAppClick } from "@/lib/farc/tracking";
+import {
+  depthOf,
+  historyLayers,
+  installPopGuard,
+  setHistoryDepth,
+  type HistoryLayer,
+} from "@/lib/farc/history-layers";
 
 const t = (copy: { ar: string; en: string }) => (flags.englishEnabled ? copy.en : copy.ar);
 const imageAlt = (value: { ar: string; en: string }) =>
@@ -86,24 +93,6 @@ const ChevronIcon = ({ dir }: { dir: "left" | "right" }) => (
   </svg>
 );
 
-/**
- * Lets the phone's back button (or the browser's) close a window instead of leaving the page.
- * Each open window pushes one history entry that carries its depth, so with a lightbox on top of
- * the project window one press of back closes only the lightbox.
- * These entries are ours alone: a capturing listener keeps the router from seeing them, otherwise
- * it treats every push or pop as a page change and replays the page transition.
- */
-type HistoryLayer = { depth: number; close: () => void };
-const historyLayers = new Set<HistoryLayer>();
-let historyDepth = 0;
-const depthOf = () => (window.history.state as { pjDepth?: number } | null)?.pjDepth ?? 0;
-function guardPop(event: PopStateEvent) {
-  const now = depthOf();
-  const touchesOurs = historyDepth > 0 || now > 0;
-  historyDepth = now;
-  if (touchesOurs) event.stopImmediatePropagation();
-  [...historyLayers].filter((layer) => now < layer.depth).forEach((layer) => layer.close());
-}
 function useBackToClose(onClose: () => void) {
   const latest = useRef(onClose);
   latest.current = onClose;
@@ -116,9 +105,9 @@ function useBackToClose(onClose: () => void) {
       layer.depth = (state.pjDepth ?? 0) + 1;
       // The prototype method skips the router's own pushState wrapper, which would re-render the route.
       History.prototype.pushState.call(window.history, { ...state, pjDepth: layer.depth }, "");
-      if (historyLayers.size === 0) window.addEventListener("popstate", guardPop, true);
+      installPopGuard();
       historyLayers.add(layer);
-      historyDepth = layer.depth;
+      setHistoryDepth(layer.depth);
       active = true;
     }, 0);
     return () => {
@@ -127,12 +116,6 @@ function useBackToClose(onClose: () => void) {
       historyLayers.delete(layer);
       // Closed from the screen (not by back): take our entry off the history again.
       if (depthOf() === layer.depth) window.history.back();
-      if (historyLayers.size === 0) {
-        // Keep the guard until the pop caused by back() has been swallowed.
-        window.setTimeout(() => {
-          if (historyLayers.size === 0) window.removeEventListener("popstate", guardPop, true);
-        }, 400);
-      }
     };
   }, []);
 }
