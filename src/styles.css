@@ -4990,3 +4990,36 @@ html[dir="rtl"] .project-dialog .lightbox-prev svg,
 html[dir="rtl"] .project-dialog .lightbox-next svg {
   transform: scaleX(-1);
 }
+
+/* Mobile menu close: same pill as the project windows. */
+.mobile-dialog .dialog-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 35%);
+  color: var(--deep-navy);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+.mobile-dialog .dialog-close svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  transition: rotate 0.3s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mobile-dialog .dialog-close:hover svg {
+    rotate: 90deg;
+  }
+}

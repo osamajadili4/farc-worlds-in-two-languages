@@ -300,7 +300,10 @@ export function Shell({ children }: { children: ReactNode }) {
             aria-label={labels.closeMenu}
             onClick={() => setMenuOpen(false)}
           >
-            ×
+            <span>{labels.closeMenu}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
           </button>
           <nav aria-label={labels.navigation}>
             {nav.map((item, index) => (
