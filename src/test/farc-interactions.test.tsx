@@ -329,15 +329,13 @@ describe("launch fixes", () => {
     const hero = document.querySelector(".hx-hero")!;
     expect(hero.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
-  it("shows the live office map on the contact page and keeps send disabled until a message is typed", async () => {
+  it("shows the contact details and the live office map on the contact page", async () => {
     await renderAt("/contact");
     const frame = document.querySelector<HTMLIFrameElement>(".office-map iframe")!;
     expect(frame.src).toContain("google.com/maps");
     expect(frame.src).toContain("26.452853");
-    const send = document.querySelector<HTMLButtonElement>(".ct-composer button")!;
-    expect(send.disabled).toBe(true);
-    fireEvent.change(document.querySelector(".ct-composer input")!, { target: { value: "مرحبا" } });
-    expect(send.disabled).toBe(false);
-    expect(document.querySelector(".ct-bubble-out")?.textContent).toBe("مرحبا");
+    expect(document.querySelector(".ct1 h1")?.textContent).toBe("لنتحدث عن مشروعكم");
+    expect(document.querySelector<HTMLAnchorElement>("a.ct1-wa")!.href).toContain("wa.me/");
+    expect(document.querySelectorAll(".ct1-list > div")).toHaveLength(4);
   });
 });

@@ -51,8 +51,10 @@ const imageAlt = (value: { ar: string; en: string }) =>
     ? value.en
     : value.ar;
 const ctLabels = {
-  hint: "\u0627\u0643\u062a\u0628 \u0631\u0633\u0627\u0644\u062a\u0643\u2026 \u0645\u0631\u062d\u0628\u0627\u064b \u0641\u0627\u0631\u0643\u060c \u0644\u0646\u062a\u062d\u062f\u062b \u0639\u0646 \u0645\u0634\u0631\u0648\u0639\u064a",
-  write: "\u0627\u0643\u062a\u0628 \u0631\u0633\u0627\u0644\u062a\u0643",
+  call: "\u0627\u062a\u0635\u0644 \u0628\u0646\u0627",
+  phone: "\u0627\u0644\u0647\u0627\u062a\u0641",
+  email: "\u0627\u0644\u0628\u0631\u064a\u062f",
+  address: "\u0627\u0644\u0639\u0646\u0648\u0627\u0646",
 } as const;
 const ui = {
   close: "\u0625\u063a\u0644\u0627\u0642",
@@ -1157,116 +1159,84 @@ export function ProjectsPage() {
 export function ContactPage() {
   // WhatsApp currently points to the supplied office landline; its WhatsApp registration needs confirmation.
   const address = imageAlt(contact.address);
-  const lang = imageAlt({ ar: "ar", en: "en" }) as "ar" | "en";
-  const [text, setText] = useState("");
-  const typed = text.trim();
-  const intro = imageAlt(finalCta.text);
+  const rows = [
+    {
+      label: ctLabels.phone,
+      value: (
+        <a href={`tel:${contact.phoneTel}`}>
+          <bdi dir="ltr">{contact.phoneDisplay}</bdi>
+        </a>
+      ),
+    },
+    {
+      label: ctLabels.email,
+      value: (
+        <a href={`mailto:${contact.email}`} onClick={() => trackEmailClick("contact_page")}>
+          <bdi dir="ltr">{contact.email}</bdi>
+        </a>
+      ),
+    },
+    {
+      label: ui.instagram,
+      value: (
+        <a href={contact.instagramUrl} target="_blank" rel="noreferrer">
+          <bdi dir="ltr">@{contact.instagramHandle}</bdi>
+        </a>
+      ),
+    },
+    {
+      label: ctLabels.address,
+      value: (
+        <a href={mapLinks().open} target="_blank" rel="noreferrer">
+          {address}
+        </a>
+      ),
+    },
+  ];
   return (
-    <section className="ct-phone">
-      <ResponsiveImage
-        name={pageImages.contact}
-        alt=""
-        sizes="100vw"
-        priority
-        className="ct-phone-bg"
-      />
-      <div className="ct-phone-in">
-        <div className="ct-device">
-          <div className="ct-screen">
-            <div className="ct-bar">
-              <span className="ct-av">
-                <FarcLogo variant="wordmark" title="FARC" />
-              </span>
-              <div>
-                <b>FARC | فارك</b>
-                <small dir="ltr">{contact.whatsappDisplay}</small>
-              </div>
-            </div>
-            <div className="ct-thread">
-              <div className="ct-bubble ct-bubble-in">{intro}</div>
-              {typed && <div className="ct-bubble ct-bubble-out">{typed}</div>}
-            </div>
-            <form
-              className="ct-composer"
-              onSubmit={(event) => {
-                event.preventDefault();
-                if (!typed) return;
-                trackWhatsAppClick("contact_page");
-                window.open(whatsappUrl(lang, typed), "_blank", "noopener");
-              }}
-            >
-              <label className="ct-field">
-                {!text && <span aria-hidden="true">{ctLabels.hint}</span>}
-                <input
-                  type="text"
-                  value={text}
-                  maxLength={300}
-                  onChange={(event) => setText(event.target.value)}
-                  aria-label={ctLabels.write}
-                />
-              </label>
-              <button type="submit" disabled={!typed} aria-label={imageAlt(hero.primaryCta)}>
-                <WhatsAppIcon />
-              </button>
-            </form>
-          </div>
-        </div>
-        <div className="ct-info">
+    <>
+      <section className="ct1">
+        <div className="ct1-text">
           <h1>{imageAlt(finalCta.title)}</h1>
-          <p>{intro}</p>
-          <ul className="ct-chips">
-            <li>
-              <a
-                className="ct-chip-wa"
-                href={whatsappUrl()}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => trackWhatsAppClick("contact_page")}
-              >
-                <WhatsAppIcon />
-                <bdi dir="ltr">{contact.whatsappDisplay}</bdi>
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${contact.email}`} onClick={() => trackEmailClick("contact_page")}>
-                <Icon>
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </Icon>
-                <bdi dir="ltr">{contact.email}</bdi>
-              </a>
-            </li>
-            <li>
-              <a href={`tel:${contact.phoneTel}`}>
-                <Icon>
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </Icon>
-                <bdi dir="ltr">{contact.phoneDisplay}</bdi>
-              </a>
-            </li>
-            <li>
-              <a href={contact.instagramUrl} target="_blank" rel="noreferrer">
-                <InstagramIcon />
-                <bdi dir="ltr">@{contact.instagramHandle}</bdi>
-              </a>
-            </li>
-            <li>
-              <a href={mapLinks().open} target="_blank" rel="noreferrer">
-                <Icon>
-                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                  <circle cx="12" cy="10" r="3" />
-                </Icon>
-                <span>{address}</span>
-              </a>
-            </li>
-          </ul>
-          <div className="ct-map">
-            <OfficeMap />
+          <p>{imageAlt(finalCta.text)}</p>
+          <div className="ct1-actions">
+            <a
+              className="ct1-wa"
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => trackWhatsAppClick("contact_page")}
+            >
+              <WhatsAppIcon />
+              {imageAlt(hero.primaryCta)}
+            </a>
+            <a className="ct1-call" href={`tel:${contact.phoneTel}`}>
+              {ctLabels.call}
+            </a>
           </div>
-          {contact.hours && <p className="ct-hours">{imageAlt(contact.hours)}</p>}
+          <dl className="ct1-list">
+            {rows.map((row) => (
+              <div key={row.label}>
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+          {contact.hours && <p className="ct1-hours">{imageAlt(contact.hours)}</p>}
         </div>
-      </div>
-    </section>
+        <div className="ct1-photo">
+          <ResponsiveImage
+            name={pageImages.contact}
+            alt=""
+            sizes="(min-width: 900px) 45vw, 100vw"
+            priority
+          />
+        </div>
+      </section>
+      <section className="ct1-map">
+        <OfficeMap />
+      </section>
+    </>
   );
 }
 export function PrivacyPage() {
