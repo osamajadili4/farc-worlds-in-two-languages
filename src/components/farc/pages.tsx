@@ -35,6 +35,7 @@ import {
   type Project,
 } from "@/lib/farc/site-content";
 import { formatNumber } from "@/lib/farc/format";
+import { pick } from "@/lib/farc/locale";
 import { trackEmailClick, trackWhatsAppClick } from "@/lib/farc/tracking";
 import {
   depthOf,
@@ -45,26 +46,50 @@ import {
 } from "@/lib/farc/history-layers";
 
 const t = (copy: { ar: string; en: string }) => (flags.englishEnabled ? copy.en : copy.ar);
-const imageAlt = (value: { ar: string; en: string }) =>
-  flags.englishEnabled &&
-  (typeof document === "undefined" || document.documentElement.lang === "en")
-    ? value.en
-    : value.ar;
+const imageAlt = pick;
 const ctLabels = {
-  call: "\u0627\u062a\u0635\u0644 \u0628\u0646\u0627",
-  phone: "\u0627\u0644\u0647\u0627\u062a\u0641",
-  email: "\u0627\u0644\u0628\u0631\u064a\u062f",
-  address: "\u0627\u0644\u0639\u0646\u0648\u0627\u0646",
-} as const;
+  get call() {
+    return imageAlt({ ar: "\u0627\u062a\u0635\u0644 \u0628\u0646\u0627", en: "Call us" });
+  },
+  get phone() {
+    return imageAlt({ ar: "\u0627\u0644\u0647\u0627\u062a\u0641", en: "Phone" });
+  },
+  get email() {
+    return imageAlt({ ar: "\u0627\u0644\u0628\u0631\u064a\u062f", en: "Email" });
+  },
+  get address() {
+    return imageAlt({ ar: "\u0627\u0644\u0639\u0646\u0648\u0627\u0646", en: "Address" });
+  },
+};
 const ui = {
-  close: "\u0625\u063a\u0644\u0627\u0642",
-  previous: "\u0627\u0644\u0633\u0627\u0628\u0642",
-  next: "\u0627\u0644\u062a\u0627\u0644\u064a",
-  contact: "\u062a\u0648\u0627\u0635\u0644 \u0645\u0639\u0646\u0627",
-  map: "\u0627\u0644\u062e\u0631\u064a\u0637\u0629",
-  privacy: "\u0633\u064a\u0627\u0633\u0629 \u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629",
-  instagram: "\u0625\u0646\u0633\u062a\u063a\u0631\u0627\u0645",
-} as const;
+  get close() {
+    return imageAlt({ ar: "\u0625\u063a\u0644\u0627\u0642", en: "Close" });
+  },
+  get previous() {
+    return imageAlt({ ar: "\u0627\u0644\u0633\u0627\u0628\u0642", en: "Previous" });
+  },
+  get next() {
+    return imageAlt({ ar: "\u0627\u0644\u062a\u0627\u0644\u064a", en: "Next" });
+  },
+  get contact() {
+    return imageAlt({
+      ar: "\u062a\u0648\u0627\u0635\u0644 \u0645\u0639\u0646\u0627",
+      en: "Contact Us",
+    });
+  },
+  get map() {
+    return imageAlt({ ar: "\u0627\u0644\u062e\u0631\u064a\u0637\u0629", en: "Map" });
+  },
+  get privacy() {
+    return imageAlt({
+      ar: "\u0633\u064a\u0627\u0633\u0629 \u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629",
+      en: "Privacy Policy",
+    });
+  },
+  get instagram() {
+    return imageAlt({ ar: "\u0625\u0646\u0633\u062a\u063a\u0631\u0627\u0645", en: "Instagram" });
+  },
+};
 
 function Image({
   name,
@@ -1054,7 +1079,11 @@ export function ProjectsPage() {
         </section>
         <div className="pj-bar" role="group" aria-label={imageAlt(portfolio.title)}>
           {[
-            { key: "all", label: "\u0627\u0644\u0643\u0644", count: projects.length },
+            {
+              key: "all",
+              label: imageAlt({ ar: "\u0627\u0644\u0643\u0644", en: "All" }),
+              count: projects.length,
+            },
             ...types.map((type) => ({
               key: type,
               label: type,
@@ -1085,7 +1114,7 @@ export function ProjectsPage() {
                 className="pj-card"
                 style={{ animationDelay: `${index * 80}ms` }}
                 aria-label={title}
-                data-cursor={"\u0639\u0631\u0636"}
+                data-cursor={imageAlt({ ar: "\u0639\u0631\u0636", en: "View" })}
                 onClick={() => setOpenId(project.id)}
               >
                 <div className="pj-tp">

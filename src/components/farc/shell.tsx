@@ -4,6 +4,7 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { ContactLines, ShieldIcon, WhatsAppIcon } from "./contact-lines";
 import { FarcLogo } from "./farc-logo";
 import { useLanguage } from "./language";
+import { pick } from "@/lib/farc/locale";
 import { MotionEffects } from "./motion-effects";
 import {
   activateTracking,
@@ -26,27 +27,66 @@ import {
 } from "@/lib/farc/site-content";
 import { ResponsiveImage } from "./responsive-image";
 
-const localize = (value: { ar: string; en: string }) =>
-  flags.englishEnabled &&
-  (typeof document === "undefined" || document.documentElement.lang === "en")
-    ? value.en
-    : value.ar;
+const localize = pick;
 const labels = {
-  navigation: "\u0627\u0644\u062a\u0646\u0642\u0644 \u0627\u0644\u0631\u0626\u064a\u0633\u064a",
-  openMenu: "\u0641\u062a\u062d \u0627\u0644\u0642\u0627\u0626\u0645\u0629",
-  closeMenu: "\u0625\u063a\u0644\u0627\u0642 \u0627\u0644\u0642\u0627\u0626\u0645\u0629",
-  whatsapp: "\u0648\u0627\u062a\u0633\u0627\u0628",
-  instagram: "\u0625\u0646\u0633\u062a\u063a\u0631\u0627\u0645",
-  footerNav: "\u0631\u0648\u0627\u0628\u0637 \u0627\u0644\u0645\u0648\u0642\u0639",
-  privacy: "\u0633\u064a\u0627\u0633\u0629 \u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629",
-  cookie:
-    "\u062a\u0641\u0636\u064a\u0644\u0627\u062a \u0645\u0644\u0641\u0627\u062a \u0627\u0644\u0627\u0631\u062a\u0628\u0627\u0637",
-  cookieTitle: "ملفات تعريف الارتباط",
-  cookieText:
-    "نستخدم ملفات تعريف الارتباط لقياس الزيارات وتحسين تجربتكم على الموقع، ولا نفعّلها إلا بموافقتكم.",
-  accept: "\u0642\u0628\u0648\u0644",
-  decline: "\u0631\u0641\u0636",
-} as const;
+  get navigation() {
+    return pick({
+      ar: "\u0627\u0644\u062a\u0646\u0642\u0644 \u0627\u0644\u0631\u0626\u064a\u0633\u064a",
+      en: "Main navigation",
+    });
+  },
+  get openMenu() {
+    return pick({
+      ar: "\u0641\u062a\u062d \u0627\u0644\u0642\u0627\u0626\u0645\u0629",
+      en: "Open menu",
+    });
+  },
+  get closeMenu() {
+    return pick({
+      ar: "\u0625\u063a\u0644\u0627\u0642 \u0627\u0644\u0642\u0627\u0626\u0645\u0629",
+      en: "Close menu",
+    });
+  },
+  get whatsapp() {
+    return pick({ ar: "\u0648\u0627\u062a\u0633\u0627\u0628", en: "WhatsApp" });
+  },
+  get instagram() {
+    return pick({ ar: "\u0625\u0646\u0633\u062a\u063a\u0631\u0627\u0645", en: "Instagram" });
+  },
+  get footerNav() {
+    return pick({
+      ar: "\u0631\u0648\u0627\u0628\u0637 \u0627\u0644\u0645\u0648\u0642\u0639",
+      en: "Site links",
+    });
+  },
+  get privacy() {
+    return pick({
+      ar: "\u0633\u064a\u0627\u0633\u0629 \u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629",
+      en: "Privacy Policy",
+    });
+  },
+  get cookie() {
+    return pick({
+      ar: "\u062a\u0641\u0636\u064a\u0644\u0627\u062a \u0645\u0644\u0641\u0627\u062a \u0627\u0644\u0627\u0631\u062a\u0628\u0627\u0637",
+      en: "Cookie preferences",
+    });
+  },
+  get cookieTitle() {
+    return pick({ ar: "ملفات تعريف الارتباط", en: "Cookies" });
+  },
+  get cookieText() {
+    return pick({
+      ar: "نستخدم ملفات تعريف الارتباط لقياس الزيارات وتحسين تجربتكم على الموقع، ولا نفعّلها إلا بموافقتكم.",
+      en: "We use cookies to measure visits and improve your experience on the site, and we only enable them with your consent.",
+    });
+  },
+  get accept() {
+    return pick({ ar: "\u0642\u0628\u0648\u0644", en: "Accept" });
+  },
+  get decline() {
+    return pick({ ar: "\u0631\u0641\u0636", en: "Decline" });
+  },
+};
 
 export function Logo() {
   return (
@@ -236,17 +276,14 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <>
       <a className="skip-link" href="#main-content">
-        تخطّي إلى المحتوى
+        {localize({ ar: "تخطّي إلى المحتوى", en: "Skip to content" })}
       </a>
       <MotionEffects />
       <header className="site-header">
         <HeaderDeco />
         <div className="container-studio nav-inner">
           <Logo />
-          <nav
-            className="desktop-nav"
-            aria-label={localize({ ar: labels.navigation, en: "Main navigation" })}
-          >
+          <nav className="desktop-nav" aria-label={labels.navigation}>
             {nav.map((item) => (
               <Link
                 key={item.id}
@@ -269,7 +306,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <a
             className="button button-primary button-icon header-contact"
             href={whatsappUrl()}
-            aria-label={localize({ ar: labels.whatsapp, en: "WhatsApp" })}
+            aria-label={labels.whatsapp}
             target="_blank"
             rel="noreferrer"
             onClick={() => trackWhatsAppClick("header")}
@@ -329,7 +366,7 @@ export function Shell({ children }: { children: ReactNode }) {
           )}
         </dialog>
       </header>
-      <main id="main-content" tabIndex={-1}>
+      <main id="main-content" key={lang} tabIndex={-1}>
         {children}
       </main>
       <footer className="footer" ref={footerRef}>

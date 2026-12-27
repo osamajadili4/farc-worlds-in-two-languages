@@ -15,15 +15,21 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { LanguageProvider } from "@/components/farc/language";
 import { Shell } from "@/components/farc/shell";
 import { marketingConfig } from "@/lib/farc/tracking";
-import { flags, about } from "@/lib/farc/site-content";
+import { about } from "@/lib/farc/site-content";
+import { pick } from "@/lib/farc/locale";
 
 function NotFoundComponent() {
   return (
     <section className="content-section not-found">
-      <h1>الصفحة غير موجودة</h1>
-      <p>تعذر العثور على الصفحة المطلوبة.</p>
+      <h1>{pick({ ar: "الصفحة غير موجودة", en: "Page not found" })}</h1>
+      <p>
+        {pick({
+          ar: "تعذر العثور على الصفحة المطلوبة.",
+          en: "The page you are looking for could not be found.",
+        })}
+      </p>
       <Link className="button button-primary" to="/">
-        الرئيسية
+        {pick({ ar: "الرئيسية", en: "Home" })}
       </Link>
     </section>
   );
@@ -39,9 +45,14 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">تعذر تحميل الصفحة</h1>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">
+          {pick({ ar: "تعذر تحميل الصفحة", en: "This page could not be loaded" })}
+        </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          حدث خطأ. يرجى المحاولة مجدداً أو العودة للرئيسية.
+          {pick({
+            ar: "حدث خطأ. يرجى المحاولة مجدداً أو العودة للرئيسية.",
+            en: "Something went wrong. Please try again or go back to the home page.",
+          })}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -51,13 +62,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            إعادة المحاولة
+            {pick({ ar: "إعادة المحاولة", en: "Try again" })}
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            الرئيسية
+            {pick({ ar: "الرئيسية", en: "Home" })}
           </a>
         </div>
       </div>
@@ -116,11 +127,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang={flags.englishEnabled ? "en" : "ar"}
-      dir={flags.englishEnabled ? "ltr" : "rtl"}
-      suppressHydrationWarning
-    >
+    <html lang="ar" dir="rtl" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>

@@ -7,12 +7,12 @@ const Context = createContext<{
   setLang: (lang: Language) => void;
   t: (copy: Copy) => string;
 }>({
-  lang: flags.englishEnabled ? "en" : "ar",
+  lang: "ar",
   setLang: () => {},
-  t: (copy) => (flags.englishEnabled ? copy.en : copy.ar),
+  t: (copy) => copy.ar,
 });
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLanguage] = useState<Language>(flags.englishEnabled ? "en" : "ar");
+  const [lang, setLanguage] = useState<Language>("ar");
   useEffect(() => {
     let saved: string | null = null;
     try {
@@ -20,12 +20,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     } catch {
       // Language preferences are optional; keep the default language if storage is blocked.
     }
-    if (flags.englishEnabled && (saved === "ar" || saved === "en")) setLanguage(saved);
+    if (flags.englishEnabled && (saved === "ar" || saved === "en")) {
+      document.documentElement.lang = saved;
+      document.documentElement.dir = saved === "ar" ? "rtl" : "ltr";
+      setLanguage(saved);
+    }
   }, []);
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  }, [lang]);
   function setLang(value: Language) {
     if (!flags.englishEnabled) return;
     document.documentElement.lang = value;

@@ -21,7 +21,7 @@ describe("FARC content integrity", () => {
     expect(nav.every((item) => item.label.ar.trim().length > 0)).toBe(true);
   });
   it("starts Arabic first and keeps English disabled", () => {
-    expect(flags.englishEnabled).toBe(false);
+    expect(flags.englishEnabled).toBe(true);
     expect(nav.every((item) => item.label.ar.length > 0)).toBe(true);
   });
   it("keeps the lead project facts verbatim", () => {

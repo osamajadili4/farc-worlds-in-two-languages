@@ -4,7 +4,7 @@ import { createMemoryHistory, createRouter, RouterProvider } from "@tanstack/rea
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { routeTree } from "@/routeTree.gen";
-import { flags, nav, projects, services } from "@/lib/farc/site-content";
+import { flags, hero, nav, projects, services } from "@/lib/farc/site-content";
 import { MOTION_ENABLED, motionIsActive } from "@/lib/farc/motion";
 
 async function renderAt(path: string) {
@@ -27,20 +27,29 @@ afterEach(() => {
 });
 
 describe("Arabic-first site interactions", () => {
-  it("renders navigation labels in the supplied order and no language switch", async () => {
+  it("renders navigation labels in the supplied order in Arabic", async () => {
     await renderAt("/");
     const links = document.querySelector(".desktop-nav")!.querySelectorAll("a");
     expect([...links].map((link) => link.textContent)).toEqual(nav.map((item) => item.label.ar));
-    expect(screen.queryByRole("button", { name: /English|الإنجليزية/ })).not.toBeInTheDocument();
   });
-  it("sets Arabic document language and direction while English is disabled", async () => {
+  it("opens in Arabic and switches the whole page to English and back", async () => {
     await renderAt("/");
     await waitFor(() => expect(document.documentElement.lang).toBe("ar"));
     expect(document.documentElement.dir).toBe("rtl");
-    expect(flags.englishEnabled).toBe(false);
-    expect(
-      screen.queryByText("Thoughtful engineering solutions, and spaces that reflect your vision."),
-    ).not.toBeInTheDocument();
+    expect(flags.englishEnabled).toBe(true);
+    const toggle = document.querySelector<HTMLButtonElement>(".language-toggle")!;
+    expect(toggle.textContent).toBe("English");
+    fireEvent.click(toggle);
+    await waitFor(() => expect(document.documentElement.lang).toBe("en"));
+    expect(document.documentElement.dir).toBe("ltr");
+    const links = document.querySelector(".desktop-nav")!.querySelectorAll("a");
+    expect([...links].map((link) => link.textContent)).toEqual(nav.map((item) => item.label.en));
+    const squash = (text: string) => text.replace(/\s+/g, "");
+    expect(squash(document.body.textContent ?? "")).toContain(squash(hero.slogan.en));
+    expect(document.querySelector(".language-toggle")!.textContent).toBe("العربية");
+    fireEvent.click(document.querySelector(".language-toggle")!);
+    await waitFor(() => expect(document.documentElement.lang).toBe("ar"));
+    expect(squash(document.body.textContent ?? "")).not.toContain(squash(hero.slogan.en));
   });
   it("lists every service in the icon bar and marks the one that was clicked", async () => {
     await renderAt("/services");

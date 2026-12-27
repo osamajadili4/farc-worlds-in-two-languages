@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { ResponsiveImage } from "./responsive-image";
 import { formatNumber } from "@/lib/farc/format";
+import { pick } from "@/lib/farc/locale";
 import type { ImageName } from "@/lib/farc/site-content";
 
 type Props = {
@@ -91,7 +92,7 @@ export function Slideshow({
                 className={`slideshow-slide${active ? " is-active" : ""}`}
                 aria-hidden={!active}
                 tabIndex={active ? 0 : -1}
-                data-cursor={"عرض"}
+                data-cursor={pick({ ar: "عرض", en: "View" })}
                 onClick={() => onOpen?.(position)}
               >
                 <ResponsiveImage

@@ -1,15 +1,20 @@
 import { useState } from "react";
 import { FarcLogo } from "./farc-logo";
 import { contact, flags } from "@/lib/farc/site-content";
+import { isEnglish, pick } from "@/lib/farc/locale";
 
-const label = { map: "الخريطة" };
+const label = {
+  get map() {
+    return pick({ ar: "الخريطة", en: "Map" });
+  },
+};
 
 /** Google Maps address used for both the embedded map and the "open in maps" link. */
 export function mapLinks() {
   const { lat, lng, query } = contact.map;
   const q = lat != null && lng != null ? `${lat},${lng}` : query;
   return {
-    embed: `https://www.google.com/maps?q=${encodeURIComponent(q)}&z=16&output=embed&hl=${flags.englishEnabled ? "en" : "ar"}`,
+    embed: `https://www.google.com/maps?q=${encodeURIComponent(q)}&z=16&output=embed&hl=${isEnglish() ? "en" : "ar"}`,
     open:
       contact.mapUrl ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`,
   };
