@@ -4041,6 +4041,9 @@ html.motion-enabled.js .footer.ft-play .farc-tagline {
   direction: ltr;
 }
 .ab-intro-grid > * {
+  direction: inherit;
+}
+html[dir="rtl"] .ab-intro-grid > * {
   direction: rtl;
 }
 .ab-intro-photo {
@@ -4254,7 +4257,7 @@ main > section.ab-ac.ab-ac {
 @media (max-width: 860px) {
   .ab-intro-grid {
     display: block;
-    direction: rtl;
+    direction: inherit;
   }
   .ab-intro-photo .responsive-image {
     aspect-ratio: 4 / 3 !important;

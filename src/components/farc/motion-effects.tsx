@@ -51,8 +51,9 @@ export function MotionEffects() {
         });
       }
     });
-    const main = document.querySelector("main");
-    if (main) routeObserver.observe(main, { childList: true, subtree: true });
+    // Watch the whole body: <main> is remounted when the language changes, so
+    // observing the old node would leave the new content hidden.
+    routeObserver.observe(document.body, { childList: true, subtree: true });
     const viewTransitionDocument = document as Document & {
       startViewTransition?: (callback: () => Promise<void>) => unknown;
     };
