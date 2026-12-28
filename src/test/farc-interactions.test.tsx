@@ -38,7 +38,7 @@ describe("Arabic-first site interactions", () => {
     expect(document.documentElement.dir).toBe("rtl");
     expect(flags.englishEnabled).toBe(true);
     const toggle = document.querySelector<HTMLButtonElement>(".language-toggle")!;
-    expect(toggle.textContent).toBe("English");
+    expect(toggle.dataset["lang"]).toBe("ar");
     fireEvent.click(toggle);
     await waitFor(() => expect(document.documentElement.lang).toBe("en"));
     expect(document.documentElement.dir).toBe("ltr");
@@ -46,7 +46,7 @@ describe("Arabic-first site interactions", () => {
     expect([...links].map((link) => link.textContent)).toEqual(nav.map((item) => item.label.en));
     const squash = (text: string) => text.replace(/\s+/g, "");
     expect(squash(document.body.textContent ?? "")).toContain(squash(hero.slogan.en));
-    expect(document.querySelector(".language-toggle")!.textContent).toBe("العربية");
+    expect(document.querySelector<HTMLElement>(".language-toggle")!.dataset["lang"]).toBe("en");
     fireEvent.click(document.querySelector(".language-toggle")!);
     await waitFor(() => expect(document.documentElement.lang).toBe("ar"));
     expect(squash(document.body.textContent ?? "")).not.toContain(squash(hero.slogan.en));

@@ -298,9 +298,13 @@ export function Shell({ children }: { children: ReactNode }) {
             <button
               type="button"
               className="language-toggle"
+              data-lang={lang}
+              aria-label={lang === "ar" ? "Switch to English" : "التبديل إلى العربية"}
               onClick={() => setLang(lang === "ar" ? "en" : "ar")}
             >
-              {lang === "ar" ? "English" : "العربية"}
+              <i aria-hidden="true" />
+              <span>عربي</span>
+              <span>EN</span>
             </button>
           )}
           <a
@@ -360,8 +364,16 @@ export function Shell({ children }: { children: ReactNode }) {
             ))}
           </nav>
           {flags.englishEnabled && (
-            <button type="button" onClick={() => setLang(lang === "ar" ? "en" : "ar")}>
-              {lang === "ar" ? "English" : "العربية"}
+            <button
+              type="button"
+              className="language-toggle"
+              data-lang={lang}
+              aria-label={lang === "ar" ? "Switch to English" : "التبديل إلى العربية"}
+              onClick={() => setLang(lang === "ar" ? "en" : "ar")}
+            >
+              <i aria-hidden="true" />
+              <span>عربي</span>
+              <span>EN</span>
             </button>
           )}
         </dialog>
