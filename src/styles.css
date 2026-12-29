@@ -944,31 +944,50 @@ html.motion-enabled {
     animation-name: route-rise-in;
   }
 }
-/* Language switch: a soft cross-fade with a touch of blur while the layout flips direction */
+/* Language switch: the page slides out and the new one slides in from the new reading-start side
+   (from the left for English, from the right for Arabic) */
 @supports (view-transition-name: root) {
   html[data-route-motion="lang"]::view-transition-old(root),
   html[data-route-motion="lang"]::view-transition-new(root) {
-    animation-duration: 480ms;
-    animation-timing-function: ease;
+    animation-duration: 500ms;
+    animation-timing-function: var(--ease-inout);
     mix-blend-mode: normal;
   }
-  html[data-route-motion="lang"]::view-transition-old(root) {
-    animation-name: route-lang-out;
+  html[data-route-motion="lang"][data-lang-to="en"]::view-transition-old(root) {
+    animation-name: route-lang-out-ltr;
   }
-  html[data-route-motion="lang"]::view-transition-new(root) {
-    animation-name: route-lang-in;
+  html[data-route-motion="lang"][data-lang-to="en"]::view-transition-new(root) {
+    animation-name: route-lang-in-ltr;
+  }
+  html[data-route-motion="lang"][data-lang-to="ar"]::view-transition-old(root) {
+    animation-name: route-lang-out-rtl;
+  }
+  html[data-route-motion="lang"][data-lang-to="ar"]::view-transition-new(root) {
+    animation-name: route-lang-in-rtl;
   }
 }
-@keyframes route-lang-out {
+@keyframes route-lang-out-ltr {
   to {
     opacity: 0;
-    filter: blur(8px);
+    transform: translateX(14%);
   }
 }
-@keyframes route-lang-in {
+@keyframes route-lang-in-ltr {
   from {
     opacity: 0;
-    filter: blur(8px);
+    transform: translateX(-14%);
+  }
+}
+@keyframes route-lang-out-rtl {
+  to {
+    opacity: 0;
+    transform: translateX(-14%);
+  }
+}
+@keyframes route-lang-in-rtl {
+  from {
+    opacity: 0;
+    transform: translateX(14%);
   }
 }
 @keyframes route-fade-back {

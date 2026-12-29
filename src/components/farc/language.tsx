@@ -38,13 +38,15 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       startViewTransition?: (callback: () => void) => unknown;
     };
     if (doc.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      // Cross-fade the whole page: the layout flips between right-to-left and left-to-right,
-      // so an instant swap looks like a jump.
+      // Slide the whole page toward the new reading direction: the layout flips between
+      // right-to-left and left-to-right, so an instant swap looks like a jump.
       const root = document.documentElement;
       root.dataset["routeMotion"] = "lang";
+      root.dataset["langTo"] = value;
       doc.startViewTransition(() => flushSync(apply));
       window.setTimeout(() => {
         delete root.dataset["routeMotion"];
+        delete root.dataset["langTo"];
       }, 900);
     } else {
       apply();
