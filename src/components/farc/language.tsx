@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import type { Localized as Copy } from "@/lib/farc/site-content";
 import { flags } from "@/lib/farc/site-content";
 type Language = "en" | "ar";
@@ -27,10 +28,27 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }, []);
   function setLang(value: Language) {
-    if (!flags.englishEnabled) return;
-    document.documentElement.lang = value;
-    document.documentElement.dir = value === "ar" ? "rtl" : "ltr";
-    setLanguage(value);
+    if (!flags.englishEnabled || value === document.documentElement.lang) return;
+    const apply = () => {
+      document.documentElement.lang = value;
+      document.documentElement.dir = value === "ar" ? "rtl" : "ltr";
+      setLanguage(value);
+    };
+    const doc = document as Document & {
+      startViewTransition?: (callback: () => void) => unknown;
+    };
+    if (doc.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // Cross-fade the whole page: the layout flips between right-to-left and left-to-right,
+      // so an instant swap looks like a jump.
+      const root = document.documentElement;
+      root.dataset["routeMotion"] = "lang";
+      doc.startViewTransition(() => flushSync(apply));
+      window.setTimeout(() => {
+        delete root.dataset["routeMotion"];
+      }, 900);
+    } else {
+      apply();
+    }
     try {
       window.localStorage.setItem("farc-language", value);
     } catch {

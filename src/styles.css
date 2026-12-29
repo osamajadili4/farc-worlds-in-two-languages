@@ -944,6 +944,33 @@ html.motion-enabled {
     animation-name: route-rise-in;
   }
 }
+/* Language switch: a soft cross-fade with a touch of blur while the layout flips direction */
+@supports (view-transition-name: root) {
+  html[data-route-motion="lang"]::view-transition-old(root),
+  html[data-route-motion="lang"]::view-transition-new(root) {
+    animation-duration: 480ms;
+    animation-timing-function: ease;
+    mix-blend-mode: normal;
+  }
+  html[data-route-motion="lang"]::view-transition-old(root) {
+    animation-name: route-lang-out;
+  }
+  html[data-route-motion="lang"]::view-transition-new(root) {
+    animation-name: route-lang-in;
+  }
+}
+@keyframes route-lang-out {
+  to {
+    opacity: 0;
+    filter: blur(8px);
+  }
+}
+@keyframes route-lang-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+  }
+}
 @keyframes route-fade-back {
   to {
     opacity: 0.7;
