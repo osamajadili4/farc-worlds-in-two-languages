@@ -924,26 +924,59 @@ html.motion-enabled {
   ::view-transition-new(root) {
     animation-duration: 600ms;
     animation-timing-function: var(--ease-inout);
+    animation-fill-mode: both;
   }
+  /* Default: horizontal wipe that starts from the reading side (right in Arabic, left in English) */
   ::view-transition-old(root) {
-    animation-name: route-wipe-out;
+    animation-name: route-fade-back;
   }
   ::view-transition-new(root) {
-    animation-name: route-wipe-in;
+    animation-name: route-wipe-rtl;
+  }
+  html[dir="ltr"]::view-transition-new(root) {
+    animation-name: route-wipe-ltr;
+  }
+  /* Pages that involve Contact: the new page rises from the bottom */
+  html[data-route-motion="rise"]::view-transition-old(root) {
+    animation-name: route-rise-out;
+  }
+  html[data-route-motion="rise"]::view-transition-new(root) {
+    animation-name: route-rise-in;
   }
 }
-@keyframes route-wipe-out {
+@keyframes route-fade-back {
   to {
-    clip-path: inset(0 0 0 100%);
     opacity: 0.7;
   }
 }
-@keyframes route-wipe-in {
+@keyframes route-wipe-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes route-wipe-ltr {
   from {
     clip-path: inset(0 100% 0 0);
   }
   to {
     clip-path: inset(0);
+  }
+}
+@keyframes route-rise-out {
+  to {
+    transform: translateY(-8%);
+    filter: brightness(0.5);
+  }
+}
+@keyframes route-rise-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
   }
 }
 @media (max-width: 767px) {

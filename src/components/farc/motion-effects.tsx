@@ -57,6 +57,7 @@ export function MotionEffects() {
     const viewTransitionDocument = document as Document & {
       startViewTransition?: (callback: () => Promise<void>) => unknown;
     };
+    let motionResetTimer = 0;
     const onInternalNavigation = (event: MouseEvent) => {
       if (
         event.defaultPrevented ||
@@ -84,9 +85,21 @@ export function MotionEffects() {
       const destinationPath = destination.pathname as
         "/" | "/about" | "/services" | "/projects" | "/contact" | "/privacy";
       const hash = destination.hash.slice(1);
+      // Contact page: the new page rises from below; every other page uses the language-aware wipe.
+      const root = document.documentElement;
+      root.dataset["routeMotion"] =
+        destination.pathname === "/contact" || window.location.pathname === "/contact"
+          ? "rise"
+          : "wipe";
+      // The router starts its own view transition inside navigate(), which supersedes this one,
+      // so the motion flag is cleared on a timer rather than when this transition settles.
+      window.clearTimeout(motionResetTimer);
       void viewTransitionDocument.startViewTransition(() =>
         navigate({ to: destinationPath, ...(hash ? { hash } : {}) }),
       );
+      motionResetTimer = window.setTimeout(() => {
+        delete root.dataset["routeMotion"];
+      }, 1400);
     };
     document.addEventListener("click", onInternalNavigation, true);
     const isDesktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
