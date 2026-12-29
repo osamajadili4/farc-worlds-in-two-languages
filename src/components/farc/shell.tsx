@@ -294,38 +294,40 @@ export function Shell({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
-          {flags.englishEnabled && (
+          <div className="nav-actions">
+            {flags.englishEnabled && (
+              <button
+                type="button"
+                className="language-toggle"
+                data-lang={lang}
+                aria-label={lang === "ar" ? "Switch to English" : "التبديل إلى العربية"}
+                onClick={() => setLang(lang === "ar" ? "en" : "ar")}
+              >
+                <i aria-hidden="true" />
+                <span>عربي</span>
+                <span>EN</span>
+              </button>
+            )}
+            <a
+              className="button button-primary button-icon header-contact"
+              href={whatsappUrl()}
+              aria-label={labels.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => trackWhatsAppClick("header")}
+            >
+              <WhatsAppIcon />
+            </a>
             <button
               type="button"
-              className="language-toggle"
-              data-lang={lang}
-              aria-label={lang === "ar" ? "Switch to English" : "التبديل إلى العربية"}
-              onClick={() => setLang(lang === "ar" ? "en" : "ar")}
+              className="menu-button"
+              aria-label={menuOpen ? labels.closeMenu : labels.openMenu}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen(true)}
             >
-              <i aria-hidden="true" />
-              <span>عربي</span>
-              <span>EN</span>
+              ☰
             </button>
-          )}
-          <a
-            className="button button-primary button-icon header-contact"
-            href={whatsappUrl()}
-            aria-label={labels.whatsapp}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => trackWhatsAppClick("header")}
-          >
-            <WhatsAppIcon />
-          </a>
-          <button
-            type="button"
-            className="menu-button"
-            aria-label={menuOpen ? labels.closeMenu : labels.openMenu}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(true)}
-          >
-            ☰
-          </button>
+          </div>
         </div>
         <dialog
           ref={dialogRef}
