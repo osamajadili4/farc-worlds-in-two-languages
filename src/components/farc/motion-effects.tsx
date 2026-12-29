@@ -85,18 +85,21 @@ export function MotionEffects() {
       const destinationPath = destination.pathname as
         "/" | "/about" | "/services" | "/projects" | "/contact" | "/privacy";
       const hash = destination.hash.slice(1);
-      // Contact page: the new page rises from below; every other page uses the language-aware wipe.
+      // Opening the Contact page: the new page rises from below; every other page uses the language-aware wipe.
       const root = document.documentElement;
-      root.dataset["routeMotion"] =
-        destination.pathname === "/contact" || window.location.pathname === "/contact"
-          ? "rise"
-          : "wipe";
+      root.dataset["routeMotion"] = destination.pathname === "/contact" ? "rise" : "wipe";
       // The router starts its own view transition inside navigate(), which supersedes this one,
       // so the motion flag is cleared on a timer rather than when this transition settles.
       window.clearTimeout(motionResetTimer);
-      void viewTransitionDocument.startViewTransition(() =>
-        navigate({ to: destinationPath, ...(hash ? { hash } : {}) }),
-      );
+      void viewTransitionDocument.startViewTransition(async () => {
+        await navigate({ to: destinationPath, ...(hash ? { hash } : {}) });
+        // Open the new page at its top before the "after" frame is captured, so links used from
+        // the footer do not play the transition against a blank, still-scrolled page.
+        if (!hash) {
+          await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+          window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        }
+      });
       motionResetTimer = window.setTimeout(() => {
         delete root.dataset["routeMotion"];
       }, 1400);
